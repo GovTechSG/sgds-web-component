@@ -121,3 +121,10 @@
   font-size: var(--sgds-font-size-label-sm);
   line-height: var(--sgds-line-height-2-xs);
 }
+
+@media screen and (max-width: 1023px) {
+  :host([size="md"]) .form-control {
+    font-size: var(--sgds-font-size-label-md);
+    line-height: var(--sgds-line-height-xs);
+  }
+}

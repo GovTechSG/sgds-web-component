@@ -59,3 +59,11 @@ textarea.form-control-group {
   font-size: var(--sgds-font-size-label-xs);
   line-height: var(--sgds-line-height-3-xs);
 }
+
+@media screen and (max-width: 1023px) {
+  :host([size="md"]) textarea,
+  :host([size="md"]) .form-control-group textarea {
+    font-size: var(--sgds-font-size-label-md);
+    line-height: var(--sgds-line-height-xs);
+  }
+}
