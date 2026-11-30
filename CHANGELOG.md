@@ -1,3 +1,13 @@
+## v3.33.0 (2026-11-30)
+
+### Feat
+
+- **Form**: add new form sizes to components and tokens (#924) [run-chromatic] (#939)
+
+### Fix
+
+- **Skills**: rsolve systembanner position contradicting guidance
+
 ## v3.32.1 (2026-11-25)
 
 ### Fix
