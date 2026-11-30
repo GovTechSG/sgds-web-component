@@ -55,34 +55,34 @@
                 <sgds-input
                   class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-6"
                   label="Name" name="name" required hasFeedback="both"
-                  type="password"
+                  type="password" hintText="Enter your full name as shown on your ID"
                 ></sgds-input>
                 <sgds-input
                   class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-6"
-                  label="Email" name="email" type="email" required hasFeedback="both"
+                  label="Email" name="email" type="email" required hasFeedback="both" hintText="e.g. jane@example.com"
                 ></sgds-input>
               </div>
               <div class="sgds-grid sgds:gap-component-sm">
                 <sgds-select
                   class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-6"
-                  label="Country" name="country" placeholder="Select country" required hasFeedback
+                  label="Country" name="country" placeholder="Select country" required hasFeedback hintText="Country of residence"
                 >
                   <sgds-select-option value="sg">Singapore</sgds-select-option>
                   <sgds-select-option value="my">Malaysia</sgds-select-option>
                 </sgds-select>
                 <sgds-datepicker
                   class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-6"
-                  label="Date of birth" name="dob" required hasFeedback
+                  label="Date of birth" name="dob" required hasFeedback hintText="DD/MM/YYYY"
                 ></sgds-datepicker>
               </div>
               <div class="sgds-grid sgds:gap-component-sm">
                 <sgds-quantity-toggle
                   class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-6"
-                  label="Tickets" name="tickets" value="1" min="3" max="10" required hasFeedback="both"
+                  label="Tickets" name="tickets" value="1" min="3" max="10" required hasFeedback="both" hintText="Minimum 3, maximum 10"
                 ></sgds-quantity-toggle>
                 <sgds-combo-box
                   class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-6"
-                  placeholder="Search or select..." label="Event" name="event" required hasFeedback
+                  placeholder="Search or select..." label="Event" name="event" required hasFeedback hintText="Type to search for an event"
                 >
                   <sgds-combo-box-option value="event-1">Event 1</sgds-combo-box-option>
                   <sgds-combo-box-option value="event-2">Event 2</sgds-combo-box-option>
@@ -103,24 +103,24 @@
             </div>
 
             <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8 sgds:flex sgds:flex-col sgds:gap-component-sm">
-              <sgds-textarea label="Special requests" name="requests" placeholder="Any special requests?..." required hasFeedback></sgds-textarea>
-              <sgds-radio-group label="Delivery method" name="delivery" required hasFeedback>
+              <sgds-textarea label="Special requests" name="requests" placeholder="Any special requests?..." required hasFeedback hintText="Optional dietary or accessibility requirements"></sgds-textarea>
+              <sgds-radio-group label="Delivery method" name="delivery" required hasFeedback hintText="Choose how you would like to receive your order">
                 <sgds-radio value="pickup">Pickup</sgds-radio>
                 <sgds-radio value="delivery">Delivery</sgds-radio>
                 <sgds-radio value="courier">Courier</sgds-radio>
               </sgds-radio-group>
-              <sgds-checkbox-group label="Services" name="services" required hasFeedback>
+              <sgds-checkbox-group label="Services" name="services" required hasFeedback hintText="Select all that apply">
                 <sgds-checkbox value="service-1">Service 1</sgds-checkbox>
                 <sgds-checkbox value="service-2">Service 2</sgds-checkbox>
                 <sgds-checkbox value="service-3">Service 3</sgds-checkbox>
               </sgds-checkbox-group>
-              <sgds-combo-box placeholder="Select interests..." label="Interests" name="interests" multiSelect required hasFeedback>
+              <sgds-combo-box placeholder="Select interests..." label="Interests" name="interests" multiSelect required hasFeedback hintText="You may select more than one">
                 <sgds-combo-box-option value="tech">Technology</sgds-combo-box-option>
                 <sgds-combo-box-option value="design">Design</sgds-combo-box-option>
                 <sgds-combo-box-option value="business">Business</sgds-combo-box-option>
               </sgds-combo-box>
-              <sgds-file-upload label="Attachment" name="attachment" required hasFeedback  hinttext="test">Choose files</sgds-file-upload>
-              <sgds-file-upload label="Drag and drop attachment" name="attachment-dnd" variant="drag-and-drop" multiple required hasFeedback>Choose files</sgds-file-upload>
+              <sgds-file-upload label="Attachment" name="attachment" required hasFeedback hintText="Max file size: 5 MB">Choose files</sgds-file-upload>
+              <sgds-file-upload label="Drag and drop attachment" name="attachment-dnd" variant="drag-and-drop" multiple required hasFeedback hintText="Accepted formats: PDF, JPG, PNG">Choose files</sgds-file-upload>
               <sgds-checkbox name="terms" value="agree" required hasFeedback="both">I agree to the terms and conditions</sgds-checkbox>
             </div>
           </div>
