@@ -1,6 +1,6 @@
 # SGDS System Banner Component Skill
 
-`<sgds-system-banner>` displays one or more `<sgds-system-banner-item>` messages that cycle automatically every 5 seconds. Use it for site-wide announcements, planned maintenance notices, or system status updates. It sits above `<sgds-masthead>` and `<sgds-mainnav>`.
+`<sgds-system-banner>` displays one or more `<sgds-system-banner-item>` messages that cycle automatically every 5 seconds. Use it for site-wide announcements, planned maintenance notices, or system status updates. It sits below `<sgds-masthead>` and above `<sgds-mainnav>`.
 
 No CSS styling modifications — custom properties and CSS parts are not exposed on this component.
 
@@ -9,7 +9,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 ### When to use
 
 - For planned maintenance notices, service outage alerts, or critical system status updates that affect all users.
-- When a persistent, page-level message must appear before the main navigation.
+- When a persistent, page-level message must appear between the masthead and main navigation.
 - For rotating announcements where multiple notices need equal visibility.
 
 ### When NOT to use
@@ -32,7 +32,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 ## Advanced Considerations
 
-- **Positioning**: the banner must be the first element in the page body, above `<sgds-masthead>` and `<sgds-mainnav>` — placing it elsewhere breaks the intended layout hierarchy.
+- **Positioning**: the banner must be placed after `<sgds-masthead>` and before `<sgds-mainnav>` — placing it elsewhere breaks the intended layout hierarchy.
 - **Persistence across navigation**: the banner re-renders on each page load unless dismissed state is persisted (e.g. via `sessionStorage`); listen to `sgds-hide` and restore `show` accordingly.
 - **`noClampAction`**: by default, long `action` slot content is line-clamped to prevent the banner from expanding vertically; set `noClampAction` only when the action text must be fully visible.
 - **No public methods**: there is no `.show()` or `.hide()` method — toggle the `show` attribute directly from JavaScript.
@@ -133,6 +133,6 @@ No attributes.
 1. `show` must be set on `<sgds-system-banner>` to make it visible — it defaults to hidden.
 2. Pagination dots appear automatically when there are multiple `<sgds-system-banner-item>` elements.
 3. Items cycle every 5 seconds automatically when multiple items are present.
-4. Place the banner above `<sgds-masthead>` and `<sgds-mainnav>` in the page structure.
+4. Place the banner after `<sgds-masthead>` and before `<sgds-mainnav>` in the page structure.
 5. Use `<sgds-link tone="fixed-light">` or `<sgds-button tone="fixed-light" variant="outline">` in the `action` slot to match the dark banner background.
 6. There are no public methods on this component.
