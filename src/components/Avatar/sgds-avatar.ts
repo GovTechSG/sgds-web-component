@@ -118,8 +118,8 @@ export class SgdsAvatar extends SgdsElement {
     return html`
       <div
         class=${classMap(avatarClasses)}
-        role="img"
-        aria-label=${this.variant === "image" ? this.alt : this.initials || "avatar"}
+        role=${this._hasAnchor ? "presentation" : "img"}
+        aria-label=${this._hasAnchor ? "" : this.variant === "image" ? this.alt : this.initials || "avatar"}
       >
         <div class=${classMap(wrapperClasses)}>${this._renderContent()}</div>
         <div class=${classMap(statusClasses)}>
