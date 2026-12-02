@@ -8,6 +8,10 @@ fieldset {
   gap: var(--sgds-form-gap-md);
 }
 
+.radio-container {
+  padding: var(--sgds-form-control-padding-y) 0px;
+}
+
 .label-hint-container {
   display: flex;
   flex-direction: column;

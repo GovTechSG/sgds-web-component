@@ -44,18 +44,19 @@ textarea.form-control-group {
   height: unset;
 }
 
-:host([size="md"]) textarea {
-  font-size: var(--sgds-font-size-label-sm);
-  line-height: var(--sgds-line-height-2-xs);
-}
-
 :host([size="md"]) .form-control-group textarea {
   padding: var(--sgds-form-padding-y-md) var(--sgds-form-padding-x-md);
-  font-size: var(--sgds-font-size-label-sm);
-  line-height: var(--sgds-line-height-2-xs);
 }
 
 :host([size="md"]) .word-count {
   font-size: var(--sgds-font-size-label-xs);
   line-height: var(--sgds-line-height-3-xs);
+}
+
+@media screen and (min-width: 1024px) {
+  :host([size="md"]) textarea,
+  :host([size="md"]) .form-control-group textarea {
+    font-size: var(--sgds-font-size-label-sm);
+    line-height: var(--sgds-line-height-2-xs);
+  }
 }

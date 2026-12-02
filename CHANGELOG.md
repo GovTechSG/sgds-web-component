@@ -1,3 +1,21 @@
+## v3.33.0 (2026-11-30)
+
+### Feat
+
+- **Form**: add new form sizes to components and tokens (#924) [run-chromatic] (#939)
+
+### Fix
+
+- **Skills**: rsolve systembanner position contradicting guidance
+
+## v3.32.1 (2026-11-25)
+
+### Fix
+
+- **Table**: table cells not adhereing to height in firefox cell [run-chromatic][skip-chromatic] (#953)
+- **skills**: resolve contradictions and stale guidance flagged by Prelude[skip-cd] (#952)
+- **Skills**: update based on prelude commands on contradicting guidelines
+
 ## v3.32.0 (2026-11-20)
 
 ### Feat

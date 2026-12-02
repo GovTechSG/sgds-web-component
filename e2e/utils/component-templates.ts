@@ -139,6 +139,7 @@ const reverseParents: Record<string, string> = {
 const notChildren = new Set([
   "sgds-icon-button", "sgds-icon-card", "sgds-icon-list",  // sgds-icon-* are standalone, NOT children of sgds-icon
   "sgds-table-of-contents",  // unrelated to sgds-table
+  "sgds-avatar-group",  // standalone group component, NOT a child of sgds-avatar
 ]);
 
 function buildParentChildMap(): Map<string, string[]> {
@@ -516,6 +517,15 @@ const htmlOverrides: Record<string, HtmlOverrideFn> = {
         <li slot="contents"><sgds-link size="sm"><a href="#">Usage</a></sgds-link></li>
         <li slot="contents"><sgds-link size="sm"><a href="#">Examples</a></sgds-link></li>
       </sgds-table-of-contents>`,
+
+  "sgds-avatar-group": () => `<sgds-avatar-group>
+        <sgds-avatar variant="initials" initials="A1" color="brand"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A2" color="blue"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A3" color="green"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A4" color="red"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A5" color="purple"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A6" color="cyan"></sgds-avatar>
+      </sgds-avatar-group>`,
 };
 
 const jsxOverrides: Record<string, JsxOverrideFn> = {
@@ -767,6 +777,18 @@ const jsxOverrides: Record<string, JsxOverrideFn> = {
         <li slot="contents"><SgdsLink size="sm"><a href="#">Usage</a></SgdsLink></li>
         <li slot="contents"><SgdsLink size="sm"><a href="#">Examples</a></SgdsLink></li>
       </SgdsTableOfContents>`,
+  }),
+
+  "sgds-avatar-group": () => ({
+    imports: ["SgdsAvatarGroup", "SgdsAvatar"],
+    jsx: `      <SgdsAvatarGroup>
+        <SgdsAvatar variant="initials" initials="A1" color="brand"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A2" color="blue"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A3" color="green"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A4" color="red"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A5" color="purple"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A6" color="cyan"></SgdsAvatar>
+      </SgdsAvatarGroup>`,
   }),
 };
 

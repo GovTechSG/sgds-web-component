@@ -3,8 +3,8 @@ import { SgdsCheckboxGroup, SgdsCheckbox } from '@govtechsg/sgds-web-component/r
 export const CheckboxGroup = () => {
   return (
     <>
-      <SgdsCheckboxGroup label="CheckboxGroup">
-        <SgdsCheckbox ariaLabel="Checkbox" label="Checkbox">
+      <SgdsCheckboxGroup label="CheckboxGroup" size="lg">
+        <SgdsCheckbox ariaLabel="Checkbox" label="Checkbox" size="lg">
           Checkbox content
         </SgdsCheckbox>
       </SgdsCheckboxGroup>
