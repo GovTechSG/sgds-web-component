@@ -1,0 +1,27 @@
+:host {
+  display: inline-block;
+}
+
+.avatar-group {
+  display: flex;
+  align-items: center;
+}
+
+::slotted(sgds-avatar) {
+  transition: transform var(--sgds-motion-duration-fast) var(--sgds-motion-easing-standard);
+}
+
+::slotted(sgds-avatar:not(:first-child)) {
+  margin-left: calc(-1 * var(--sgds-dimension-8));
+}
+
+::slotted(sgds-avatar:hover) {
+  transform: translateY(-4px);
+  z-index: 20 !important;
+}
+
+.avatar-group__overflow {
+  margin-left: calc(-1 * var(--sgds-dimension-8));
+  position: relative;
+  z-index: 10;
+}
