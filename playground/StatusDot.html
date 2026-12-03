@@ -1,0 +1,50 @@
+<script type="module" src="../src/index.ts"></script>
+<link href="../src/themes/day.css" rel="stylesheet" type="text/css" />
+<link href="../src/themes/night.css" rel="stylesheet" type="text/css" />
+<link href="../src/css/sgds.css" rel="stylesheet" type="text/css" />
+
+<style>
+  body { font-family: sans-serif; padding: 2rem; }
+  .section { margin-bottom: 2rem; }
+  .section h3 { margin-bottom: 0.5rem; }
+  .row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+  .label { font-size: 0.875rem; min-width: 60px; }
+</style>
+
+<h2>Status Dot</h2>
+
+<div class="section">
+  <h3>Dot variants</h3>
+  <div class="row">
+    <span class="label">Busy</span>
+    <sgds-status-dot variant="busy"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Online</span>
+    <sgds-status-dot variant="online"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Offline</span>
+    <sgds-status-dot variant="offline"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Away</span>
+    <sgds-status-dot variant="away"></sgds-status-dot>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Icon variants</h3>
+  <div class="row">
+    <span class="label">Cross</span>
+    <sgds-status-dot variant="cross"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Check</span>
+    <sgds-status-dot variant="check"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Add</span>
+    <sgds-status-dot variant="add"></sgds-status-dot>
+  </div>
+</div>
