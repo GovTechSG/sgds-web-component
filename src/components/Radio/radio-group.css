@@ -8,6 +8,10 @@ fieldset {
   gap: var(--sgds-form-gap-md);
 }
 
+.radio-container {
+  padding: var(--sgds-form-control-padding-y) 0px;
+}
+
 .label-hint-container {
   display: flex;
   flex-direction: column;
@@ -26,4 +30,17 @@ fieldset {
 :host([disabled]) .label-hint-container {
   opacity: var(--sgds-opacity-40);
   cursor: not-allowed;
+}
+
+:host([size="md"]) fieldset {
+  gap: var(--sgds-form-gap-md);
+}
+
+:host([size="md"]) .radio-container {
+  gap: var(--sgds-form-gap-md);
+}
+
+:host([size="md"]) .label-hint-container .form-label {
+  font-size: var(--sgds-font-size-label-sm);
+  line-height: var(--sgds-line-height-2-xs);
 }

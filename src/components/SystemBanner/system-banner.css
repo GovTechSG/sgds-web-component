@@ -18,18 +18,20 @@
 }
 .content {
   flex: 1;
+  display: grid;
   overflow: hidden;
   width: 100%;
 }
 
 ::slotted(sgds-system-banner-item) {
-  display: none;
+  display: block;
+  grid-area: 1/1;
   opacity: 0;
-  flex: 0 0 100%;
+  visibility: hidden;
 }
 
 ::slotted(sgds-system-banner-item[active]) {
-  display: block;
+  visibility: visible;
   opacity: 1;
 }
 
