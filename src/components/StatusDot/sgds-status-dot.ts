@@ -42,10 +42,10 @@ export class SgdsStatusDot extends SgdsElement {
 
   render() {
     if (ICON_VARIANTS.includes(this.variant)) {
-      return html` <div class="status-dot--icon">${this._renderIcon()}</div> `;
+      return html` <div class="status-dot--icon" role="img" aria-label=${this.variant}>${this._renderIcon()}</div> `;
     }
 
-    return html`<div class="status-dot"></div>`;
+    return html`<div class="status-dot" role="img" aria-label=${this.variant}></div>`;
   }
 }
 

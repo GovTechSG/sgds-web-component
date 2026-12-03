@@ -79,4 +79,34 @@ describe("<sgds-status-dot>", () => {
       expect(el.shadowRoot?.querySelector(".status-dot")).to.not.exist;
     });
   });
+
+  describe("accessibility", () => {
+    it("renders role='img' on dot variant", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="busy"></sgds-status-dot>`);
+      await elementUpdated(el);
+      const dot = el.shadowRoot?.querySelector(".status-dot");
+      expect(dot?.getAttribute("role")).to.equal("img");
+    });
+
+    it("renders aria-label matching variant on dot variant", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="online"></sgds-status-dot>`);
+      await elementUpdated(el);
+      const dot = el.shadowRoot?.querySelector(".status-dot");
+      expect(dot?.getAttribute("aria-label")).to.equal("online");
+    });
+
+    it("renders role='img' on icon variant", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="cross"></sgds-status-dot>`);
+      await elementUpdated(el);
+      const dot = el.shadowRoot?.querySelector(".status-dot--icon");
+      expect(dot?.getAttribute("role")).to.equal("img");
+    });
+
+    it("renders aria-label matching variant on icon variant", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="check"></sgds-status-dot>`);
+      await elementUpdated(el);
+      const dot = el.shadowRoot?.querySelector(".status-dot--icon");
+      expect(dot?.getAttribute("aria-label")).to.equal("check");
+    });
+  });
 });
