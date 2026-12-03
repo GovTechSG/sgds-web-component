@@ -14,14 +14,14 @@ export const resolveTypeAliasInMembers = (member, typesByAliasMap) => {
   };
   
  export const updateMembersOfDeclaration = (declaration, typesByAliasMap) => {
-    if (declaration.members) {
-      const members = declaration.members?.map((member) => resolveTypeAliasInMembers(member, typesByAliasMap));
-      return {
-        ...declaration,
-        members,
-      };
+    const updated = { ...declaration };
+    if (updated.members) {
+      updated.members = updated.members.map((member) => resolveTypeAliasInMembers(member, typesByAliasMap));
     }
-  else return declaration
+    if (updated.attributes) {
+      updated.attributes = updated.attributes.map((attr) => resolveTypeAliasInMembers(attr, typesByAliasMap));
+    }
+    return updated;
   };
 
  export const updateMembersOfDeclarations = (declarations, typesByAliasMap) => {
@@ -53,5 +53,9 @@ export const resolveTypeAliasInMembers = (member, typesByAliasMap) => {
       moduleDoc.declarations = updateMembersOfDeclarations(moduleDoc?.declarations, typesByAliasMap)
     },
     // Runs after modules have been parsed and after post-processing
-    packageLinkPhase({customElementsManifest, context}){},
+    packageLinkPhase({customElementsManifest, context}){
+      customElementsManifest?.modules?.forEach((mod) => {
+        mod.declarations = updateMembersOfDeclarations(mod?.declarations, typesByAliasMap);
+      });
+    },
   })
