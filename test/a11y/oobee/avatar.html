@@ -1,0 +1,59 @@
+<html>
+  <head>
+    <script type="module" src="/src/index.ts"></script>
+    <link href="/src/themes/day.css" rel="stylesheet" type="text/css" />
+    <link href="/src/css/sgds.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <!-- Variants -->
+    <sgds-avatar variant="icon"></sgds-avatar>
+    <sgds-avatar variant="image" src="https://i.pravatar.cc/150?img=5" alt="User photo"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV"></sgds-avatar>
+
+    <!-- Sizes -->
+    <sgds-avatar size="xs"></sgds-avatar>
+    <sgds-avatar size="sm"></sgds-avatar>
+    <sgds-avatar size="md"></sgds-avatar>
+    <sgds-avatar size="lg"></sgds-avatar>
+    <sgds-avatar size="xl"></sgds-avatar>
+
+    <!-- Colours -->
+    <sgds-avatar variant="initials" initials="AV" color="brand"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" color="blue"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" color="green"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" color="white"></sgds-avatar>
+
+    <!-- Outlined -->
+    <sgds-avatar variant="initials" initials="AV" color="brand" outlined></sgds-avatar>
+
+    <!-- Clickable -->
+    <sgds-avatar variant="initials" initials="AV" color="brand">
+      <a slot="anchor" href="#profile" aria-label="Go to profile"></a>
+    </sgds-avatar>
+
+    <!-- Status indicator -->
+    <sgds-avatar>
+      <span slot="status" role="status" style="width:12px;height:12px;border-radius:50%;background:#0e7c3d;border:2px solid white;display:block;" aria-label="Online"></span>
+    </sgds-avatar>
+
+    <!-- Disabled -->
+    <sgds-avatar disabled></sgds-avatar>
+
+    <!-- Avatar group -->
+    <sgds-avatar-group>
+      <sgds-avatar variant="initials" initials="A1" color="brand"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A2" color="blue"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A3" color="green"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A4" color="red"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A5" color="purple"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A6" color="cyan"></sgds-avatar>
+    </sgds-avatar-group>
+
+    <!-- Avatar group outlined -->
+    <sgds-avatar-group outlined>
+      <sgds-avatar variant="initials" initials="A1" color="brand"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A2" color="blue"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A3" color="green"></sgds-avatar>
+    </sgds-avatar-group>
+  </body>
+</html>

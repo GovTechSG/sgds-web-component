@@ -8,8 +8,8 @@ import "@govtechsg/sgds-web-component";
       RadioGroup
     </h1>
     <div class="sgds:mt-gap-text-md">
-      <sgds-radio-group label="RadioGroup">
-        <sgds-radio>
+      <sgds-radio-group label="RadioGroup" size="lg">
+        <sgds-radio size="lg">
           Radio content
         </sgds-radio>
       </sgds-radio-group>

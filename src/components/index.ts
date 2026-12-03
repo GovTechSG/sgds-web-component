@@ -4,6 +4,8 @@ export * from "./Alert/sgds-alert";
 export * from "./Alert/sgds-alert-link";
 export * from "./Appnav/sgds-appnav";
 export * from "./Appnav/sgds-appnav-profile";
+export * from "./Avatar/sgds-avatar";
+export * from "./Avatar/sgds-avatar-group";
 export * from "./Badge/sgds-badge";
 export * from "./Breadcrumb/sgds-breadcrumb";
 export * from "./Breadcrumb/sgds-breadcrumb-item";
