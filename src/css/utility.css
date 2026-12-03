@@ -46,6 +46,8 @@
   --background-color-surface-inverse: var(--sgds-surface-inverse);
   --background-color-surface-fixed-light: var(--sgds-surface-fixed-light);
   --background-color-surface-fixed-dark: var(--sgds-surface-fixed-dark);
+  --background-color-surface-subtle: var(--sgds-surface-subtle);
+  --background-color-surface-emphasis: var(--sgds-surface-emphasis);
 
   /* Semantic text colors */
   --text-color-default: var(--sgds-color-default);

@@ -64,6 +64,7 @@ export * from "./SystemBanner/sgds-system-banner";
 export * from "./Tab/sgds-tab";
 export * from "./Tab/sgds-tab-group";
 export * from "./Tab/sgds-tab-panel";
+export * from "./StatusDot/sgds-status-dot";
 export * from "./Table/sgds-table";
 export * from "./Table/sgds-table-cell";
 export * from "./Table/sgds-table-head";
