@@ -49,8 +49,7 @@ export class SgdsAvatar extends SgdsElement {
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   /** Position of the status indicator slot. */
-  @property({ type: String, reflect: true, attribute: "status-position" }) statusPosition: AvatarStatusPosition =
-    "top-right";
+  @property({ type: String, reflect: true }) statusPosition: AvatarStatusPosition = "top-right";
 
   /** @internal */
   @state() _hasAnchor = false;
@@ -59,12 +58,6 @@ export class SgdsAvatar extends SgdsElement {
     const slot = event.target as HTMLSlotElement;
     const assigned = slot.assignedElements({ flatten: true });
     this._hasAnchor = assigned.length > 0;
-
-    if (this._hasAnchor) {
-      this.setAttribute("clickable", "");
-    } else {
-      this.removeAttribute("clickable");
-    }
   }
 
   private _renderIcon() {

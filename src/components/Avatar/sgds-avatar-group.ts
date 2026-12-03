@@ -1,5 +1,5 @@
 import SgdsElement from "../../base/sgds-element";
-import { html } from "lit";
+import { html, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import { watch } from "../../utils/watch";
 import { SgdsAvatar } from "./sgds-avatar";
@@ -50,10 +50,8 @@ export class SgdsAvatarGroup extends SgdsElement {
     children.forEach((child, index) => {
       if (index < visibleCount) {
         child.style.removeProperty("display");
-        child.style.zIndex = String(index + 1);
       } else {
         child.style.display = "none";
-        child.style.removeProperty("z-index");
       }
 
       child.outlined = this.outlined;
@@ -85,7 +83,7 @@ export class SgdsAvatarGroup extends SgdsElement {
               size=${this._childSize}
               ?outlined=${this.outlined}
             ></sgds-avatar>`
-          : ""}
+          : nothing}
       </div>
     `;
   }

@@ -1,9 +1,3 @@
-/* ========== Host ========== */
-:host {
-  display: inline-flex;
-  vertical-align: middle;
-}
-
 /* ========== Base avatar ========== */
 .avatar {
   position: relative;
@@ -26,9 +20,7 @@
 /* ========== Size ========== */
 .avatar {
   width: var(--avatar-size);
-  min-width: var(--avatar-size);
   height: var(--avatar-size);
-  min-height: var(--avatar-size);
 }
 
 :host([size="xs"]) {

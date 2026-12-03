@@ -116,7 +116,7 @@ describe("<sgds-avatar>", () => {
 
     it("positions status at bottom-right when statusPosition is bottom-right", async () => {
       const el = await fixture<SgdsAvatar>(
-        html`<sgds-avatar status-position="bottom-right"><span slot="status">dot</span></sgds-avatar>`
+        html`<sgds-avatar statusposition="bottom-right"><span slot="status">dot</span></sgds-avatar>`
       );
       const statusContainer = el.shadowRoot?.querySelector(".avatar__status");
       expect(statusContainer).to.have.class("avatar__status--bottom-right");
