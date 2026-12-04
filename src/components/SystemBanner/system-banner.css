@@ -43,7 +43,7 @@
   letter-spacing: var(--sgds-letter-spacing-normal, 0);
   position: absolute;
   bottom: 12px;
-  right: 20px;
+  right: var(--sgds-mainnav-mobile-padding-x, 1.25rem);
 }
 
 .d-none {
@@ -52,7 +52,7 @@
 
 sgds-close-button {
   position: absolute;
-  right: 20px;
+  right: var(--sgds-mainnav-mobile-padding-x, 1.25rem);
   top: 10px;
 }
 
@@ -72,7 +72,7 @@ sgds-close-button {
     max-width: var(--sgds-mainnav-max-width, 1440px);
     margin: auto;
   }
-  
+
   :host([fluid]) .banner {
     max-width: none;
   }
