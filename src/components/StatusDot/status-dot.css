@@ -6,7 +6,7 @@
 
 /* Base shared styles */
 .status-dot {
-  border-radius: var(--sgds-border-radius-full, 9999px);
+  border-radius: var(--sgds-border-radius-full);
   box-shadow: 0 0 0 2px var(--sgds-bg-default);
 }
 
@@ -18,7 +18,7 @@
 .status-dot--no-icon {
   width: 8px;
   height: 8px;
-  border-radius: var(--sgds-border-radius-full, 9999px);
+  border-radius: var(--sgds-border-radius-full);
   --status-dot-bg: var(--sgds-surface-subtle);
   background-color: var(--status-dot-bg);
 }
@@ -36,7 +36,7 @@
   content: "";
   position: absolute;
   inset: 25%;
-  border-radius: var(--sgds-border-radius-full, 9999px);
+  border-radius: var(--sgds-border-radius-full);
   background-color: var(--status-dot-icon-bg);
   z-index: 0;
 }
