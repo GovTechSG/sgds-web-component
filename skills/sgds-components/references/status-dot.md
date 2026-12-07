@@ -8,8 +8,8 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 ### When to use
 
-- To indicate a user's availability or presence status (busy, online, offline, away).
-- To convey an action result or state with an icon (cross for error/removed, check for success/confirmed, add for available action).
+- To indicate a semantic status such as danger, success, neutral, warning, or accent.
+- To convey an action result or state with an icon (e.g. `xcircle-fill` for error, `check-circle-fill` for success).
 - As a companion indicator alongside avatars, usernames, or list items.
 - Inside `<sgds-badge>` to pair a status dot with a text label.
 
@@ -21,52 +21,54 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 ## Behaviour
 
-- `indicator` controls both the colour and whether an icon is rendered.
-- **Dot indicators** (`busy`, `online`, `offline`, `away`): render an 8×8px solid circle with a semantic colour.
-- **Icon indicators** (`cross`, `check`, `add`): render a 12×12px circle containing an SVG icon.
+- `tone` controls the colour of the dot or icon.
+- `iconName` controls whether a plain dot or an icon is rendered.
+- **Dot (default)**: when `iconName` is not set, renders an 8×8px solid circle coloured by `tone`.
+- **Icon**: when `iconName` is set, renders an `<sgds-icon>`. Always use icon names ending with `-fill` (e.g. `xcircle-fill`, `check-circle-fill`).
 - The component has no slots, events, or public methods.
 - Colours adapt automatically to day/night theme via semantic tokens.
 
 ## Advanced Considerations
 
-- **Theme-aware colours**: all indicators use semantic colour tokens (`--sgds-danger-surface-default`, `--sgds-success-surface-default`, `--sgds-surface-subtle`, `--sgds-warning-surface-default`, `--sgds-surface-emphasis`) that respond to day/night mode automatically.
-- **Accessibility**: the status dot is a purely visual indicator. Ensure the surrounding context (e.g. text label, `aria-label` on a parent) conveys the status to assistive technologies — do not rely on colour alone.
+- **Theme-aware colours**: all tones use semantic colour tokens (`--sgds-danger-surface-default`, `--sgds-success-surface-default`, `--sgds-surface-subtle`, `--sgds-warning-surface-default`, `--sgds-accent-surface-default`) that respond to day/night mode automatically.
+- **Accessibility**: each dot or icon container has `role="img"` and `aria-label` (set to the `tone` value for dots, or the `iconName` value for icons). Ensure the surrounding context also conveys meaning — do not rely on colour alone.
 - **Inline composition**: the component uses `display: inline-flex`, making it easy to place beside text or inside flex containers.
 
 ## Edge Cases
 
-- **No indicator specified**: defaults to `busy` (red dot).
-- **Invalid indicator value**: renders as a plain dot with the default `--sgds-surface-subtle` background.
+- **No tone specified**: defaults to `accent`.
+- **No iconName specified**: renders a plain dot.
+- **Invalid tone value**: renders as a plain dot with the default `--sgds-surface-subtle` background.
 
 ## Quick Decision Guide
 
-**Which indicator?**
-- User is busy / do not disturb → `busy`
-- User is available / active → `online`
-- User is not available / disconnected → `offline`
-- User is idle / stepped away → `away`
-- Error / removed / rejected → `cross`
-- Success / confirmed / completed → `check`
-- Available action / can be added → `add`
+**Which tone?**
+- Error / critical / blocked → `danger`
+- Completed / active / available → `success`
+- Inactive / disabled / default → `neutral`
+- Caution / pending / needs attention → `warning`
+- Informational / highlight → `accent`
 
 ```html
-<!-- Dot indicators -->
-<sgds-status-dot indicator="busy"></sgds-status-dot>
-<sgds-status-dot indicator="online"></sgds-status-dot>
-<sgds-status-dot indicator="offline"></sgds-status-dot>
-<sgds-status-dot indicator="away"></sgds-status-dot>
+<!-- Dot tones -->
+<sgds-status-dot tone="danger"></sgds-status-dot>
+<sgds-status-dot tone="success"></sgds-status-dot>
+<sgds-status-dot tone="neutral"></sgds-status-dot>
+<sgds-status-dot tone="warning"></sgds-status-dot>
+<sgds-status-dot tone="accent"></sgds-status-dot>
 
-<!-- Icon indicators -->
-<sgds-status-dot indicator="cross"></sgds-status-dot>
-<sgds-status-dot indicator="check"></sgds-status-dot>
-<sgds-status-dot indicator="add"></sgds-status-dot>
+<!-- With icons (use -fill icon names) -->
+<sgds-status-dot iconName="xcircle-fill" tone="danger"></sgds-status-dot>
+<sgds-status-dot iconName="check-circle-fill" tone="success"></sgds-status-dot>
+<sgds-status-dot iconName="exclamation-triangle-fill" tone="warning"></sgds-status-dot>
 ```
 
 ## API Summary
 
 | Attribute | Type | Default | Purpose |
 |---|---|---|---|
-| `indicator` | `busy \| online \| offline \| away \| cross \| check \| add` | `busy` | Controls colour and icon rendering |
+| `tone` | `danger \| success \| neutral \| warning \| accent` | `accent` | Controls the colour of the dot or icon |
+| `iconName` | `string \| undefined` | `undefined` | When set, renders an `<sgds-icon>` instead of a plain dot. Use `-fill` icon names. |
 
 ## Slots
 
@@ -79,7 +81,8 @@ None.
 ---
 
 **For AI agents**:
-1. `indicator` is the only property — it controls both colour and whether an icon is shown.
-2. Dot indicators (`busy`, `online`, `offline`, `away`) render a plain coloured circle; icon indicators (`cross`, `check`, `add`) render a circle with an SVG icon inside.
+1. `tone` controls colour; `iconName` controls whether a dot or icon is rendered.
+2. When `iconName` is not set, a plain coloured dot is rendered. When set, a circle with an `<sgds-icon>` is rendered.
 3. There are no slots, events, or public methods on this component.
 4. Always pair the status dot with a text label or `aria-label` for accessibility — the dot alone does not convey meaning to screen readers.
+5. Always use `-fill` icon names (e.g. `xcircle-fill`, `check-circle-fill`).

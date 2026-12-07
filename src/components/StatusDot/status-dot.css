@@ -4,8 +4,18 @@
   justify-content: center;
 }
 
-/* Default indicator: 8x8 solid circle */
+/* Base shared styles */
 .status-dot {
+  border-radius: var(--sgds-border-radius-full, 9999px);
+  box-shadow: 0 0 0 2px var(--sgds-bg-default);
+}
+
+.status-dot:has(.status-dot--no-icon) {
+  padding: var(--sgds-padding-3-xs);
+}
+
+/* No-icon variant: 8x8 solid circle */
+.status-dot--no-icon {
   width: 8px;
   height: 8px;
   border-radius: var(--sgds-border-radius-full, 9999px);
@@ -13,52 +23,72 @@
   background-color: var(--status-dot-bg);
 }
 
-/* Icon indicator: 12x12 container with padding around inner dot */
+/* Icon variant: container with background layer behind the icon */
 .status-dot--icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 12px;
-  height: 12px;
-  padding: var(--sgds-padding-3-xs);
+  position: relative;
+}
+
+/* Background layer underneath the icon */
+.status-dot--icon::before {
+  content: "";
+  position: absolute;
+  inset: 25%;
   border-radius: var(--sgds-border-radius-full, 9999px);
-  background-color: var(--status-dot-bg);
+  background-color: var(--status-dot-icon-bg);
+  z-index: 0;
 }
 
-.status-dot--icon svg {
-  width: 100%;
-  height: 100%;
+.status-dot--icon sgds-icon {
+  position: relative;
+  z-index: 1;
 }
 
-/* Dot indicators */
-:host([indicator="busy"]) .status-dot {
+/* No-icon tones */
+:host([tone="danger"]) .status-dot--no-icon {
   --status-dot-bg: var(--sgds-danger-surface-default);
 }
 
-:host([indicator="online"]) .status-dot {
+:host([tone="success"]) .status-dot--no-icon {
   --status-dot-bg: var(--sgds-success-surface-default);
 }
 
-:host([indicator="offline"]) .status-dot {
-  --status-dot-bg: var(--sgds-surface-subtle);
+:host([tone="neutral"]) .status-dot--no-icon {
+  --status-dot-bg: var(--sgds-surface-emphasis);
 }
 
-:host([indicator="away"]) .status-dot {
+:host([tone="warning"]) .status-dot--no-icon {
   --status-dot-bg: var(--sgds-warning-surface-default);
 }
 
-/* Icon indicators */
-:host([indicator="cross"]) .status-dot--icon {
-  --status-dot-bg: var(--sgds-danger-surface-default);
-  --status-dot-icon-color: var(--sgds-surface-fixed-light);
+:host([tone="accent"]) .status-dot--no-icon {
+  --status-dot-bg: var(--sgds-accent-surface-default);
 }
 
-:host([indicator="check"]) .status-dot--icon {
-  --status-dot-bg: var(--sgds-success-surface-default);
-  --status-dot-icon-color: var(--sgds-surface-fixed-light);
+/* Icon variant tones — icon color + background layer */
+:host([tone="danger"]) .status-dot--icon {
+  --status-dot-icon-bg: var(--sgds-surface-fixed-light);
+  color: var(--sgds-danger-surface-default);
 }
 
-:host([indicator="add"]) .status-dot--icon {
-  --status-dot-bg: var(--sgds-surface-emphasis);
-  --status-dot-icon-color: var(--sgds-surface-default);
+:host([tone="success"]) .status-dot--icon {
+  --status-dot-icon-bg: var(--sgds-surface-fixed-light);
+  color: var(--sgds-success-surface-default);
+}
+
+:host([tone="neutral"]) .status-dot--icon {
+  --status-dot-icon-bg: var(--sgds-surface-default);
+  color: var(--sgds-surface-subtle);
+}
+
+:host([tone="warning"]) .status-dot--icon {
+  --status-dot-icon-bg: var(--sgds-surface-fixed-dark);
+  color: var(--sgds-warning-surface-default);
+}
+
+:host([tone="accent"]) .status-dot--icon {
+  --status-dot-icon-bg: var(--sgds-surface-fixed-light);
+  color: var(--sgds-accent-surface-default);
 }
