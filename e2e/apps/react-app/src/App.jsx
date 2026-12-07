@@ -10,8 +10,12 @@ import AccordionPage from "./pages/accordion";
 import BadgePage from "./pages/badge";
 import BreadcrumbPage from "./pages/breadcrumb";
 import AppnavPage from "./pages/appnav";
+import BadgePage from "./pages/badge";
+import BreadcrumbPage from "./pages/breadcrumb";
 import ButtonPage from "./pages/button";
 import CardPage from "./pages/card";
+import AvatarGroupPage from "./pages/avatargroup";
+import AvatarPage from "./pages/avatar";
 import CheckboxGroupPage from "./pages/checkboxgroup";
 import CloseButtonPage from "./pages/closebutton";
 import ComboBoxPage from "./pages/combobox";
@@ -27,6 +31,7 @@ import IconPage from "./pages/icon";
 import IconButtonPage from "./pages/iconbutton";
 import IconCardPage from "./pages/iconcard";
 import IconListPage from "./pages/iconlist";
+import ImageCardPage from "./pages/imagecard";
 import InputPage from "./pages/input";
 import ImageCardPage from "./pages/imagecard";
 import LinkPage from "./pages/link";
@@ -36,25 +41,25 @@ import OverflowMenuPage from "./pages/overflowmenu";
 import ModalPage from "./pages/modal";
 import PaginationPage from "./pages/pagination";
 import ProgressBarPage from "./pages/progressbar";
-import RadioGroupPage from "./pages/radiogroup";
 import QuantityTogglePage from "./pages/quantitytoggle";
-import SidebarPage from "./pages/sidebar";
+import RadioGroupPage from "./pages/radiogroup";
 import SelectPage from "./pages/select";
-import SpinnerPage from "./pages/spinner";
-import SkeletonPage from "./pages/skeleton";
 import SidenavPage from "./pages/sidenav";
+import SidebarPage from "./pages/sidebar";
+import SkeletonPage from "./pages/skeleton";
+import SpinnerPage from "./pages/spinner";
 import StepPage from "./pages/step";
 import StepperPage from "./pages/stepper";
-import SubnavPage from "./pages/subnav";
 import SwitchPage from "./pages/switch";
-import StatusDotPage from "./pages/statusdot";
 import SystemBannerPage from "./pages/systembanner";
+import SubnavPage from "./pages/subnav";
 import TabGroupPage from "./pages/tabgroup";
+import TablePage from "./pages/table";
+import TableOfContentsPage from "./pages/tableofcontents";
 import TextareaPage from "./pages/textarea";
 import TableOfContentsPage from "./pages/tableofcontents";
 import ThumbnailCardPage from "./pages/thumbnailcard";
 import ToastContainerPage from "./pages/toastcontainer";
-import TablePage from "./pages/table";
 import TooltipPage from "./pages/tooltip";
 
 function App() {
@@ -69,8 +74,12 @@ function App() {
           <Route path="/badge" element={<BadgePage />} />
           <Route path="/breadcrumb" element={<BreadcrumbPage />} />
           <Route path="/appnav" element={<AppnavPage />} />
+          <Route path="/badge" element={<BadgePage />} />
+          <Route path="/breadcrumb" element={<BreadcrumbPage />} />
           <Route path="/button" element={<ButtonPage />} />
           <Route path="/card" element={<CardPage />} />
+          <Route path="/avatargroup" element={<AvatarGroupPage />} />
+          <Route path="/avatar" element={<AvatarPage />} />
           <Route path="/checkboxgroup" element={<CheckboxGroupPage />} />
           <Route path="/closebutton" element={<CloseButtonPage />} />
           <Route path="/combobox" element={<ComboBoxPage />} />
@@ -86,6 +95,7 @@ function App() {
           <Route path="/iconbutton" element={<IconButtonPage />} />
           <Route path="/iconcard" element={<IconCardPage />} />
           <Route path="/iconlist" element={<IconListPage />} />
+          <Route path="/imagecard" element={<ImageCardPage />} />
           <Route path="/input" element={<InputPage />} />
           <Route path="/imagecard" element={<ImageCardPage />} />
           <Route path="/link" element={<LinkPage />} />
@@ -95,25 +105,25 @@ function App() {
           <Route path="/modal" element={<ModalPage />} />
           <Route path="/pagination" element={<PaginationPage />} />
           <Route path="/progressbar" element={<ProgressBarPage />} />
-          <Route path="/radiogroup" element={<RadioGroupPage />} />
           <Route path="/quantitytoggle" element={<QuantityTogglePage />} />
-          <Route path="/sidebar" element={<SidebarPage />} />
+          <Route path="/radiogroup" element={<RadioGroupPage />} />
           <Route path="/select" element={<SelectPage />} />
-          <Route path="/spinner" element={<SpinnerPage />} />
-          <Route path="/skeleton" element={<SkeletonPage />} />
           <Route path="/sidenav" element={<SidenavPage />} />
+          <Route path="/sidebar" element={<SidebarPage />} />
+          <Route path="/skeleton" element={<SkeletonPage />} />
+          <Route path="/spinner" element={<SpinnerPage />} />
           <Route path="/step" element={<StepPage />} />
           <Route path="/stepper" element={<StepperPage />} />
-          <Route path="/subnav" element={<SubnavPage />} />
           <Route path="/switch" element={<SwitchPage />} />
-          <Route path="/statusdot" element={<StatusDotPage />} />
           <Route path="/systembanner" element={<SystemBannerPage />} />
+          <Route path="/subnav" element={<SubnavPage />} />
           <Route path="/tabgroup" element={<TabGroupPage />} />
+          <Route path="/table" element={<TablePage />} />
+          <Route path="/tableofcontents" element={<TableOfContentsPage />} />
           <Route path="/textarea" element={<TextareaPage />} />
           <Route path="/tableofcontents" element={<TableOfContentsPage />} />
           <Route path="/thumbnailcard" element={<ThumbnailCardPage />} />
           <Route path="/toastcontainer" element={<ToastContainerPage />} />
-          <Route path="/table" element={<TablePage />} />
           <Route path="/tooltip" element={<TooltipPage />} />
         </Route>
       </Routes>

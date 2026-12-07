@@ -1,0 +1,22 @@
+import { html } from "lit";
+import { ifDefined } from "lit/directives/if-defined.js";
+
+export const Template = args => html`
+  <sgds-avatar
+    variant=${ifDefined(args.variant)}
+    size=${ifDefined(args.size)}
+    color=${ifDefined(args.color)}
+    ?outlined=${args.outlined}
+    ?disabled=${args.disabled}
+    initials=${ifDefined(args.initials)}
+    src=${ifDefined(args.src)}
+    alt=${ifDefined(args.alt)}
+    status-position=${ifDefined(args.statusPosition)}
+  ></sgds-avatar>
+`;
+
+export const args = {};
+
+export const parameters = {};
+
+export const play = undefined;

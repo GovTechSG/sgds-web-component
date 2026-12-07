@@ -22,6 +22,7 @@ const renderTokenCell = token => html`
 `;
 
 const STATIC_TOKENS = [
+  { suffix: "12", value: "12px" },
   { suffix: "16", value: "16px" },
   { suffix: "20", value: "20px" },
   { suffix: "24", value: "24px" },

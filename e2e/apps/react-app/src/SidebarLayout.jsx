@@ -28,11 +28,23 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="appnav" title="Appnav">
             <Link to="/appnav"></Link>
           </SgdsSidebarItem>
+          <SgdsSidebarItem name="badge" title="Badge">
+            <Link to="/badge"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="breadcrumb" title="Breadcrumb">
+            <Link to="/breadcrumb"></Link>
+          </SgdsSidebarItem>
           <SgdsSidebarItem name="button" title="Button">
             <Link to="/button"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="card" title="Card">
             <Link to="/card"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatargroup" title="AvatarGroup">
+            <Link to="/avatargroup"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatar" title="Avatar">
+            <Link to="/avatar"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="checkboxgroup" title="CheckboxGroup">
             <Link to="/checkboxgroup"></Link>
@@ -79,9 +91,6 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="iconlist" title="IconList">
             <Link to="/iconlist"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="input" title="Input">
-            <Link to="/input"></Link>
-          </SgdsSidebarItem>
           <SgdsSidebarItem name="imagecard" title="ImageCard">
             <Link to="/imagecard"></Link>
           </SgdsSidebarItem>
@@ -106,26 +115,26 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="progressbar" title="ProgressBar">
             <Link to="/progressbar"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="radiogroup" title="RadioGroup">
-            <Link to="/radiogroup"></Link>
-          </SgdsSidebarItem>
           <SgdsSidebarItem name="quantitytoggle" title="QuantityToggle">
             <Link to="/quantitytoggle"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="sidebar" title="Sidebar">
-            <Link to="/sidebar"></Link>
+          <SgdsSidebarItem name="radiogroup" title="RadioGroup">
+            <Link to="/radiogroup"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="select" title="Select">
             <Link to="/select"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="spinner" title="Spinner">
-            <Link to="/spinner"></Link>
+          <SgdsSidebarItem name="sidenav" title="Sidenav">
+            <Link to="/sidenav"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="sidebar" title="Sidebar">
+            <Link to="/sidebar"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="skeleton" title="Skeleton">
             <Link to="/skeleton"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="sidenav" title="Sidenav">
-            <Link to="/sidenav"></Link>
+          <SgdsSidebarItem name="spinner" title="Spinner">
+            <Link to="/spinner"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="step" title="Step">
             <Link to="/step"></Link>
@@ -133,8 +142,8 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="stepper" title="Stepper">
             <Link to="/stepper"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="subnav" title="Subnav">
-            <Link to="/subnav"></Link>
+          <SgdsSidebarItem name="switch" title="Switch">
+            <Link to="/switch"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="switch" title="Switch">
             <Link to="/switch"></Link>
@@ -145,11 +154,14 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="systembanner" title="SystemBanner">
             <Link to="/systembanner"></Link>
           </SgdsSidebarItem>
+          <SgdsSidebarItem name="subnav" title="Subnav">
+            <Link to="/subnav"></Link>
+          </SgdsSidebarItem>
           <SgdsSidebarItem name="tabgroup" title="TabGroup">
             <Link to="/tabgroup"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="textarea" title="Textarea">
-            <Link to="/textarea"></Link>
+          <SgdsSidebarItem name="table" title="Table">
+            <Link to="/table"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="tableofcontents" title="TableOfContents">
             <Link to="/tableofcontents"></Link>
@@ -159,9 +171,6 @@ export default function SidebarLayout() {
           </SgdsSidebarItem>
           <SgdsSidebarItem name="toastcontainer" title="ToastContainer">
             <Link to="/toastcontainer"></Link>
-          </SgdsSidebarItem>
-          <SgdsSidebarItem name="table" title="Table">
-            <Link to="/table"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="tooltip" title="Tooltip">
             <Link to="/tooltip"></Link>
