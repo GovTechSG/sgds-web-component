@@ -19,7 +19,7 @@ export const Variants = {
 
 // --- Sizes ---
 
-const sizes = ["xs", "sm", "md", "lg", "xl"];
+const sizes = ["2-xs", "xs", "sm", "md", "lg"];
 
 const SizeIconTemplate = _ => html`
   <div class="sgds:flex sgds:gap-lg sgds:items-center">

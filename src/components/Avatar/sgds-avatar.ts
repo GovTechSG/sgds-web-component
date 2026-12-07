@@ -6,8 +6,17 @@ import { SgdsIcon } from "../Icon/sgds-icon";
 import avatarStyle from "./avatar.css";
 
 export type AvatarColor = "brand" | "blue" | "green" | "red" | "yellow" | "purple" | "cyan" | "white" | "black";
-export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type AvatarSize = "2-xs" | "xs" | "sm" | "md" | "lg";
 export type AvatarStatusPosition = "top-right" | "bottom-right";
+
+type IconSize = "xs" | "sm" | "md" | "lg" | "xl" | "2-xl" | "3-xl";
+const AVATAR_TO_ICON_SIZE: Record<AvatarSize, IconSize> = {
+  "2-xs": "xs",
+  xs: "sm",
+  sm: "md",
+  md: "lg",
+  lg: "xl"
+};
 export type AvatarVariant = "icon" | "image" | "initials";
 
 /**
@@ -64,7 +73,7 @@ export class SgdsAvatar extends SgdsElement {
     return html`
       <span class="avatar__icon">
         <slot name="icon">
-          <sgds-icon name="person" size=${this.size}></sgds-icon>
+          <sgds-icon name="person" size=${AVATAR_TO_ICON_SIZE[this.size]}></sgds-icon>
         </slot>
       </span>
     `;

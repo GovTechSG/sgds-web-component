@@ -46,7 +46,7 @@ describe("<sgds-avatar>", () => {
 
   // Size attribute reflection
   describe("size", () => {
-    const sizes: Array<"xs" | "sm" | "md" | "lg" | "xl"> = ["xs", "sm", "md", "lg", "xl"];
+    const sizes: Array<"2-xs" | "xs" | "sm" | "md" | "lg"> = ["2-xs", "xs", "sm", "md", "lg"];
     sizes.forEach(size => {
       it(`reflects size="${size}" attribute on host`, async () => {
         const el = await fixture<SgdsAvatar>(html`<sgds-avatar size="${size}"></sgds-avatar>`);

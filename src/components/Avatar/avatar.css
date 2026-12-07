@@ -23,44 +23,44 @@
   height: var(--avatar-size);
 }
 
-:host([size="xs"]) {
+:host([size="2-xs"]) {
   --avatar-size: var(--sgds-dimension-24);
 }
-:host([size="xs"]) .avatar__initials {
+:host([size="2-xs"]) .avatar__initials {
   font-size: var(--sgds-font-size-10);
   line-height: var(--sgds-line-height-12);
 }
 
-:host([size="sm"]) {
+:host([size="xs"]) {
   --avatar-size: var(--sgds-dimension-32);
 }
-:host([size="sm"]) .avatar__initials {
+:host([size="xs"]) .avatar__initials {
   font-size: var(--sgds-font-size-label-xs);
   line-height: var(--sgds-line-height-3-xs);
 }
 
-:host,
-:host([size="md"]) {
+:host([size="sm"]) {
   --avatar-size: var(--sgds-dimension-40);
 }
-:host([size="md"]) .avatar__initials,
-:host(:not([size])) .avatar__initials {
+:host([size="sm"]) .avatar__initials {
   font-size: var(--sgds-font-size-label-sm);
   line-height: var(--sgds-line-height-2-xs);
 }
 
-:host([size="lg"]) {
+:host,
+:host([size="md"]) {
   --avatar-size: var(--sgds-dimension-48);
 }
-:host([size="lg"]) .avatar__initials {
+:host([size="md"]) .avatar__initials,
+:host(:not([size])) .avatar__initials {
   font-size: var(--sgds-font-size-label-md);
   line-height: var(--sgds-line-height-2-xs);
 }
 
-:host([size="xl"]) {
+:host([size="lg"]) {
   --avatar-size: var(--sgds-dimension-56);
 }
-:host([size="xl"]) .avatar__initials {
+:host([size="lg"]) .avatar__initials {
   font-size: var(--sgds-font-size-heading-xs);
   line-height: var(--sgds-line-height-xs);
 }
