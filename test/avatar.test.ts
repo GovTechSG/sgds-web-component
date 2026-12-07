@@ -5,9 +5,9 @@ import "../src/index";
 
 describe("<sgds-avatar>", () => {
   // Default rendering
-  it("renders with default props (icon variant, md size)", async () => {
+  it("renders with default props (default variant, md size)", async () => {
     const el = await fixture<SgdsAvatar>(html`<sgds-avatar></sgds-avatar>`);
-    expect(el.variant).to.equal("icon");
+    expect(el.variant).to.equal("default");
     expect(el.size).to.equal("md");
     expect(el.tone).to.equal("white");
     expect(el.outlined).to.be.false;
@@ -18,9 +18,9 @@ describe("<sgds-avatar>", () => {
     expect(wrapper).to.exist;
   });
 
-  // Variant: icon
-  it("renders sgds-icon for icon variant", async () => {
-    const el = await fixture<SgdsAvatar>(html`<sgds-avatar variant="icon"></sgds-avatar>`);
+  // Variant: default
+  it("renders sgds-icon for default variant", async () => {
+    const el = await fixture<SgdsAvatar>(html`<sgds-avatar></sgds-avatar>`);
     const icon = el.shadowRoot?.querySelector(".avatar__icon sgds-icon");
     expect(icon).to.exist;
   });
@@ -121,15 +121,6 @@ describe("<sgds-avatar>", () => {
       const statusContainer = el.shadowRoot?.querySelector(".avatar__status");
       expect(statusContainer).to.have.class("avatar__status--bottom-right");
     });
-  });
-
-  // Icon slot
-  it("accepts a custom icon via icon slot", async () => {
-    const el = await fixture<SgdsAvatar>(
-      html`<sgds-avatar variant="icon"><sgds-icon slot="icon" name="star"></sgds-icon></sgds-avatar>`
-    );
-    const iconSlot = el.shadowRoot?.querySelector('slot[name="icon"]') as HTMLSlotElement;
-    expect(iconSlot).to.exist;
   });
 
   // Anchor slot

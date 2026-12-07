@@ -23,9 +23,9 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 ## Behaviour
 
-- Three display variants: `icon` (default person icon), `image` (user photo), and `initials` (1–2 character text).
+- Three display variants: `default` (person icon), `image` (user photo), and `initials` (1–2 character text).
 - Five sizes from `2-xs` (24px) to `lg` (56px); `md` (48px) is the default.
-- Eight tone options for `icon` and `initials` variants: `blue`, `green`, `red`, `yellow`, `purple`, `cyan`, `white` (default), `black`.
+- Eight tone options for the `initials` variant: `blue`, `green`, `red`, `yellow`, `purple`, `cyan`, `white` (default), `black`.
 - `outlined` style available for all tones — renders a tinted background with a toned border instead of a solid fill.
 - Optional `tooltipText` prop — when set, wraps the avatar in an `<sgds-tooltip>` that appears above on hover/focus.
 - Optional status indicator via the `status` slot — positioned at `top-right` (default) or `bottom-right`.
@@ -35,7 +35,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 ## Advanced Considerations
 
-- **Image fallback**: there is no built-in fallback when `src` fails to load — ensure image URLs are valid or switch to `initials` or `icon` variant as a fallback strategy.
+- **Image fallback**: there is no built-in fallback when `src` fails to load — ensure image URLs are valid or switch to `initials` or `default` variant as a fallback strategy.
 - **Initials length**: keep initials to 1–2 characters — longer strings will overflow the circular container.
 - **Tooltip**: the `tooltipText` prop embeds an `<sgds-tooltip>` inside the shadow DOM — no need to wrap the avatar in an external tooltip. Leave `tooltipText` empty to omit the tooltip entirely.
 - **Anchor slot accessibility**: always provide `aria-label` on the anchor element since the link covers the entire avatar surface.
@@ -55,7 +55,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 **Which `variant`?**
 - User has a profile photo → `variant="image"`
 - User has no photo but you know their name → `variant="initials"`
-- Generic placeholder / unknown user → `variant="icon"` (default)
+- Generic placeholder / unknown user → omit `variant` (default shows person icon)
 
 **Which `size`?**
 - Inline with text / compact lists → `2-xs` (24px) or `xs` (32px)
@@ -119,9 +119,9 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 | Attribute | Type | Default | Purpose |
 |---|---|---|---|
-| `variant` | `icon \| image \| initials` | `icon` | Content type displayed inside the avatar |
+| `variant` | `default \| image \| initials` | `default` | Content type displayed inside the avatar |
 | `size` | `2-xs \| xs \| sm \| md \| lg` | `md` | Avatar dimensions (24px → 56px) |
-| `tone` | `blue \| green \| red \| yellow \| purple \| cyan \| white \| black` | `white` | Background tone (icon and initials variants) |
+| `tone` | `blue \| green \| red \| yellow \| purple \| cyan \| white \| black` | `white` | Background tone (initials variant only) |
 | `outlined` | boolean | `false` | Renders outlined style instead of filled |
 | `initials` | string | `""` | Initials text (1–2 characters) for `variant="initials"` |
 | `src` | string | `""` | Image URL for `variant="image"` |
@@ -142,7 +142,6 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 | Slot | Purpose |
 |---|---|
-| `icon` | Custom icon for icon variant (defaults to person icon) |
 | `status` | Status indicator (dot, badge) positioned on the avatar |
 | `anchor` | An `<a>` element to make the avatar clickable. Always include `aria-label`. |
 
@@ -163,7 +162,7 @@ None.
 ---
 
 **For AI agents**:
-1. Always include `tooltiptext` on avatars — it provides essential context on hover, especially for `icon` and `image` variants where the user's identity is not visible as text.
+1. Always include `tooltiptext` on avatars — it provides essential context on hover, especially for `default` and `image` variants where the user's identity is not visible as text.
 2. For `variant="image"`, always set both `src` and `alt` — `alt` is used for accessibility and as the `aria-label` when no anchor is present.
 3. Keep `initials` to 1–2 characters maximum — longer text overflows the circular avatar.
 4. In avatar groups, all children should use the same `size` — mixing sizes produces inconsistent overlap spacing.

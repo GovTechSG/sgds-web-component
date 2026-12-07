@@ -4,8 +4,13 @@ import { html } from "lit";
 
 const VariantTemplate = _ => html`
   <div class="sgds:flex sgds:gap-lg sgds:items-center">
-    <sgds-avatar variant="icon" tooltiptext="Icon avatar"></sgds-avatar>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User photo" tooltiptext="Jane Smith"></sgds-avatar>
+    <sgds-avatar tooltiptext="Icon avatar"></sgds-avatar>
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User photo"
+      tooltiptext="Jane Smith"
+    ></sgds-avatar>
     <sgds-avatar variant="initials" initials="AV" tooltiptext="Alex Volkov"></sgds-avatar>
   </div>
 `;
@@ -24,13 +29,24 @@ const sizes = ["2-xs", "xs", "sm", "md", "lg"];
 const SizesTemplate = _ => html`
   <div class="sgds:flex sgds:flex-col sgds:gap-lg">
     <div class="sgds:flex sgds:gap-lg sgds:items-center">
-      ${sizes.map(s => html`<sgds-avatar variant="icon" size=${s} tooltiptext="${s}"></sgds-avatar>`)}
+      ${sizes.map(s => html`<sgds-avatar size=${s} tooltiptext="${s}"></sgds-avatar>`)}
     </div>
     <div class="sgds:flex sgds:gap-lg sgds:items-center">
-      ${sizes.map(s => html`<sgds-avatar variant="image" size=${s} src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User" tooltiptext="${s}"></sgds-avatar>`)}
+      ${sizes.map(
+        s =>
+          html`<sgds-avatar
+            variant="image"
+            size=${s}
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+            alt="User"
+            tooltiptext="${s}"
+          ></sgds-avatar>`
+      )}
     </div>
     <div class="sgds:flex sgds:gap-lg sgds:items-center">
-      ${sizes.map(s => html`<sgds-avatar variant="initials" size=${s} initials="AV" tone="blue" tooltiptext="${s}"></sgds-avatar>`)}
+      ${sizes.map(
+        s => html`<sgds-avatar variant="initials" size=${s} initials="AV" tone="blue" tooltiptext="${s}"></sgds-avatar>`
+      )}
     </div>
   </div>
 `;
@@ -54,7 +70,16 @@ const ColourFilledTemplate = _ => html`
 
 const ColourOutlinedTemplate = _ => html`
   <div class="sgds:flex sgds:flex-wrap sgds:gap-lg sgds:items-center">
-    ${colors.map(c => html`<sgds-avatar variant="initials" initials="AV" tone=${c} outlined tooltiptext="${c} outlined"></sgds-avatar>`)}
+    ${colors.map(
+      c =>
+        html`<sgds-avatar
+          variant="initials"
+          initials="AV"
+          tone=${c}
+          outlined
+          tooltiptext="${c} outlined"
+        ></sgds-avatar>`
+    )}
   </div>
 `;
 
@@ -109,10 +134,15 @@ export const StatusIndicator = {
 
 const ClickableTemplate = _ => html`
   <div class="sgds:flex sgds:gap-lg sgds:items-center">
-    <sgds-avatar variant="icon" tooltiptext="Go to profile">
+    <sgds-avatar tooltiptext="Go to profile">
       <a slot="anchor" href="#profile" aria-label="Go to profile"></a>
     </sgds-avatar>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User" tooltiptext="Jane Smith">
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User"
+      tooltiptext="Jane Smith"
+    >
       <a slot="anchor" href="#profile" aria-label="Go to profile"></a>
     </sgds-avatar>
     <sgds-avatar variant="initials" initials="AV" tone="blue" tooltiptext="Alex Volkov">
@@ -133,7 +163,13 @@ export const Clickable = {
 const DisabledTemplate = _ => html`
   <div class="sgds:flex sgds:gap-lg sgds:items-center">
     <sgds-avatar disabled tooltiptext="Disabled user"></sgds-avatar>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User" disabled tooltiptext="Disabled user"></sgds-avatar>
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User"
+      disabled
+      tooltiptext="Disabled user"
+    ></sgds-avatar>
     <sgds-avatar variant="initials" initials="AV" tone="blue" disabled tooltiptext="Disabled user"></sgds-avatar>
   </div>
 `;
@@ -150,37 +186,37 @@ export const Disabled = {
 const GroupTemplate = _ => html`
   <div class="sgds:flex sgds:flex-col sgds:gap-lg">
     <sgds-avatar-group>
-      <sgds-avatar variant="initials" initials="A1" tone="purple" tooltiptext="Alice"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A2" tone="blue" tooltiptext="Bob"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A3" tone="green" tooltiptext="Charlie"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="AL" tone="purple" tooltiptext="Alice"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="BT" tone="blue" tooltiptext="Bob"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="CW" tone="green" tooltiptext="Charlie"></sgds-avatar>
     </sgds-avatar-group>
     <sgds-avatar-group>
-      <sgds-avatar variant="initials" initials="A1" tone="purple" tooltiptext="Alice"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A2" tone="blue" tooltiptext="Bob"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A3" tone="green" tooltiptext="Charlie"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A4" tone="red" tooltiptext="Diana"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A5" tone="purple" tooltiptext="Eve"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="AL" tone="purple" tooltiptext="Alice"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="BT" tone="blue" tooltiptext="Bob"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="CW" tone="green" tooltiptext="Charlie"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="DL" tone="red" tooltiptext="Diana"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="EM" tone="purple" tooltiptext="Eve"></sgds-avatar>
     </sgds-avatar-group>
     <sgds-avatar-group>
-      <sgds-avatar variant="initials" initials="A1" tone="purple" tooltiptext="Alice"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A2" tone="blue" tooltiptext="Bob"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A3" tone="green" tooltiptext="Charlie"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A4" tone="red" tooltiptext="Diana"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A5" tone="purple" tooltiptext="Eve"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A6" tone="cyan" tooltiptext="Frank"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A7" tone="yellow" tooltiptext="Grace"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="AL" tone="purple" tooltiptext="Alice"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="BT" tone="blue" tooltiptext="Bob"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="CW" tone="green" tooltiptext="Charlie"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="DL" tone="red" tooltiptext="Diana"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="EM" tone="purple" tooltiptext="Eve"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="FK" tone="cyan" tooltiptext="Frank"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="GH" tone="yellow" tooltiptext="Grace"></sgds-avatar>
     </sgds-avatar-group>
   </div>
 `;
 
 const GroupOutlinedTemplate = _ => html`
   <sgds-avatar-group outlined>
-    <sgds-avatar variant="initials" initials="A1" tone="purple" tooltiptext="Alice"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="A2" tone="blue" tooltiptext="Bob"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="A3" tone="green" tooltiptext="Charlie"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="A4" tone="red" tooltiptext="Diana"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="A5" tone="purple" tooltiptext="Eve"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="A6" tone="cyan" tooltiptext="Frank"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AL" tone="purple" tooltiptext="Alice"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="BT" tone="blue" tooltiptext="Bob"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="CW" tone="green" tooltiptext="Charlie"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="DL" tone="red" tooltiptext="Diana"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="EM" tone="purple" tooltiptext="Eve"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="FK" tone="cyan" tooltiptext="Frank"></sgds-avatar>
   </sgds-avatar-group>
 `;
 
@@ -189,12 +225,12 @@ const GroupSizesTemplate = _ => html`
     ${sizes.map(
       s => html`
         <sgds-avatar-group>
-          <sgds-avatar variant="initials" initials="A1" tone="purple" size=${s} tooltiptext="Alice"></sgds-avatar>
-          <sgds-avatar variant="initials" initials="A2" tone="blue" size=${s} tooltiptext="Bob"></sgds-avatar>
-          <sgds-avatar variant="initials" initials="A3" tone="green" size=${s} tooltiptext="Charlie"></sgds-avatar>
-          <sgds-avatar variant="initials" initials="A4" tone="red" size=${s} tooltiptext="Diana"></sgds-avatar>
-          <sgds-avatar variant="initials" initials="A5" tone="purple" size=${s} tooltiptext="Eve"></sgds-avatar>
-          <sgds-avatar variant="initials" initials="A6" tone="cyan" size=${s} tooltiptext="Frank"></sgds-avatar>
+          <sgds-avatar variant="initials" initials="AL" tone="purple" size=${s} tooltiptext="Alice"></sgds-avatar>
+          <sgds-avatar variant="initials" initials="BT" tone="blue" size=${s} tooltiptext="Bob"></sgds-avatar>
+          <sgds-avatar variant="initials" initials="CW" tone="green" size=${s} tooltiptext="Charlie"></sgds-avatar>
+          <sgds-avatar variant="initials" initials="DL" tone="red" size=${s} tooltiptext="Diana"></sgds-avatar>
+          <sgds-avatar variant="initials" initials="EM" tone="purple" size=${s} tooltiptext="Eve"></sgds-avatar>
+          <sgds-avatar variant="initials" initials="FK" tone="cyan" size=${s} tooltiptext="Frank"></sgds-avatar>
         </sgds-avatar-group>
       `
     )}
@@ -224,22 +260,52 @@ export const GroupSizes = {
 
 const GroupClickableTemplate = _ => html`
   <sgds-avatar-group>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User 1" tooltiptext="User 1">
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User 1"
+      tooltiptext="User 1"
+    >
       <a slot="anchor" href="#user-1" aria-label="View User 1 profile"></a>
     </sgds-avatar>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User 2" tooltiptext="User 2">
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User 2"
+      tooltiptext="User 2"
+    >
       <a slot="anchor" href="#user-2" aria-label="View User 2 profile"></a>
     </sgds-avatar>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User 3" tooltiptext="User 3">
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User 3"
+      tooltiptext="User 3"
+    >
       <a slot="anchor" href="#user-3" aria-label="View User 3 profile"></a>
     </sgds-avatar>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User 4" tooltiptext="User 4">
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User 4"
+      tooltiptext="User 4"
+    >
       <a slot="anchor" href="#user-4" aria-label="View User 4 profile"></a>
     </sgds-avatar>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User 5" tooltiptext="User 5">
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User 5"
+      tooltiptext="User 5"
+    >
       <a slot="anchor" href="#user-5" aria-label="View User 5 profile"></a>
     </sgds-avatar>
-    <sgds-avatar variant="image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face" alt="User 6" tooltiptext="User 6">
+    <sgds-avatar
+      variant="image"
+      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face"
+      alt="User 6"
+      tooltiptext="User 6"
+    >
       <a slot="anchor" href="#user-6" aria-label="View User 6 profile"></a>
     </sgds-avatar>
   </sgds-avatar-group>

@@ -6,9 +6,9 @@ import { SgdsIcon, type IconSize } from "../Icon/sgds-icon";
 import { SgdsTooltip } from "../Tooltip/sgds-tooltip";
 import avatarStyle from "./avatar.css";
 
-export type AvatarTone = "blue" | "green" | "red" | "yellow" | "purple" | "cyan" | "white" | "black";
 export type AvatarSize = "2-xs" | "xs" | "sm" | "md" | "lg";
 export type AvatarStatusPosition = "top-right" | "bottom-right";
+export type AvatarTone = "blue" | "green" | "red" | "yellow" | "purple" | "cyan" | "white" | "black";
 
 const AVATAR_TO_ICON_SIZE: Record<AvatarSize, IconSize> = {
   "2-xs": "xs",
@@ -17,12 +17,11 @@ const AVATAR_TO_ICON_SIZE: Record<AvatarSize, IconSize> = {
   md: "lg",
   lg: "xl"
 };
-export type AvatarVariant = "icon" | "image" | "initials";
+export type AvatarVariant = "default" | "image" | "initials";
 
 /**
  * @summary An avatar displays a user's profile image, initials, or a default icon.
  *
- * @slot icon - Custom icon to display for icon variant. Defaults to a person icon.
  * @slot status - Status indicator content (e.g. dot, badge) positioned on the avatar.
  * @slot anchor - An anchor element to make the avatar clickable/navigable.
  */
@@ -35,12 +34,12 @@ export class SgdsAvatar extends SgdsElement {
   static styles = [...SgdsElement.styles, avatarStyle];
 
   /** The content type displayed inside the avatar. */
-  @property({ type: String, reflect: true }) variant: AvatarVariant = "icon";
+  @property({ type: String, reflect: true }) variant: AvatarVariant = "default";
 
   /** The size of the avatar. */
   @property({ type: String, reflect: true }) size: AvatarSize = "md";
 
-  /** The background tone of the avatar. Applies to icon and initials variants. */
+  /** The background tone of the avatar. Applies to the initials variant only. */
   @property({ type: String, reflect: true }) tone: AvatarTone = "white";
 
   /** Whether the initials variant uses an outlined style instead of filled. */
@@ -73,12 +72,10 @@ export class SgdsAvatar extends SgdsElement {
     this._hasAnchor = assigned.length > 0;
   }
 
-  private _renderIcon() {
+  private _renderDefault() {
     return html`
       <span class="avatar__icon">
-        <slot name="icon">
-          <sgds-icon name="person" size=${AVATAR_TO_ICON_SIZE[this.size]}></sgds-icon>
-        </slot>
+        <sgds-icon name="person" size=${AVATAR_TO_ICON_SIZE[this.size]}></sgds-icon>
       </span>
     `;
   }
@@ -96,16 +93,16 @@ export class SgdsAvatar extends SgdsElement {
         return this._renderImage();
       case "initials":
         return this._renderInitials();
-      case "icon":
+      case "default":
       default:
-        return this._renderIcon();
+        return this._renderDefault();
     }
   }
 
   render() {
     const wrapperClasses = {
       avatar__wrapper: true,
-      [`avatar-tone-${this.tone}`]: true,
+      [`avatar-tone-${this.tone}`]: this.variant === "initials",
       "avatar--outlined": this.outlined,
       "avatar--disabled": this.disabled
     };
