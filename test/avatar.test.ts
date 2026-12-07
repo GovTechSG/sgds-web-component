@@ -9,7 +9,7 @@ describe("<sgds-avatar>", () => {
     const el = await fixture<SgdsAvatar>(html`<sgds-avatar></sgds-avatar>`);
     expect(el.variant).to.equal("icon");
     expect(el.size).to.equal("md");
-    expect(el.color).to.equal("white");
+    expect(el.tone).to.equal("white");
     expect(el.outlined).to.be.false;
     expect(el.disabled).to.be.false;
     expect(el.statusPosition).to.equal("top-right");
@@ -56,27 +56,27 @@ describe("<sgds-avatar>", () => {
   });
 
   // Color
-  describe("color", () => {
-    it("applies brand color class", async () => {
+  describe("tone", () => {
+    it("applies green tone class", async () => {
       const el = await fixture<SgdsAvatar>(
-        html`<sgds-avatar variant="initials" initials="AV" color="brand"></sgds-avatar>`
+        html`<sgds-avatar variant="initials" initials="AV" tone="green"></sgds-avatar>`
       );
       const wrapper = el.shadowRoot?.querySelector(".avatar__wrapper");
-      expect(wrapper).to.have.class("avatar--color-brand");
+      expect(wrapper).to.have.class("avatar-tone-green");
     });
 
-    it("applies blue color class", async () => {
+    it("applies blue tone class", async () => {
       const el = await fixture<SgdsAvatar>(
-        html`<sgds-avatar variant="initials" initials="AV" color="blue"></sgds-avatar>`
+        html`<sgds-avatar variant="initials" initials="AV" tone="blue"></sgds-avatar>`
       );
       const wrapper = el.shadowRoot?.querySelector(".avatar__wrapper");
-      expect(wrapper).to.have.class("avatar--color-blue");
+      expect(wrapper).to.have.class("avatar-tone-blue");
     });
 
-    it("applies white color class by default", async () => {
+    it("applies white tone class by default", async () => {
       const el = await fixture<SgdsAvatar>(html`<sgds-avatar variant="initials" initials="AV"></sgds-avatar>`);
       const wrapper = el.shadowRoot?.querySelector(".avatar__wrapper");
-      expect(wrapper).to.have.class("avatar--color-white");
+      expect(wrapper).to.have.class("avatar-tone-white");
     });
   });
 
@@ -144,6 +144,28 @@ describe("<sgds-avatar>", () => {
     const el = await fixture<SgdsAvatar>(html`<sgds-avatar></sgds-avatar>`);
     const avatar = el.shadowRoot?.querySelector(".avatar");
     expect(avatar).to.not.have.class("avatar--clickable");
+  });
+
+  // Tooltip
+  describe("tooltip", () => {
+    it("renders sgds-tooltip when tooltipText is set", async () => {
+      const el = await fixture<SgdsAvatar>(html`<sgds-avatar tooltiptext="John Doe"></sgds-avatar>`);
+      const tooltip = el.shadowRoot?.querySelector("sgds-tooltip");
+      expect(tooltip).to.exist;
+      expect(tooltip?.getAttribute("content")).to.equal("John Doe");
+    });
+
+    it("does not render sgds-tooltip when tooltipText is empty", async () => {
+      const el = await fixture<SgdsAvatar>(html`<sgds-avatar></sgds-avatar>`);
+      const tooltip = el.shadowRoot?.querySelector("sgds-tooltip");
+      expect(tooltip).to.not.exist;
+    });
+
+    it("sets tooltip placement to top", async () => {
+      const el = await fixture<SgdsAvatar>(html`<sgds-avatar tooltiptext="John Doe"></sgds-avatar>`);
+      const tooltip = el.shadowRoot?.querySelector("sgds-tooltip");
+      expect(tooltip?.getAttribute("placement")).to.equal("top");
+    });
   });
 
   // Property updates

@@ -519,12 +519,12 @@ const htmlOverrides: Record<string, HtmlOverrideFn> = {
       </sgds-table-of-contents>`,
 
   "sgds-avatar-group": () => `<sgds-avatar-group>
-        <sgds-avatar variant="initials" initials="A1" color="brand"></sgds-avatar>
-        <sgds-avatar variant="initials" initials="A2" color="blue"></sgds-avatar>
-        <sgds-avatar variant="initials" initials="A3" color="green"></sgds-avatar>
-        <sgds-avatar variant="initials" initials="A4" color="red"></sgds-avatar>
-        <sgds-avatar variant="initials" initials="A5" color="purple"></sgds-avatar>
-        <sgds-avatar variant="initials" initials="A6" color="cyan"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A1" tone="purple"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A2" tone="green"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A3" tone="red"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A4" tone="yellow"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A5" tone="purple"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A6" tone="cyan"></sgds-avatar>
       </sgds-avatar-group>`,
 };
 
@@ -782,12 +782,12 @@ const jsxOverrides: Record<string, JsxOverrideFn> = {
   "sgds-avatar-group": () => ({
     imports: ["SgdsAvatarGroup", "SgdsAvatar"],
     jsx: `      <SgdsAvatarGroup>
-        <SgdsAvatar variant="initials" initials="A1" color="brand"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A2" color="blue"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A3" color="green"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A4" color="red"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A5" color="purple"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A6" color="cyan"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A1" tone="purple"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A2" tone="green"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A3" tone="red"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A4" tone="yellow"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A5" tone="purple"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A6" tone="cyan"></SgdsAvatar>
       </SgdsAvatarGroup>`,
   }),
 };

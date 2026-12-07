@@ -8,7 +8,7 @@ import "@govtechsg/sgds-web-component/components/Avatar/index.js";
       Avatar
     </h1>
     <div class="sgds:mt-gap-text-md">
-      <sgds-avatar variant="icon" size="md" color="white" status-position="top-right">
+      <sgds-avatar variant="icon" size="md" tone="white" status-position="top-right">
         <sgds-icon slot="icon" name="placeholder" size="md"></sgds-icon>
       </sgds-avatar>
     </div>

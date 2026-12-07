@@ -2,14 +2,14 @@ import SgdsElement from "../../base/sgds-element";
 import { html } from "lit";
 import { property, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
-import { SgdsIcon } from "../Icon/sgds-icon";
+import { SgdsIcon, type IconSize } from "../Icon/sgds-icon";
+import { SgdsTooltip } from "../Tooltip/sgds-tooltip";
 import avatarStyle from "./avatar.css";
 
-export type AvatarColor = "brand" | "blue" | "green" | "red" | "yellow" | "purple" | "cyan" | "white" | "black";
+export type AvatarTone = "blue" | "green" | "red" | "yellow" | "purple" | "cyan" | "white" | "black";
 export type AvatarSize = "2-xs" | "xs" | "sm" | "md" | "lg";
 export type AvatarStatusPosition = "top-right" | "bottom-right";
 
-type IconSize = "xs" | "sm" | "md" | "lg" | "xl" | "2-xl" | "3-xl";
 const AVATAR_TO_ICON_SIZE: Record<AvatarSize, IconSize> = {
   "2-xs": "xs",
   xs: "sm",
@@ -28,7 +28,8 @@ export type AvatarVariant = "icon" | "image" | "initials";
  */
 export class SgdsAvatar extends SgdsElement {
   static dependencies = {
-    "sgds-icon": SgdsIcon
+    "sgds-icon": SgdsIcon,
+    "sgds-tooltip": SgdsTooltip
   };
 
   static styles = [...SgdsElement.styles, avatarStyle];
@@ -39,8 +40,8 @@ export class SgdsAvatar extends SgdsElement {
   /** The size of the avatar. */
   @property({ type: String, reflect: true }) size: AvatarSize = "md";
 
-  /** The background color of the avatar. Applies to icon and initials variants. */
-  @property({ type: String, reflect: true }) color: AvatarColor = "white";
+  /** The background tone of the avatar. Applies to icon and initials variants. */
+  @property({ type: String, reflect: true }) tone: AvatarTone = "white";
 
   /** Whether the initials variant uses an outlined style instead of filled. */
   @property({ type: Boolean, reflect: true }) outlined = false;
@@ -59,6 +60,9 @@ export class SgdsAvatar extends SgdsElement {
 
   /** Position of the status indicator slot. */
   @property({ type: String, reflect: true }) statusPosition: AvatarStatusPosition = "top-right";
+
+  /** Text to display in a tooltip above the avatar on hover. When empty, no tooltip is rendered. */
+  @property({ type: String }) tooltipText = "";
 
   /** @internal */
   @state() _hasAnchor = false;
@@ -101,7 +105,7 @@ export class SgdsAvatar extends SgdsElement {
   render() {
     const wrapperClasses = {
       avatar__wrapper: true,
-      [`avatar--color-${this.color}`]: true,
+      [`avatar-tone-${this.tone}`]: true,
       "avatar--outlined": this.outlined,
       "avatar--disabled": this.disabled
     };
@@ -117,7 +121,7 @@ export class SgdsAvatar extends SgdsElement {
       "avatar--clickable": this._hasAnchor
     };
 
-    return html`
+    const avatar = html`
       <div
         class=${classMap(avatarClasses)}
         role=${this._hasAnchor ? "presentation" : "img"}
@@ -130,6 +134,12 @@ export class SgdsAvatar extends SgdsElement {
         <slot name="anchor" @slotchange=${this._handleAnchorSlotChange}></slot>
       </div>
     `;
+
+    if (this.tooltipText) {
+      return html`<sgds-tooltip content=${this.tooltipText} placement="top">${avatar}</sgds-tooltip>`;
+    }
+
+    return avatar;
   }
 }
 

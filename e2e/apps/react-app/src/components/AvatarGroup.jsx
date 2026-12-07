@@ -4,12 +4,12 @@ export const AvatarGroup = () => {
   return (
     <>
       <SgdsAvatarGroup>
-        <SgdsAvatar variant="initials" initials="A1" color="brand"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A2" color="blue"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A3" color="green"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A4" color="red"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A5" color="purple"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A6" color="cyan"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A1" tone="purple"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A2" tone="blue"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A3" tone="green"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A4" tone="red"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A5" tone="purple"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A6" tone="cyan"></SgdsAvatar>
       </SgdsAvatarGroup>
     </>
   );

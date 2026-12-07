@@ -1,6 +1,6 @@
 ---
 name: "sgds-components"
-description: "Use when users ask about any SGDS web component (<sgds-*>) — accordion, alert, badge, breadcrumb, button, card, checkbox, close-button, combo-box, data-table, datepicker, description-list, divider, drawer, dropdown, file-upload, footer, icon, icon-button, icon-card, icon-list, image-card, input, link, mainnav, masthead, modal, overflow-menu, pagination, progress-bar, quantity-toggle, radio, select, sidebar, sidenav, skeleton, spinner, stepper, subnav, switch, system-banner, tab, table, table-of-contents, textarea, thumbnail-card, toast, or tooltip. Complete reference including installation. For framework integration (React, Next.js, Vue, Angular), see sgds-getting-started."
+description: "Use when users ask about any SGDS web component (<sgds-*>) — accordion, alert, avatar, avatar-group, badge, breadcrumb, button, card, checkbox, close-button, combo-box, data-table, datepicker, description-list, divider, drawer, dropdown, file-upload, footer, icon, icon-button, icon-card, icon-list, image-card, input, link, mainnav, masthead, modal, overflow-menu, pagination, progress-bar, quantity-toggle, radio, select, sidebar, sidenav, skeleton, spinner, stepper, subnav, switch, system-banner, tab, table, table-of-contents, textarea, thumbnail-card, toast, or tooltip. Complete reference including installation. For framework integration (React, Next.js, Vue, Angular), see sgds-getting-started."
 metadata:
   author: singapore-design-system
   version: "0.0.0"
@@ -82,6 +82,8 @@ When a user reports unexpected component behaviour (wrong event, property not re
 | **Layout** | Divider | [→ references/divider.md](references/divider.md) |
 | **Layout** | Drawer | [→ references/drawer.md](references/drawer.md) |
 | **Layout** | Modal | [→ references/modal.md](references/modal.md) |
+| **Content** | Avatar | [→ references/avatar.md](references/avatar.md) |
+| **Content** | Avatar Group | [→ references/avatar.md](references/avatar.md) |
 | **Content** | Badge | [→ references/badge.md](references/badge.md) |
 | **Content** | Card | [→ references/card.md](references/card.md) |
 | **Content** | Icon Card | [→ references/icon-card.md](references/icon-card.md) |

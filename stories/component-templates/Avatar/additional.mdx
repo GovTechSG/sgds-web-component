@@ -12,31 +12,23 @@ The avatar supports three content variants:
 
 ## Sizes
 
-Five sizes are available: `xs` (24px), `sm` (32px), `md` (40px, default), `lg` (48px), and `xl` (56px). Set the `size` prop to change the avatar dimensions. The icon and initials text scale proportionally.
+Five sizes are available: `2-xs` (24px), `xs` (32px), `sm` (40px), `md` (48px, default), and `lg` (56px). Set the `size` prop to change the avatar dimensions. The icon and initials text scale proportionally.
 
-<Canvas of={AvatarStories.SizesIcon}>
-  <Story of={AvatarStories.SizesIcon} />
+<Canvas of={AvatarStories.Sizes}>
+  <Story of={AvatarStories.Sizes} />
 </Canvas>
 
-<Canvas of={AvatarStories.SizesImage}>
-  <Story of={AvatarStories.SizesImage} />
-</Canvas>
+## Tones (filled)
 
-<Canvas of={AvatarStories.SizesInitials}>
-  <Story of={AvatarStories.SizesInitials} />
-</Canvas>
-
-## Colours (filled)
-
-Set the `color` prop to change the background colour for icon and initials variants. Nine colours are available: `brand`, `blue`, `green`, `red`, `yellow`, `purple`, `cyan`, `white` (default), and `black`.
+Set the `tone` prop to change the background colour for icon and initials variants. Eight tones are available: `blue`, `green`, `red`, `yellow`, `purple`, `cyan`, `white` (default), and `black`.
 
 <Canvas of={AvatarStories.ColoursFilled}>
   <Story of={AvatarStories.ColoursFilled} />
 </Canvas>
 
-## Colours (outlined)
+## Tones (outlined)
 
-Set the `outlined` prop to use a lighter, bordered style. Each colour maps to its corresponding muted surface and border tokens.
+Set the `outlined` prop to use a lighter, bordered style. Each tone maps to its corresponding muted surface and border tokens.
 
 <Canvas of={AvatarStories.ColoursOutlined}>
   <Story of={AvatarStories.ColoursOutlined} />
@@ -57,7 +49,7 @@ The slot accepts any content, such as a coloured dot, a dot with an icon, or a n
 Pass an `<a>` element in the `anchor` slot to make the avatar navigable. The anchor stretches over the entire avatar as an invisible overlay. When present, the avatar shows a pointer cursor, a translucent hover overlay, and a focus ring on keyboard navigation.
 
 ```html
-<sgds-avatar variant="initials" initials="AV" color="brand">
+<sgds-avatar variant="initials" initials="AV" tone="blue">
   <a slot="anchor" href="/profile" aria-label="Go to profile"></a>
 </sgds-avatar>
 ```
