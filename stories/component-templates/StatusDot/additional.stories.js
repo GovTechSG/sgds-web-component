@@ -1,32 +1,32 @@
 import { html } from "lit";
 
-const DotVariantsTemplate = () => html`
+const DotIndicatorsTemplate = () => html`
   <div style="display: flex; align-items: center; gap: 16px;">
-    <sgds-status-dot variant="busy"></sgds-status-dot>
-    <sgds-status-dot variant="online"></sgds-status-dot>
-    <sgds-status-dot variant="offline"></sgds-status-dot>
-    <sgds-status-dot variant="away"></sgds-status-dot>
+    <sgds-status-dot indicator="busy"></sgds-status-dot>
+    <sgds-status-dot indicator="online"></sgds-status-dot>
+    <sgds-status-dot indicator="offline"></sgds-status-dot>
+    <sgds-status-dot indicator="away"></sgds-status-dot>
   </div>
 `;
 
-const IconVariantsTemplate = () => html`
+const IconIndicatorsTemplate = () => html`
   <div style="display: flex; align-items: center; gap: 16px;">
-    <sgds-status-dot variant="cross"></sgds-status-dot>
-    <sgds-status-dot variant="check"></sgds-status-dot>
-    <sgds-status-dot variant="add"></sgds-status-dot>
+    <sgds-status-dot indicator="cross"></sgds-status-dot>
+    <sgds-status-dot indicator="check"></sgds-status-dot>
+    <sgds-status-dot indicator="add"></sgds-status-dot>
   </div>
 `;
 
-export const DotVariants = {
-  render: DotVariantsTemplate.bind({}),
-  name: "Dot Variants",
+export const DotIndicators = {
+  render: DotIndicatorsTemplate.bind({}),
+  name: "Dot Indicators",
   args: {},
   parameters: {}
 };
 
-export const IconVariants = {
-  render: IconVariantsTemplate.bind({}),
-  name: "Icon Variants",
+export const IconIndicators = {
+  render: IconIndicatorsTemplate.bind({}),
+  name: "Icon Indicators",
   args: {},
   parameters: {}
 };
@@ -34,48 +34,48 @@ export const IconVariants = {
 export const Busy = {
   render: Template.bind({}),
   name: "Busy",
-  args: { variant: "busy" },
+  args: { indicator: "busy" },
   parameters: {}
 };
 
 export const Online = {
   render: Template.bind({}),
   name: "Online",
-  args: { variant: "online" },
+  args: { indicator: "online" },
   parameters: {}
 };
 
 export const Offline = {
   render: Template.bind({}),
   name: "Offline",
-  args: { variant: "offline" },
+  args: { indicator: "offline" },
   parameters: {}
 };
 
 export const Away = {
   render: Template.bind({}),
   name: "Away",
-  args: { variant: "away" },
+  args: { indicator: "away" },
   parameters: {}
 };
 
 export const Cross = {
   render: Template.bind({}),
   name: "Cross",
-  args: { variant: "cross" },
+  args: { indicator: "cross" },
   parameters: {}
 };
 
 export const Check = {
   render: Template.bind({}),
   name: "Check",
-  args: { variant: "check" },
+  args: { indicator: "check" },
   parameters: {}
 };
 
 export const Add = {
   render: Template.bind({}),
   name: "Add",
-  args: { variant: "add" },
+  args: { indicator: "add" },
   parameters: {}
 };

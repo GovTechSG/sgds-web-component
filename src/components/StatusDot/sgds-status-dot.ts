@@ -4,7 +4,7 @@ import { svg } from "lit/static-html.js";
 import SgdsElement from "../../base/sgds-element";
 import statusDotStyle from "./status-dot.css";
 
-const ICON_VARIANTS: StatusDotVariant[] = ["cross", "check", "add"];
+const ICON_INDICATORS: StatusDotIndicator[] = ["cross", "check", "add"];
 
 /**
  * @summary Status dot is a small, circular indicator that conveys notifications or status information.
@@ -12,11 +12,11 @@ const ICON_VARIANTS: StatusDotVariant[] = ["cross", "check", "add"];
 export class SgdsStatusDot extends SgdsElement {
   static styles = [...SgdsElement.styles, statusDotStyle];
 
-  /** The variant of the status dot. */
-  @property({ type: String, reflect: true }) variant: StatusDotVariant = "busy";
+  /** The indicator of the status dot. */
+  @property({ type: String, reflect: true }) indicator: StatusDotIndicator = "busy";
 
   private _renderIcon() {
-    switch (this.variant) {
+    switch (this.indicator) {
       case "cross":
         return svg`
           <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -41,14 +41,14 @@ export class SgdsStatusDot extends SgdsElement {
   }
 
   render() {
-    if (ICON_VARIANTS.includes(this.variant)) {
-      return html` <div class="status-dot--icon" role="img" aria-label=${this.variant}>${this._renderIcon()}</div> `;
+    if (ICON_INDICATORS.includes(this.indicator)) {
+      return html` <div class="status-dot--icon" role="img" aria-label=${this.indicator}>${this._renderIcon()}</div> `;
     }
 
-    return html`<div class="status-dot" role="img" aria-label=${this.variant}></div>`;
+    return html`<div class="status-dot" role="img" aria-label=${this.indicator}></div>`;
   }
 }
 
-export type StatusDotVariant = "busy" | "online" | "offline" | "away" | "cross" | "check" | "add";
+export type StatusDotIndicator = "busy" | "online" | "offline" | "away" | "cross" | "check" | "add";
 
 export default SgdsStatusDot;

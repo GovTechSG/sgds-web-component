@@ -1,6 +1,7 @@
 import { SgdsStatusDot } from "./sgds-status-dot";
+import { register } from "../../utils/ce-registry";
 
-customElements.define("sgds-status-dot", SgdsStatusDot);
+register("sgds-status-dot", SgdsStatusDot);
 
 declare global {
   interface HTMLElementTagNameMap {

@@ -4,7 +4,7 @@
   justify-content: center;
 }
 
-/* Default variant: 8x8 solid circle */
+/* Default indicator: 8x8 solid circle */
 .status-dot {
   width: 8px;
   height: 8px;
@@ -13,7 +13,7 @@
   background-color: var(--status-dot-bg);
 }
 
-/* Icon variant: 12x12 container with padding around inner dot */
+/* Icon indicator: 12x12 container with padding around inner dot */
 .status-dot--icon {
   display: flex;
   align-items: center;
@@ -30,35 +30,35 @@
   height: 100%;
 }
 
-/* Dot variants */
-:host([variant="busy"]) .status-dot {
+/* Dot indicators */
+:host([indicator="busy"]) .status-dot {
   --status-dot-bg: var(--sgds-danger-surface-default);
 }
 
-:host([variant="online"]) .status-dot {
+:host([indicator="online"]) .status-dot {
   --status-dot-bg: var(--sgds-success-surface-default);
 }
 
-:host([variant="offline"]) .status-dot {
+:host([indicator="offline"]) .status-dot {
   --status-dot-bg: var(--sgds-surface-subtle);
 }
 
-:host([variant="away"]) .status-dot {
+:host([indicator="away"]) .status-dot {
   --status-dot-bg: var(--sgds-warning-surface-default);
 }
 
-/* Icon variants */
-:host([variant="cross"]) .status-dot--icon {
+/* Icon indicators */
+:host([indicator="cross"]) .status-dot--icon {
   --status-dot-bg: var(--sgds-danger-surface-default);
   --status-dot-icon-color: var(--sgds-surface-fixed-light);
 }
 
-:host([variant="check"]) .status-dot--icon {
+:host([indicator="check"]) .status-dot--icon {
   --status-dot-bg: var(--sgds-success-surface-default);
   --status-dot-icon-color: var(--sgds-surface-fixed-light);
 }
 
-:host([variant="add"]) .status-dot--icon {
+:host([indicator="add"]) .status-dot--icon {
   --status-dot-bg: var(--sgds-surface-emphasis);
   --status-dot-icon-color: var(--sgds-surface-default);
 }

@@ -9,7 +9,7 @@ import "@govtechsg/sgds-web-component";
     <div class="sgds-container-sidebar sgds:py-layout-md">
       <h1 class="sgds:text-display-sm sgds:font-bold sgds:leading-xl sgds:tracking-tighter sgds:mb-gap-text-2-xl">StatusDot</h1>
       <div class="sgds:mt-gap-text-md">
-        <sgds-status-dot variant="busy"></sgds-status-dot>
+        <sgds-status-dot indicator="busy"></sgds-status-dot>
       </div>
     </div>
   `,
