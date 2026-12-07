@@ -1,7 +1,7 @@
 import { html } from "lit";
 
 const DotIndicatorsTemplate = () => html`
-  <div style="display: flex; align-items: center; gap: 16px;">
+  <div class="sgds:flex sgds:items-center sgds:gap-md">
     <sgds-status-dot indicator="busy"></sgds-status-dot>
     <sgds-status-dot indicator="online"></sgds-status-dot>
     <sgds-status-dot indicator="offline"></sgds-status-dot>
@@ -10,7 +10,7 @@ const DotIndicatorsTemplate = () => html`
 `;
 
 const IconIndicatorsTemplate = () => html`
-  <div style="display: flex; align-items: center; gap: 16px;">
+  <div class="sgds:flex sgds:items-center sgds:gap-md">
     <sgds-status-dot indicator="cross"></sgds-status-dot>
     <sgds-status-dot indicator="check"></sgds-status-dot>
     <sgds-status-dot indicator="add"></sgds-status-dot>

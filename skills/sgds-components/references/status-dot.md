@@ -11,6 +11,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 - To indicate a user's availability or presence status (busy, online, offline, away).
 - To convey an action result or state with an icon (cross for error/removed, check for success/confirmed, add for available action).
 - As a companion indicator alongside avatars, usernames, or list items.
+- Inside `<sgds-badge>` to pair a status dot with a text label.
 
 ### When NOT to use
 
