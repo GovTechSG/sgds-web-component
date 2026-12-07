@@ -39,6 +39,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 - **No tone specified**: defaults to `accent`.
 - **No iconName specified**: renders a plain dot.
 - **Invalid tone value**: renders as a plain dot with the default `--sgds-surface-subtle` background.
+- **Invalid iconName**: if the icon name is not in the registry, nothing will visually appear. Check the icon registry for valid names.
 
 ## Quick Decision Guide
 
