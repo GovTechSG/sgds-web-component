@@ -4,109 +4,110 @@ import type { SgdsStatusDot } from "../src/components";
 import "../src/index";
 
 describe("<sgds-status-dot>", () => {
-  describe("dot variants", () => {
+  describe("dot (default)", () => {
     it("renders a dot element", async () => {
       const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector(".status-dot")).to.exist;
+      expect(el.shadowRoot?.querySelector(".status-dot--no-icon")).to.exist;
     });
 
-    it("defaults variant to 'busy'", async () => {
+    it("defaults tone to 'accent'", async () => {
       const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.variant).to.equal("busy");
+      expect(el.tone).to.equal("accent");
     });
 
-    it("reflects variant attribute to the host", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="online"></sgds-status-dot>`);
+    it("reflects tone attribute to the host", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot tone="danger"></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.getAttribute("variant")).to.equal("online");
+      expect(el.getAttribute("tone")).to.equal("danger");
     });
 
-    it("renders with variant='online'", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="online"></sgds-status-dot>`);
+    it("renders with tone='danger'", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot tone="danger"></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector(".status-dot")).to.exist;
+      expect(el.shadowRoot?.querySelector(".status-dot--no-icon")).to.exist;
     });
 
-    it("renders with variant='offline'", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="offline"></sgds-status-dot>`);
+    it("renders with tone='success'", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot tone="success"></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector(".status-dot")).to.exist;
+      expect(el.shadowRoot?.querySelector(".status-dot--no-icon")).to.exist;
     });
 
-    it("renders with variant='away'", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="away"></sgds-status-dot>`);
+    it("renders with tone='neutral'", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot tone="neutral"></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector(".status-dot")).to.exist;
+      expect(el.shadowRoot?.querySelector(".status-dot--no-icon")).to.exist;
     });
 
-    it("does not render SVG icon for dot variants", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="busy"></sgds-status-dot>`);
+    it("renders with tone='warning'", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot tone="warning"></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector("svg")).to.not.exist;
+      expect(el.shadowRoot?.querySelector(".status-dot--no-icon")).to.exist;
+    });
+
+    it("does not render sgds-icon when iconName is not set", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot></sgds-status-dot>`);
+      await elementUpdated(el);
+      expect(el.shadowRoot?.querySelector("sgds-icon")).to.not.exist;
     });
   });
 
-  describe("icon variants", () => {
-    it("renders icon container for variant='cross'", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="cross"></sgds-status-dot>`);
+  describe("icon variant", () => {
+    it("renders icon container when iconName is set", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot iconName="cross"></sgds-status-dot>`);
       await elementUpdated(el);
       expect(el.shadowRoot?.querySelector(".status-dot--icon")).to.exist;
     });
 
-    it("renders an SVG icon for variant='cross'", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="cross"></sgds-status-dot>`);
+    it("renders sgds-icon when iconName is set", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot iconName="cross"></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector("svg")).to.exist;
+      expect(el.shadowRoot?.querySelector("sgds-icon")).to.exist;
     });
 
-    it("renders icon container for variant='check'", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="check"></sgds-status-dot>`);
+    it("passes iconName to sgds-icon name attribute", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot iconName="check"></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector(".status-dot--icon")).to.exist;
+      const icon = el.shadowRoot?.querySelector("sgds-icon");
+      expect(icon?.getAttribute("name")).to.equal("check");
     });
 
-    it("renders icon container for variant='add'", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="add"></sgds-status-dot>`);
+    it("does not render plain dot when iconName is set", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot iconName="cross"></sgds-status-dot>`);
       await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector(".status-dot--icon")).to.exist;
-    });
-
-    it("does not render plain dot for icon variants", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="cross"></sgds-status-dot>`);
-      await elementUpdated(el);
-      expect(el.shadowRoot?.querySelector(".status-dot")).to.not.exist;
+      expect(el.shadowRoot?.querySelector(".status-dot--no-icon")).to.not.exist;
     });
   });
 
   describe("accessibility", () => {
-    it("renders role='img' on dot variant", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="busy"></sgds-status-dot>`);
+    it("renders role='img' on wrapper", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot tone="danger"></sgds-status-dot>`);
       await elementUpdated(el);
-      const dot = el.shadowRoot?.querySelector(".status-dot");
-      expect(dot?.getAttribute("role")).to.equal("img");
+      const wrapper = el.shadowRoot?.querySelector(".status-dot");
+      expect(wrapper?.getAttribute("role")).to.equal("img");
     });
 
-    it("renders aria-label matching variant on dot variant", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="online"></sgds-status-dot>`);
+    it("renders aria-label matching tone on dot variant", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot tone="success"></sgds-status-dot>`);
       await elementUpdated(el);
-      const dot = el.shadowRoot?.querySelector(".status-dot");
-      expect(dot?.getAttribute("aria-label")).to.equal("online");
+      const wrapper = el.shadowRoot?.querySelector(".status-dot");
+      expect(wrapper?.getAttribute("aria-label")).to.equal("success");
     });
 
     it("renders role='img' on icon variant", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="cross"></sgds-status-dot>`);
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot iconName="cross"></sgds-status-dot>`);
       await elementUpdated(el);
-      const dot = el.shadowRoot?.querySelector(".status-dot--icon");
-      expect(dot?.getAttribute("role")).to.equal("img");
+      const wrapper = el.shadowRoot?.querySelector(".status-dot");
+      expect(wrapper?.getAttribute("role")).to.equal("img");
     });
 
-    it("renders aria-label matching variant on icon variant", async () => {
-      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot variant="check"></sgds-status-dot>`);
+    it("renders aria-label matching iconName on icon variant", async () => {
+      const el = await fixture<SgdsStatusDot>(html`<sgds-status-dot iconName="check"></sgds-status-dot>`);
       await elementUpdated(el);
-      const dot = el.shadowRoot?.querySelector(".status-dot--icon");
-      expect(dot?.getAttribute("aria-label")).to.equal("check");
+      const wrapper = el.shadowRoot?.querySelector(".status-dot");
+      expect(wrapper?.getAttribute("aria-label")).to.equal("check");
     });
   });
 });

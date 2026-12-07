@@ -1,71 +1,63 @@
-## Dot Variants
+## Dot Tones
 
-Dot variants render a small 8×8px solid circle. Available variants: `busy` (red), `online` (green), `offline` (gray), `away` (yellow).
+Dot tones render a small 8×8px solid circle with a `box-shadow` ring. Available tones: `danger`, `success`, `neutral`, `warning`, `accent` (default).
 
-<Canvas of={StatusDotStories.DotVariants}>
-  <Story of={StatusDotStories.DotVariants} />
+<Canvas of={StatusDotStories.DotTones}>
+  <Story of={StatusDotStories.DotTones} />
 </Canvas>
 
-## Icon Variants
+## Icon Tones
 
-Icon variants render a 12×12px circle with an icon inside. Available variants: `cross`, `check`, `add`.
+When `iconName` is set, the status dot renders an `<sgds-icon>`. Always use icon names ending with `-fill`.
 
-<Canvas of={StatusDotStories.IconVariants}>
-  <Story of={StatusDotStories.IconVariants} />
+<Canvas of={StatusDotStories.IconTones}>
+  <Story of={StatusDotStories.IconTones} />
 </Canvas>
 
-## Busy
+## Danger
 
-The default variant. Renders a red dot using `--sgds-danger-surface-default`.
+Renders a red dot using `--sgds-danger-surface-default`.
 
-<Canvas of={StatusDotStories.Busy}>
-  <Story of={StatusDotStories.Busy} />
+<Canvas of={StatusDotStories.Danger}>
+  <Story of={StatusDotStories.Danger} />
 </Canvas>
 
-## Online
+## Success
 
 Renders a green dot using `--sgds-success-surface-default`.
 
-<Canvas of={StatusDotStories.Online}>
-  <Story of={StatusDotStories.Online} />
+<Canvas of={StatusDotStories.Success}>
+  <Story of={StatusDotStories.Success} />
 </Canvas>
 
-## Offline
+## Neutral
 
 Renders a gray dot using `--sgds-surface-subtle`.
 
-<Canvas of={StatusDotStories.Offline}>
-  <Story of={StatusDotStories.Offline} />
+<Canvas of={StatusDotStories.Neutral}>
+  <Story of={StatusDotStories.Neutral} />
 </Canvas>
 
-## Away
+## Warning
 
 Renders a yellow dot using `--sgds-warning-surface-default`.
 
-<Canvas of={StatusDotStories.Away}>
-  <Story of={StatusDotStories.Away} />
+<Canvas of={StatusDotStories.Warning}>
+  <Story of={StatusDotStories.Warning} />
 </Canvas>
 
-## Cross
+## Accent
 
-A red circle with a white cross icon.
+Renders an accent dot using `--sgds-accent-surface-default`.
 
-<Canvas of={StatusDotStories.Cross}>
-  <Story of={StatusDotStories.Cross} />
+<Canvas of={StatusDotStories.Accent}>
+  <Story of={StatusDotStories.Accent} />
 </Canvas>
 
-## Check
+## Icon
 
-A green circle with a white checkmark icon.
+When `iconName` is set, the status dot renders an icon instead of a plain dot. The `tone` prop controls the icon colour.
 
-<Canvas of={StatusDotStories.Check}>
-  <Story of={StatusDotStories.Check} />
-</Canvas>
-
-## Add
-
-A gray circle with a plus icon.
-
-<Canvas of={StatusDotStories.Add}>
-  <Story of={StatusDotStories.Add} />
+<Canvas of={StatusDotStories.Icon}>
+  <Story of={StatusDotStories.Icon} />
 </Canvas>

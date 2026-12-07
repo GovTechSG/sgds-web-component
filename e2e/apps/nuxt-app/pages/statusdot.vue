@@ -8,7 +8,7 @@ import "@govtechsg/sgds-web-component/components/StatusDot/index.js";
       StatusDot
     </h1>
     <div class="sgds:mt-gap-text-md">
-      <sgds-status-dot variant="busy"></sgds-status-dot>
+      <sgds-status-dot indicator="busy"></sgds-status-dot>
     </div>
   </div>
 </template>

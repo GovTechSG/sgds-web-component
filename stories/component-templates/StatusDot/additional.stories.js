@@ -1,81 +1,87 @@
 import { html } from "lit";
 
-const DotVariantsTemplate = () => html`
-  <div style="display: flex; align-items: center; gap: 16px;">
-    <sgds-status-dot variant="busy"></sgds-status-dot>
-    <sgds-status-dot variant="online"></sgds-status-dot>
-    <sgds-status-dot variant="offline"></sgds-status-dot>
-    <sgds-status-dot variant="away"></sgds-status-dot>
+const DotTonesTemplate = () => html`
+  <div class="sgds:flex sgds:items-center sgds:gap-md">
+    <sgds-status-dot tone="danger"></sgds-status-dot>
+    <sgds-status-dot tone="success"></sgds-status-dot>
+    <sgds-status-dot tone="neutral"></sgds-status-dot>
+    <sgds-status-dot tone="warning"></sgds-status-dot>
+    <sgds-status-dot tone="accent"></sgds-status-dot>
   </div>
 `;
 
-const IconVariantsTemplate = () => html`
-  <div style="display: flex; align-items: center; gap: 16px;">
-    <sgds-status-dot variant="cross"></sgds-status-dot>
-    <sgds-status-dot variant="check"></sgds-status-dot>
-    <sgds-status-dot variant="add"></sgds-status-dot>
+const IconTonesTemplate = () => html`
+  <div class="sgds:flex sgds:items-center sgds:gap-md">
+    <sgds-status-dot iconName="xcircle-fill" tone="danger"></sgds-status-dot>
+    <sgds-status-dot iconName="check-circle-fill" tone="success"></sgds-status-dot>
+    <sgds-status-dot iconName="plus-circle-fill" tone="neutral"></sgds-status-dot>
+    <sgds-status-dot iconName="exclamation-circle-fill" tone="warning"></sgds-status-dot>
+    <sgds-status-dot iconName="info-circle-fill" tone="accent"></sgds-status-dot>
   </div>
 `;
 
-export const DotVariants = {
-  render: DotVariantsTemplate.bind({}),
-  name: "Dot Variants",
+export const DotTones = {
+  render: DotTonesTemplate.bind({}),
+  name: "Dot Tones",
   args: {},
   parameters: {}
 };
 
-export const IconVariants = {
-  render: IconVariantsTemplate.bind({}),
-  name: "Icon Variants",
+export const IconTones = {
+  render: IconTonesTemplate.bind({}),
+  name: "Icon Tones",
   args: {},
   parameters: {}
 };
 
-export const Busy = {
+export const Danger = {
   render: Template.bind({}),
-  name: "Busy",
-  args: { variant: "busy" },
+  name: "Danger",
+  args: { tone: "danger" },
   parameters: {}
 };
 
-export const Online = {
+export const Success = {
   render: Template.bind({}),
-  name: "Online",
-  args: { variant: "online" },
+  name: "Success",
+  args: { tone: "success" },
   parameters: {}
 };
 
-export const Offline = {
+export const Neutral = {
   render: Template.bind({}),
-  name: "Offline",
-  args: { variant: "offline" },
+  name: "Neutral",
+  args: { tone: "neutral" },
   parameters: {}
 };
 
-export const Away = {
+export const Warning = {
   render: Template.bind({}),
-  name: "Away",
-  args: { variant: "away" },
+  name: "Warning",
+  args: { tone: "warning" },
   parameters: {}
 };
 
-export const Cross = {
+export const Accent = {
   render: Template.bind({}),
-  name: "Cross",
-  args: { variant: "cross" },
+  name: "Accent",
+  args: { tone: "accent" },
   parameters: {}
 };
 
-export const Check = {
-  render: Template.bind({}),
-  name: "Check",
-  args: { variant: "check" },
-  parameters: {}
-};
+const IconExamplesTemplate = () => html`
+  <div class="sgds:flex sgds:items-center sgds:gap-md">
+    <sgds-status-dot iconName="xcircle-fill" tone="danger"></sgds-status-dot>
+    <sgds-status-dot iconName="check-circle-fill" tone="success"></sgds-status-dot>
+    <sgds-status-dot iconName="plus-circle-fill" tone="neutral"></sgds-status-dot>
+    <sgds-status-dot iconName="exclamation-circle-fill" tone="warning"></sgds-status-dot>
+    <sgds-status-dot iconName="info-circle-fill" tone="accent"></sgds-status-dot>
+  </div>
+`;
 
-export const Add = {
-  render: Template.bind({}),
-  name: "Add",
-  args: { variant: "add" },
+export const Icon = {
+  render: IconExamplesTemplate.bind({}),
+  name: "Icon",
+  args: {},
   parameters: {}
 };
