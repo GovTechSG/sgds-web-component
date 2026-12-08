@@ -101,11 +101,14 @@ export const ColoursOutlined = {
 
 const IndicatorTemplate = _ => html`
   <div class="sgds:flex sgds:gap-lg sgds:items-center">
-    <sgds-avatar indicator-position="top-right" tooltiptext="Online">
+    <sgds-avatar indicatorposition="top-right" tooltiptext="Online">
       <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
     </sgds-avatar>
-    <sgds-avatar indicator-position="bottom-right" tooltiptext="Online">
+    <sgds-avatar indicatorposition="bottom-right" tooltiptext="Online">
       <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
+    </sgds-avatar>
+    <sgds-avatar tooltiptext="Away">
+      <sgds-status-dot slot="indicator" tone="warning"></sgds-status-dot>
     </sgds-avatar>
     <sgds-avatar tooltiptext="3 notifications">
       <span

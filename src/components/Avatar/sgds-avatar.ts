@@ -45,7 +45,7 @@ export class SgdsAvatar extends SgdsElement {
   /** Whether the initials variant uses an outlined style instead of filled. */
   @property({ type: Boolean, reflect: true }) outlined = false;
 
-  /** The initials text to display when variant is "initials". */
+  /** The initials text to display when variant is "initials". Minimum 1 character, maximum 2 characters. */
   @property({ type: String }) initials = "";
 
   /** The image URL when variant is "image". */

@@ -11,7 +11,7 @@ export const Template = args => html`
     initials=${ifDefined(args.initials)}
     src=${ifDefined(args.src)}
     alt=${ifDefined(args.alt)}
-    indicator-position=${ifDefined(args.indicatorPosition)}
+    indicatorposition=${ifDefined(args.indicatorPosition)}
     tooltiptext=${ifDefined(args.tooltipText)}
   ></sgds-avatar>
 `;
