@@ -15,6 +15,7 @@
   overflow: hidden;
   border-radius: var(--sgds-border-radius-full);
   box-shadow: 0 0 0 2px var(--sgds-bg-default);
+  background-color: var(--sgds-surface-raised);
 }
 
 /* ========== Size ========== */

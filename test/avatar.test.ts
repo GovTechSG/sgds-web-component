@@ -44,6 +44,18 @@ describe("<sgds-avatar>", () => {
     expect(text?.textContent?.trim()).to.equal("AV");
   });
 
+  it("truncates initials to 2 characters when more are provided", async () => {
+    const el = await fixture<SgdsAvatar>(html`<sgds-avatar variant="initials" initials="CLK"></sgds-avatar>`);
+    const text = el.shadowRoot?.querySelector(".avatar__initials");
+    expect(text?.textContent?.trim()).to.equal("CL");
+  });
+
+  it("renders single character initials as-is", async () => {
+    const el = await fixture<SgdsAvatar>(html`<sgds-avatar variant="initials" initials="A"></sgds-avatar>`);
+    const text = el.shadowRoot?.querySelector(".avatar__initials");
+    expect(text?.textContent?.trim()).to.equal("A");
+  });
+
   // Size attribute reflection
   describe("size", () => {
     const sizes: Array<"2-xs" | "xs" | "sm" | "md" | "lg"> = ["2-xs", "xs", "sm", "md", "lg"];

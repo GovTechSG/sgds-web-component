@@ -84,7 +84,7 @@ export class SgdsAvatar extends SgdsElement {
   }
 
   private _renderInitials() {
-    return html` <span class="avatar__initials">${this.initials}</span> `;
+    return html` <span class="avatar__initials">${this.initials.slice(0, 2).toUpperCase()}</span> `;
   }
 
   private _renderContent() {
