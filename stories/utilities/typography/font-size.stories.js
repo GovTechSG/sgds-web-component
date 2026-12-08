@@ -1,4 +1,5 @@
 import { html } from "lit";
+import { copyToClipboard } from "../shared.js";
 
 export default {
   title: "Utilities/Typography/Font Size",
@@ -6,6 +7,7 @@ export default {
 };
 
 const FONT_SIZE_SCALE = [
+  { name: "10", class: "sgds:text-10", variable: "--sgds-font-size-10", value: "10px (0.625rem)" },
   { name: "12", class: "sgds:text-12", variable: "--sgds-font-size-12", value: "12px (0.75rem)" },
   { name: "14", class: "sgds:text-14", variable: "--sgds-font-size-14", value: "14px (0.875rem)" },
   { name: "16", class: "sgds:text-16", variable: "--sgds-font-size-16", value: "16px (1rem)" },
@@ -193,15 +195,6 @@ const RESPONSIVE_FONT_SIZES = {
       responsive: "18px / 20px / 20px"
     }
   ]
-};
-
-const copyToClipboard = (token, buttonEl) => {
-  navigator.clipboard.writeText(token);
-  const icon = buttonEl.querySelector("sgds-icon");
-  icon.setAttribute("name", "check");
-  setTimeout(() => {
-    icon.setAttribute("name", "files");
-  }, 3000);
 };
 
 const FontSizeTableRow = item => {

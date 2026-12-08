@@ -157,6 +157,7 @@ export const iconRegistry: Record<string, () => Promise<{ default: TemplateResul
   placeholder: () => import("./icons/placeholder"),
   plane: () => import("./icons/plane"),
   play: () => import("./icons/play"),
+  "plus-circle-fill": () => import("./icons/plus-circle-fill"),
   "plus-circle": () => import("./icons/plus-circle"),
   "plus-square": () => import("./icons/plus-square"),
   plus: () => import("./icons/plus"),

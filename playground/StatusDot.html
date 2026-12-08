@@ -1,0 +1,62 @@
+<script type="module" src="../src/index.ts"></script>
+<link href="../src/themes/day.css" rel="stylesheet" type="text/css" />
+<link href="../src/themes/night.css" rel="stylesheet" type="text/css" />
+<link href="../src/css/sgds.css" rel="stylesheet" type="text/css" />
+
+<style>
+  body { font-family: sans-serif; padding: 2rem; }
+  .section { margin-bottom: 2rem; }
+  .section h3 { margin-bottom: 0.5rem; }
+  .row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+  .label { font-size: 0.875rem; min-width: 80px; }
+</style>
+
+<h2>Status Dot</h2>
+
+<div class="section">
+  <h3>Dot tones</h3>
+  <div class="row">
+    <span class="label">Danger</span>
+    <sgds-status-dot tone="danger"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Success</span>
+    <sgds-status-dot tone="success"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Neutral</span>
+    <sgds-status-dot tone="neutral"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Warning</span>
+    <sgds-status-dot tone="warning"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Accent</span>
+    <sgds-status-dot tone="accent"></sgds-status-dot>
+  </div>
+</div>
+
+<div class="section">
+  <h3>With icon</h3>
+  <div class="row">
+    <span class="label">Danger</span>
+    <sgds-status-dot iconName="xcircle-fill" tone="danger"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Success</span>
+    <sgds-status-dot iconName="check-circle-fill" tone="success"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Warning</span>
+    <sgds-status-dot iconName="exclamation-circle-fill" tone="warning"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Neutral</span>
+    <sgds-status-dot iconName="plus-circle-fill" tone="neutral"></sgds-status-dot>
+  </div>
+  <div class="row">
+    <span class="label">Accent</span>
+    <sgds-status-dot iconName="info-circle-fill" tone="accent"></sgds-status-dot>
+  </div>
+</div>

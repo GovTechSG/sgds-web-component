@@ -12,6 +12,7 @@ import { watch } from "../../utils/watch";
 import { HasSlotController } from "../../utils/slot";
 import checkboxStyle from "./checkbox.css";
 import formCheckStyles from "../../styles/form-check.css";
+import formLabelStyles from "../../styles/form-label.css";
 
 /**
  * @summary Checkbox component is used when you require users to select multiple items from a list.
@@ -27,9 +28,12 @@ import formCheckStyles from "../../styles/form-check.css";
  * @event sgds-valid - Emitted when the checkbox's invalid state is set to false.
  */
 export class SgdsCheckbox extends SgdsFormValidatorMixin(FormControlElement) implements SgdsFormControl {
-  static styles = [...FormControlElement.styles, formCheckStyles, checkboxStyle];
+  static styles = [...FormControlElement.styles, formCheckStyles, formLabelStyles, checkboxStyle];
 
   private readonly hasSlotController = new HasSlotController(this, "[default]");
+
+  /** Used only for SSR to indicate the presence of the `default` slot. */
+  @property({ type: Boolean }) hasDefaultSlot = false;
 
   /**@internal */
   static dependencies = {
@@ -184,6 +188,10 @@ export class SgdsCheckbox extends SgdsFormValidatorMixin(FormControlElement) imp
     this.checked && this.emit("sgds-check", { detail: { value: this.value } });
   }
 
+  updated() {
+    if (!this.hasDefaultSlot) this.hasDefaultSlot = this.hasSlotController.test("[default]");
+  }
+
   connectedCallback(): void {
     super.connectedCallback();
     this.addEventListener("click", this._handleHostClick);
@@ -206,8 +214,6 @@ export class SgdsCheckbox extends SgdsFormValidatorMixin(FormControlElement) imp
   render() {
     const displayFeedbackStyle = this.hasFeedback === "both" || this.hasFeedback === "style";
     const displayFeedbackText = this.hasFeedback === "both" || this.hasFeedback === "text";
-    const hasDefaultSlot = this.hasSlotController.test("[default]");
-
     return html`
       <div class="form-check">
         <input
@@ -233,7 +239,7 @@ export class SgdsCheckbox extends SgdsFormValidatorMixin(FormControlElement) imp
           @blur=${this._handleBlur}
           @focus=${this._handleFocus}
         />
-        ${hasDefaultSlot
+        ${this.hasDefaultSlot
           ? html`<label for="${this._controlId}" class="form-check-label" id="${this._labelId}"><slot></slot></label>`
           : nothing}
       </div>
@@ -241,7 +247,7 @@ export class SgdsCheckbox extends SgdsFormValidatorMixin(FormControlElement) imp
         ? html`
             <div class="invalid-feedback-container">
               <slot name="invalidIcon">
-                <sgds-icon name="exclamation-circle-fill" size="md"></sgds-icon>
+                <sgds-icon name="exclamation-circle-fill" size=${this.size === "md" ? "sm" : "md"}></sgds-icon>
               </slot>
               <div id="checkbox-feedback" tabindex="0" class="invalid-feedback">
                 ${this.invalidFeedback ? this.invalidFeedback : this.input.validationMessage}

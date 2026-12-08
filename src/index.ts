@@ -48,4 +48,6 @@ import "./components/Sidebar";
 import "./components/DataTable";
 import "./components/Appnav";
 import "./components/OtpInput";
+import "./components/Avatar";
+import "./components/StatusDot";
 // COMPONENT IMPORTS

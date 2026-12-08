@@ -27,6 +27,28 @@ describe("visual appearance", () => {
   });
 });
 
+describe("visual appearance at size md", () => {
+  it("minus button has size=sm when quantity-toggle is size=md", async () => {
+    const el = await fixture<SgdsQuantityToggle>(html`<sgds-quantity-toggle size="md"></sgds-quantity-toggle>`);
+    const minusBtn = el.shadowRoot?.querySelector("sgds-icon-button.minus-btn") as HTMLElement;
+
+    expect(minusBtn).to.exist;
+    expect(minusBtn.getAttribute("variant")).to.equal("outline");
+    expect(minusBtn.getAttribute("tone")).to.equal("neutral");
+    expect(minusBtn.getAttribute("size")).to.equal("sm");
+  });
+
+  it("plus button has size=sm when quantity-toggle is size=md", async () => {
+    const el = await fixture<SgdsQuantityToggle>(html`<sgds-quantity-toggle size="md"></sgds-quantity-toggle>`);
+    const plusBtn = el.shadowRoot?.querySelector("sgds-icon-button.plus-btn") as HTMLElement;
+
+    expect(plusBtn).to.exist;
+    expect(plusBtn.getAttribute("variant")).to.equal("outline");
+    expect(plusBtn.getAttribute("tone")).to.equal("neutral");
+    expect(plusBtn.getAttribute("size")).to.equal("sm");
+  });
+});
+
 describe("when minusBtn or plusBtn is clicked", () => {
   it("should decrease and increase the value by 1 respectively", async () => {
     const el = await fixture<SgdsQuantityToggle>(html`<sgds-quantity-toggle value="10"></sgds-quantity-toggle>`);
@@ -434,6 +456,53 @@ describe("form novalidate for sgds-quantity-toggle", () => {
     input?.blur();
     await el?.updateComplete;
     expect(el?.invalid).to.be.false;
+  });
+});
+
+describe("SSR hydration for sgds-quantity-toggle", () => {
+  it("validation works after SSR hydration when no novalidate is set", async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <sgds-quantity-toggle ssr hasFeedback="both" min="3" value="1"></sgds-quantity-toggle>
+      </form>
+    `);
+    const el = form.querySelector<SgdsQuantityToggle>("sgds-quantity-toggle");
+    await el?.updateComplete;
+    const input = el?.shadowRoot?.querySelector<SgdsInput>("sgds-input");
+    input?.focus();
+    input?.blur();
+    await el?.updateComplete;
+    expect(el?.invalid).to.be.true;
+  });
+
+  it("form novalidate suppresses validation after SSR hydration on touch", async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form novalidate>
+        <sgds-quantity-toggle ssr hasFeedback="both" min="3" value="1"></sgds-quantity-toggle>
+      </form>
+    `);
+    const el = form.querySelector<SgdsQuantityToggle>("sgds-quantity-toggle");
+    await el?.updateComplete;
+    const input = el?.shadowRoot?.querySelector<SgdsInput>("sgds-input");
+    input?.focus();
+    input?.blur();
+    await el?.updateComplete;
+    expect(el?.invalid).to.be.false;
+  });
+
+  it("form novalidate suppresses inner input invalid style after SSR hydration", async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form novalidate>
+        <sgds-quantity-toggle ssr hasFeedback="both" min="3" value="1"></sgds-quantity-toggle>
+      </form>
+    `);
+    const el = form.querySelector<SgdsQuantityToggle>("sgds-quantity-toggle");
+    await el?.updateComplete;
+    const input = el?.shadowRoot?.querySelector<SgdsInput>("sgds-input");
+    input?.focus();
+    input?.blur();
+    await input?.updateComplete;
+    expect(input?.invalid).to.be.false;
   });
 });
 

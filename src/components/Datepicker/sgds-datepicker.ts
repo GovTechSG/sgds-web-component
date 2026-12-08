@@ -51,6 +51,9 @@ export class SgdsDatepicker extends SgdsFormValidatorMixin(DropdownElement) impl
     };
   }
 
+  /** The size of the datepicker. `lg` is the default size. */
+  @property({ reflect: true }) size: "lg" | "md" = "lg";
+
   /** When true, adds required attribute to input element */
   @property({ type: Boolean, reflect: true }) required = false;
   /**The datepicker input's name attribute */
@@ -107,7 +110,7 @@ export class SgdsDatepicker extends SgdsFormValidatorMixin(DropdownElement) impl
   drop: "up" | "down" = "down";
 
   /** Provides the date context for Calendar to present the appropriate view. Defaults to today's date */
-  @property({ attribute: false }) displayDate: Date;
+  @property({ attribute: false }) displayDate: Date = new Date();
 
   /**Gets or sets the default value used to reset this element. The initial value corresponds to the one originally specified in the HTML that created this element. */
   @defaultValue()
@@ -121,7 +124,7 @@ export class SgdsDatepicker extends SgdsFormValidatorMixin(DropdownElement) impl
 
   @state() private selectedDateRange: Date[] = [];
 
-  @state() private focusedDate: Date;
+  @state() private focusedDate: Date = new Date();
 
   @state() private focusedTabIndex = 3;
 
@@ -461,6 +464,7 @@ export class SgdsDatepicker extends SgdsFormValidatorMixin(DropdownElement) impl
       <div class="datepicker-container m-width-160">
         <sgds-datepicker-input
           .value=${live(this.value)}
+          .size=${this.size}
           ?required=${this.required}
           ?disabled=${this.disabled}
           placeholder=${this.mode === "single" ? "DD/MM/YYYY" : "DD/MM/YYYY - DD/MM/YYYY"}
@@ -480,6 +484,7 @@ export class SgdsDatepicker extends SgdsFormValidatorMixin(DropdownElement) impl
           <sgds-icon-button
             slot="calendar-btn"
             ${ref(this.myDropdown)}
+            size=${this.size === "md" ? "sm" : "md"}
             tone="neutral"
             class=${classMap({
               "calendar-btn": true,
@@ -512,6 +517,7 @@ export class SgdsDatepicker extends SgdsFormValidatorMixin(DropdownElement) impl
             .focusedDate=${this.focusedDate}
             .selectedDate=${this.selectedDateRange}
             .focusedTabIndex=${this.focusedTabIndex}
+            .size=${this.size}
           ></sgds-datepicker-header>
           <sgds-datepicker-calendar
             .show=${this.menuIsOpen}

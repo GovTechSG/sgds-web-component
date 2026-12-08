@@ -2,7 +2,7 @@ import { html } from "lit";
 import "../../mocks/color-item.ts";
 
 export default {
-  title: "Utilities/Background Color",
+  title: "Utilities/Color/Background",
   tags: ["!autodocs"]
 };
 
@@ -31,6 +31,13 @@ export const Surface = () =>
       "sgds:bg-surface-fixed-dark",
       "--sgds-surface-fixed-dark",
       "sgds:bg-surface-fixed-dark",
+      "sgds:text-fixed-light"
+    ),
+    ColorItem("sgds:bg-surface-subtle", "--sgds-surface-subtle", "sgds:bg-surface-subtle"),
+    ColorItem(
+      "sgds:bg-surface-emphasis",
+      "--sgds-surface-emphasis",
+      "sgds:bg-surface-emphasis",
       "sgds:text-fixed-light"
     )
   );

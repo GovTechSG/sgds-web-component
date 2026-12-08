@@ -1,0 +1,105 @@
+## Variants
+
+The avatar supports three content variants:
+
+- **default**: displays a person icon.
+- **image**: displays a photo via the `src` and `alt` props.
+- **initials**: displays text initials via the `initials` prop (1–2 characters).
+
+<Canvas of={AvatarStories.Variants}>
+  <Story of={AvatarStories.Variants} />
+</Canvas>
+
+## Sizes
+
+Five sizes are available: `2-xs` (24px), `xs` (32px), `sm` (40px), `md` (48px, default), and `lg` (56px). Set the `size` prop to change the avatar dimensions. The icon and initials text scale proportionally.
+
+<Canvas of={AvatarStories.Sizes}>
+  <Story of={AvatarStories.Sizes} />
+</Canvas>
+
+## Tones (filled)
+
+Set the `tone` prop to change the background colour for the initials variant. Eight tones are available: `blue`, `green`, `red`, `yellow`, `purple`, `cyan`, `white` (default), and `black`.
+
+<Canvas of={AvatarStories.ColoursFilled}>
+  <Story of={AvatarStories.ColoursFilled} />
+</Canvas>
+
+## Tones (outlined)
+
+Set the `outlined` prop to use a lighter, bordered style. Each tone maps to its corresponding muted surface and border tokens.
+
+<Canvas of={AvatarStories.ColoursOutlined}>
+  <Story of={AvatarStories.ColoursOutlined} />
+</Canvas>
+
+## Indicator
+
+Use the `indicator` slot to place an indicator on the avatar. The slot accepts any content, such as an `<sgds-status-dot>`, or a number badge. When using `<sgds-status-dot>` with an `iconName`, only circle icons are currently supported (e.g. `xcircle-fill`, `check-circle-fill`, `exclamation-circle-fill`).
+
+<Canvas of={AvatarStories.Indicator}>
+  <Story of={AvatarStories.Indicator} />
+</Canvas>
+
+## Indicator position
+
+Set `indicatorPosition` to `top-right` (default) or `bottom-right` to control the placement of the indicator.
+
+<Canvas of={AvatarStories.IndicatorPosition}>
+  <Story of={AvatarStories.IndicatorPosition} />
+</Canvas>
+
+## Clickable
+
+Pass an `<a>` element in the `anchor` slot to make the avatar navigable. The anchor stretches over the entire avatar as an invisible overlay. When present, the avatar shows a pointer cursor, a translucent hover overlay, and a focus ring on keyboard navigation.
+
+```html
+<sgds-avatar variant="initials" initials="AV" tone="blue">
+  <a slot="anchor" href="/profile" aria-label="Go to profile"></a>
+</sgds-avatar>
+```
+
+<Canvas of={AvatarStories.Clickable}>
+  <Story of={AvatarStories.Clickable} />
+</Canvas>
+
+## Disabled
+
+Set the `disabled` prop to reduce the avatar opacity and prevent interaction.
+
+<Canvas of={AvatarStories.Disabled}>
+  <Story of={AvatarStories.Disabled} />
+</Canvas>
+
+## Group
+
+`<sgds-avatar-group>` arranges multiple avatars with an overlapping layout. When more than five avatars are provided, the group displays the first four and a `+N` overflow counter.
+
+<Canvas of={AvatarStories.Group}>
+  <Story of={AvatarStories.Group} />
+</Canvas>
+
+## Group (outlined)
+
+Set the `outlined` prop on `<sgds-avatar-group>` to forward the outlined style to all child avatars automatically.
+
+<Canvas of={AvatarStories.GroupOutlined}>
+  <Story of={AvatarStories.GroupOutlined} />
+</Canvas>
+
+## Group (sizes)
+
+The overflow counter inherits the size of the child avatars.
+
+<Canvas of={AvatarStories.GroupSizes}>
+  <Story of={AvatarStories.GroupSizes} />
+</Canvas>
+
+## Group (clickable)
+
+Each avatar in the group can be independently clickable by passing an `<a>` in the `anchor` slot. Hover and focus states work per avatar within the group.
+
+<Canvas of={AvatarStories.GroupClickable}>
+  <Story of={AvatarStories.GroupClickable} />
+</Canvas>
