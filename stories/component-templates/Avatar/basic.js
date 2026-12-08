@@ -5,13 +5,14 @@ export const Template = args => html`
   <sgds-avatar
     variant=${ifDefined(args.variant)}
     size=${ifDefined(args.size)}
-    color=${ifDefined(args.color)}
+    tone=${ifDefined(args.tone)}
     ?outlined=${args.outlined}
     ?disabled=${args.disabled}
     initials=${ifDefined(args.initials)}
     src=${ifDefined(args.src)}
     alt=${ifDefined(args.alt)}
-    status-position=${ifDefined(args.statusPosition)}
+    indicatorposition=${ifDefined(args.indicatorPosition)}
+    tooltiptext=${ifDefined(args.tooltipText)}
   ></sgds-avatar>
 `;
 

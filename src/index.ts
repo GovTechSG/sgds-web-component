@@ -49,4 +49,5 @@ import "./components/DataTable";
 import "./components/Appnav";
 import "./components/StatusDot";
 import "./components/Avatar";
+import "./components/StatusDot";
 // COMPONENT IMPORTS

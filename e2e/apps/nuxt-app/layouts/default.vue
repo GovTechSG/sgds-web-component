@@ -15,20 +15,14 @@ const active = computed(() => {
     <sgds-sidebar :active="active" variant="persistent" class="sgds:h-screen sgds:sticky sgds:top-0">
       <div slot="upper" class="sgds:text-subtitle-sm sgds:font-semibold">SGDS E2E Nuxt</div>
       <sgds-sidebar-section name="components" title="Components">
+          <sgds-sidebar-item name="accordion" title="Accordion">
+              <NuxtLink to="/accordion"></NuxtLink>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="alertlink" title="AlertLink">
               <NuxtLink to="/alertlink"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="alert" title="Alert">
               <NuxtLink to="/alert"></NuxtLink>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="accordion" title="Accordion">
-              <NuxtLink to="/accordion"></NuxtLink>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="badge" title="Badge">
-              <NuxtLink to="/badge"></NuxtLink>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="breadcrumb" title="Breadcrumb">
-              <NuxtLink to="/breadcrumb"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="appnav" title="Appnav">
               <NuxtLink to="/appnav"></NuxtLink>
@@ -44,12 +38,6 @@ const active = computed(() => {
             </sgds-sidebar-item>
           <sgds-sidebar-item name="card" title="Card">
               <NuxtLink to="/card"></NuxtLink>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
-              <NuxtLink to="/avatargroup"></NuxtLink>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="avatar" title="Avatar">
-              <NuxtLink to="/avatar"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="checkboxgroup" title="CheckboxGroup">
               <NuxtLink to="/checkboxgroup"></NuxtLink>
@@ -99,6 +87,9 @@ const active = computed(() => {
           <sgds-sidebar-item name="imagecard" title="ImageCard">
               <NuxtLink to="/imagecard"></NuxtLink>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="input" title="Input">
+              <NuxtLink to="/input"></NuxtLink>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="link" title="Link">
               <NuxtLink to="/link"></NuxtLink>
             </sgds-sidebar-item>
@@ -108,11 +99,11 @@ const active = computed(() => {
           <sgds-sidebar-item name="masthead" title="Masthead">
               <NuxtLink to="/masthead"></NuxtLink>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="overflowmenu" title="OverflowMenu">
-              <NuxtLink to="/overflowmenu"></NuxtLink>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="modal" title="Modal">
               <NuxtLink to="/modal"></NuxtLink>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="overflowmenu" title="OverflowMenu">
+              <NuxtLink to="/overflowmenu"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="pagination" title="Pagination">
               <NuxtLink to="/pagination"></NuxtLink>
@@ -129,11 +120,11 @@ const active = computed(() => {
           <sgds-sidebar-item name="select" title="Select">
               <NuxtLink to="/select"></NuxtLink>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="sidenav" title="Sidenav">
-              <NuxtLink to="/sidenav"></NuxtLink>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="sidebar" title="Sidebar">
               <NuxtLink to="/sidebar"></NuxtLink>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="sidenav" title="Sidenav">
+              <NuxtLink to="/sidenav"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="skeleton" title="Skeleton">
               <NuxtLink to="/skeleton"></NuxtLink>
@@ -147,20 +138,14 @@ const active = computed(() => {
           <sgds-sidebar-item name="stepper" title="Stepper">
               <NuxtLink to="/stepper"></NuxtLink>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="switch" title="Switch">
-              <NuxtLink to="/switch"></NuxtLink>
+          <sgds-sidebar-item name="subnav" title="Subnav">
+              <NuxtLink to="/subnav"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="switch" title="Switch">
               <NuxtLink to="/switch"></NuxtLink>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="statusdot" title="StatusDot">
-              <NuxtLink to="/statusdot"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="systembanner" title="SystemBanner">
               <NuxtLink to="/systembanner"></NuxtLink>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="subnav" title="Subnav">
-              <NuxtLink to="/subnav"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="tabgroup" title="TabGroup">
               <NuxtLink to="/tabgroup"></NuxtLink>
@@ -170,6 +155,9 @@ const active = computed(() => {
             </sgds-sidebar-item>
           <sgds-sidebar-item name="tableofcontents" title="TableOfContents">
               <NuxtLink to="/tableofcontents"></NuxtLink>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="textarea" title="Textarea">
+              <NuxtLink to="/textarea"></NuxtLink>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="thumbnailcard" title="ThumbnailCard">
               <NuxtLink to="/thumbnailcard"></NuxtLink>

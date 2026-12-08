@@ -79,7 +79,7 @@ export class SgdsAvatarGroup extends SgdsElement {
               class="avatar-group__overflow"
               variant="initials"
               initials="+${this._overflowCount}"
-              color="white"
+              tone="white"
               size=${this._childSize}
               ?outlined=${this.outlined}
             ></sgds-avatar>`

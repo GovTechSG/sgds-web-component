@@ -8,8 +8,8 @@ import "@govtechsg/sgds-web-component";
       CheckboxGroup
     </h1>
     <div class="sgds:mt-gap-text-md">
-      <sgds-checkbox-group label="CheckboxGroup" size="lg">
-        <sgds-checkbox aria-label="Checkbox" label="Checkbox" size="lg">
+      <sgds-checkbox-group label="CheckboxGroup">
+        <sgds-checkbox aria-label="Checkbox" label="Checkbox">
           Checkbox content
         </sgds-checkbox>
       </sgds-checkbox-group>

@@ -5,6 +5,8 @@ import { iconRegistry } from "./icon-registry";
 import SgdsElement from "../../base/sgds-element";
 import iconStyles from "./icon.css";
 
+export type IconSize = "xs" | "sm" | "md" | "lg" | "xl" | "2-xl" | "3-xl";
+
 const iconCache = new Map<string, TemplateResult>();
 
 /**
@@ -17,7 +19,7 @@ export class SgdsIcon extends SgdsElement {
   @property({ type: String, reflect: true }) name: string;
 
   /** Specifies a small, medium or large icon, the size is medium by default. */
-  @property({ type: String, reflect: true }) size: "xs" | "sm" | "md" | "lg" | "xl" | "2-xl" | "3-xl" = "lg";
+  @property({ type: String, reflect: true }) size: IconSize = "lg";
 
   /** An accessible label for the icon. When set, the SVG is treated as informative. When omitted, the SVG is marked as decorative with aria-hidden="true". */
   @property({ type: String }) ariaLabel: string;

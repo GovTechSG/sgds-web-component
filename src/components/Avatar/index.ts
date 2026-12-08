@@ -1,8 +1,9 @@
 import { SgdsAvatar } from "./sgds-avatar";
 import { SgdsAvatarGroup } from "./sgds-avatar-group";
+import { register } from "../../utils/ce-registry";
 
-customElements.define("sgds-avatar", SgdsAvatar);
-customElements.define("sgds-avatar-group", SgdsAvatarGroup);
+register("sgds-avatar", SgdsAvatar);
+register("sgds-avatar-group", SgdsAvatarGroup);
 
 declare global {
   interface HTMLElementTagNameMap {

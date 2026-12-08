@@ -6,54 +6,54 @@
   </head>
   <body>
     <!-- Variants -->
-    <sgds-avatar variant="icon"></sgds-avatar>
-    <sgds-avatar variant="image" src="https://i.pravatar.cc/150?img=5" alt="User photo"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="AV"></sgds-avatar>
+    <sgds-avatar tooltiptext="Icon avatar"></sgds-avatar>
+    <sgds-avatar variant="image" src="https://i.pravatar.cc/150?img=5" alt="User photo" tooltiptext="Jane Smith"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" tooltiptext="Alex Volkov"></sgds-avatar>
 
     <!-- Sizes -->
-    <sgds-avatar size="2-xs"></sgds-avatar>
-    <sgds-avatar size="xs"></sgds-avatar>
-    <sgds-avatar size="sm"></sgds-avatar>
-    <sgds-avatar size="md"></sgds-avatar>
-    <sgds-avatar size="lg"></sgds-avatar>
+    <sgds-avatar size="2-xs" tooltiptext="2-xs"></sgds-avatar>
+    <sgds-avatar size="xs" tooltiptext="xs"></sgds-avatar>
+    <sgds-avatar size="sm" tooltiptext="sm"></sgds-avatar>
+    <sgds-avatar size="md" tooltiptext="md"></sgds-avatar>
+    <sgds-avatar size="lg" tooltiptext="lg"></sgds-avatar>
 
     <!-- Colours -->
-    <sgds-avatar variant="initials" initials="AV" color="brand"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="AV" color="blue"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="AV" color="green"></sgds-avatar>
-    <sgds-avatar variant="initials" initials="AV" color="white"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" tone="blue" tooltiptext="Brand"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" tone="blue" tooltiptext="Blue"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" tone="green" tooltiptext="Green"></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" tone="white" tooltiptext="White"></sgds-avatar>
 
     <!-- Outlined -->
-    <sgds-avatar variant="initials" initials="AV" color="brand" outlined></sgds-avatar>
+    <sgds-avatar variant="initials" initials="AV" tone="blue" outlined tooltiptext="Brand outlined"></sgds-avatar>
 
     <!-- Clickable -->
-    <sgds-avatar variant="initials" initials="AV" color="brand">
+    <sgds-avatar variant="initials" initials="AV" tone="blue" tooltiptext="Go to profile">
       <a slot="anchor" href="#profile" aria-label="Go to profile"></a>
     </sgds-avatar>
 
-    <!-- Status indicator -->
-    <sgds-avatar>
-      <span slot="status" role="status" style="width:12px;height:12px;border-radius:50%;background:#0e7c3d;border:2px solid white;display:block;" aria-label="Online"></span>
+    <!-- Indicator -->
+    <sgds-avatar tooltiptext="Online">
+      <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
     </sgds-avatar>
 
     <!-- Disabled -->
-    <sgds-avatar disabled></sgds-avatar>
+    <sgds-avatar disabled tooltiptext="Disabled user"></sgds-avatar>
 
     <!-- Avatar group -->
     <sgds-avatar-group>
-      <sgds-avatar variant="initials" initials="A1" color="brand"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A2" color="blue"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A3" color="green"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A4" color="red"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A5" color="purple"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A6" color="cyan"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A1" tone="purple" tooltiptext="Alice"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A2" tone="blue" tooltiptext="Bob"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A3" tone="green" tooltiptext="Charlie"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A4" tone="red" tooltiptext="Diana"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A5" tone="purple" tooltiptext="Eve"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A6" tone="cyan" tooltiptext="Frank"></sgds-avatar>
     </sgds-avatar-group>
 
     <!-- Avatar group outlined -->
     <sgds-avatar-group outlined>
-      <sgds-avatar variant="initials" initials="A1" color="brand"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A2" color="blue"></sgds-avatar>
-      <sgds-avatar variant="initials" initials="A3" color="green"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A1" tone="purple" tooltiptext="Alice"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A2" tone="blue" tooltiptext="Bob"></sgds-avatar>
+      <sgds-avatar variant="initials" initials="A3" tone="green" tooltiptext="Charlie"></sgds-avatar>
     </sgds-avatar-group>
   </body>
 </html>

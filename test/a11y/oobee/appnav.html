@@ -3,15 +3,6 @@
     <script type="module" src="/src/index.ts"></script>
     <link href="/src/themes/day.css" rel="stylesheet" type="text/css" />
     <link href="/src/css/sgds.css" rel="stylesheet" type="text/css" />
-    <style>
-      .avatar-circle {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background-color: var(--sgds-surface-raised);
-        display: block;
-      }
-    </style>
   </head>
   <body>
     <sgds-appnav>
@@ -26,7 +17,7 @@
       <a slot="brand" href="/"><img src="/.storybook/static/logo.svg" alt="Singapore Government Design System"></a>
       <sgds-icon-button name="moon" variant="ghost" tone="fixed-light" size="sm" ariaLabel="Toggle dark mode"></sgds-icon-button>
       <sgds-appnav-profile slot="profile" label="User Name" secondaryText="Agency (admin)">
-        <span slot="avatar" class="avatar-circle"></span>
+        <sgds-avatar slot="avatar" size="sm"></sgds-avatar>
         <sgds-dropdown-item readonly>
           <div>
             <span>Account</span>
@@ -53,7 +44,7 @@
       <sgds-icon-button name="menu" slot="start" variant="ghost" tone="fixed-light" size="sm" ariaLabel="Open side menu"></sgds-icon-button>
       <a slot="brand" href="/"><img src="/.storybook/static/logo.svg" alt="Singapore Government Design System"></a>
       <sgds-appnav-profile slot="profile" label="User Name" secondaryText="Agency (admin)">
-        <span slot="avatar" class="avatar-circle"></span>
+        <sgds-avatar slot="avatar" size="sm"></sgds-avatar>
       </sgds-appnav-profile>
     </sgds-appnav>
   </body>

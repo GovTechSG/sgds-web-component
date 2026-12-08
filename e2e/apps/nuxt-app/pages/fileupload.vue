@@ -8,7 +8,7 @@ import "@govtechsg/sgds-web-component/components/FileUpload/index.js";
       FileUpload
     </h1>
     <div class="sgds:mt-gap-text-md">
-      <sgds-file-upload variant="default" aria-label="Choose files" label="FileUpload" size="lg">
+      <sgds-file-upload variant="default" aria-label="Choose files" label="FileUpload">
         FileUpload
       </sgds-file-upload>
     </div>
