@@ -101,14 +101,17 @@ export const ColoursOutlined = {
 
 const IndicatorTemplate = _ => html`
   <div class="sgds:flex sgds:gap-lg sgds:items-center">
-    <sgds-avatar indicatorposition="top-right" tooltiptext="Online">
-      <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
-    </sgds-avatar>
-    <sgds-avatar indicatorposition="bottom-right" tooltiptext="Online">
+    <sgds-avatar tooltiptext="Online">
       <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
     </sgds-avatar>
     <sgds-avatar tooltiptext="Away">
       <sgds-status-dot slot="indicator" tone="warning"></sgds-status-dot>
+    </sgds-avatar>
+    <sgds-avatar tooltiptext="Error">
+      <sgds-status-dot slot="indicator" tone="danger" iconName="xcircle-fill"></sgds-status-dot>
+    </sgds-avatar>
+    <sgds-avatar tooltiptext="Verified">
+      <sgds-status-dot slot="indicator" tone="success" iconName="check-circle-fill"></sgds-status-dot>
     </sgds-avatar>
     <sgds-avatar tooltiptext="3 notifications">
       <span
@@ -123,6 +126,26 @@ const IndicatorTemplate = _ => html`
 export const Indicator = {
   render: IndicatorTemplate.bind({}),
   name: "Indicator",
+  args: {},
+  parameters: {}
+};
+
+// --- Indicator position ---
+
+const IndicatorPositionTemplate = _ => html`
+  <div class="sgds:flex sgds:gap-lg sgds:items-center">
+    <sgds-avatar indicatorposition="top-right" tooltiptext="Top right">
+      <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
+    </sgds-avatar>
+    <sgds-avatar indicatorposition="bottom-right" tooltiptext="Bottom right">
+      <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
+    </sgds-avatar>
+  </div>
+`;
+
+export const IndicatorPosition = {
+  render: IndicatorPositionTemplate.bind({}),
+  name: "Indicator position",
   args: {},
   parameters: {}
 };

@@ -36,12 +36,18 @@ Set the `outlined` prop to use a lighter, bordered style. Each tone maps to its 
 
 ## Indicator
 
-Use the `indicator` slot to place an indicator on the avatar. Set `indicatorposition` to `top-right` (default) or `bottom-right` to control placement.
-
-The slot accepts any content, such as an `<sgds-status-dot>`, or a number badge. When using `<sgds-status-dot>` with an `iconName`, only circle icons are currently supported (e.g. `xcircle-fill`, `check-circle-fill`, `exclamation-circle-fill`).
+Use the `indicator` slot to place an indicator on the avatar. The slot accepts any content, such as an `<sgds-status-dot>`, or a number badge. When using `<sgds-status-dot>` with an `iconName`, only circle icons are currently supported (e.g. `xcircle-fill`, `check-circle-fill`, `exclamation-circle-fill`).
 
 <Canvas of={AvatarStories.Indicator}>
   <Story of={AvatarStories.Indicator} />
+</Canvas>
+
+## Indicator position
+
+Set `indicatorPosition` to `top-right` (default) or `bottom-right` to control the placement of the indicator.
+
+<Canvas of={AvatarStories.IndicatorPosition}>
+  <Story of={AvatarStories.IndicatorPosition} />
 </Canvas>
 
 ## Clickable
