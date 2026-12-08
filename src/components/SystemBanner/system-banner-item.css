@@ -20,6 +20,7 @@
   gap: var(--sgds-gap-sm);
   color: var(--sgds-color-fixed-light);
   padding: var(--sgds-padding-2-xs) 0;
+  height: 100%;
 }
 
 .message {
@@ -65,7 +66,7 @@
   display: flex;
   gap: var(--sgds-gap-2-xs, 4px);
   align-items: center;
-  margin-top: 6px;
+  margin-top: auto;
   white-space: nowrap;
   /** even if no action is slotted, the container needs a height in mobile **/
   min-height: var(--sgds-line-height-20);
