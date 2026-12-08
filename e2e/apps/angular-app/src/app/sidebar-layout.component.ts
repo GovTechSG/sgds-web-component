@@ -21,6 +21,12 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="alert" title="Alert">
               <a routerLink="/alert"></a>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
+              <a routerLink="/avatargroup"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatar" title="Avatar">
+              <a routerLink="/avatar"></a>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="appnav" title="Appnav">
               <a routerLink="/appnav"></a>
             </sgds-sidebar-item>
@@ -35,12 +41,6 @@ import "@govtechsg/sgds-web-component";
             </sgds-sidebar-item>
           <sgds-sidebar-item name="card" title="Card">
               <a routerLink="/card"></a>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
-              <a routerLink="/avatargroup"></a>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="avatar" title="Avatar">
-              <a routerLink="/avatar"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="checkboxgroup" title="CheckboxGroup">
               <a routerLink="/checkboxgroup"></a>
@@ -123,11 +123,11 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="select" title="Select">
               <a routerLink="/select"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="sidenav" title="Sidenav">
-              <a routerLink="/sidenav"></a>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="sidebar" title="Sidebar">
               <a routerLink="/sidebar"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="sidenav" title="Sidenav">
+              <a routerLink="/sidenav"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="skeleton" title="Skeleton">
               <a routerLink="/skeleton"></a>
@@ -141,14 +141,14 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="stepper" title="Stepper">
               <a routerLink="/stepper"></a>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="subnav" title="Subnav">
+              <a routerLink="/subnav"></a>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="switch" title="Switch">
               <a routerLink="/switch"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="systembanner" title="SystemBanner">
               <a routerLink="/systembanner"></a>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="subnav" title="Subnav">
-              <a routerLink="/subnav"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="tabgroup" title="TabGroup">
               <a routerLink="/tabgroup"></a>

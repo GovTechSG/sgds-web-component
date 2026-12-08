@@ -24,6 +24,12 @@ const active = computed(() => {
           <sgds-sidebar-item name="alert" title="Alert">
               <router-link to="/alert"></router-link>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
+              <router-link to="/avatargroup"></router-link>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatar" title="Avatar">
+              <router-link to="/avatar"></router-link>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="appnav" title="Appnav">
               <router-link to="/appnav"></router-link>
             </sgds-sidebar-item>
@@ -38,12 +44,6 @@ const active = computed(() => {
             </sgds-sidebar-item>
           <sgds-sidebar-item name="card" title="Card">
               <router-link to="/card"></router-link>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
-              <router-link to="/avatargroup"></router-link>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="avatar" title="Avatar">
-              <router-link to="/avatar"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="checkboxgroup" title="CheckboxGroup">
               <router-link to="/checkboxgroup"></router-link>
@@ -126,11 +126,11 @@ const active = computed(() => {
           <sgds-sidebar-item name="select" title="Select">
               <router-link to="/select"></router-link>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="sidenav" title="Sidenav">
-              <router-link to="/sidenav"></router-link>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="sidebar" title="Sidebar">
               <router-link to="/sidebar"></router-link>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="sidenav" title="Sidenav">
+              <router-link to="/sidenav"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="skeleton" title="Skeleton">
               <router-link to="/skeleton"></router-link>
@@ -144,14 +144,14 @@ const active = computed(() => {
           <sgds-sidebar-item name="stepper" title="Stepper">
               <router-link to="/stepper"></router-link>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="subnav" title="Subnav">
+              <router-link to="/subnav"></router-link>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="switch" title="Switch">
               <router-link to="/switch"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="systembanner" title="SystemBanner">
               <router-link to="/systembanner"></router-link>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="subnav" title="Subnav">
-              <router-link to="/subnav"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="tabgroup" title="TabGroup">
               <router-link to="/tabgroup"></router-link>

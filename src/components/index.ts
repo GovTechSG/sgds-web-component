@@ -57,6 +57,7 @@ export * from "./Sidenav/sgds-sidenav-item";
 export * from "./Sidenav/sgds-sidenav-link";
 export * from "./Skeleton/sgds-skeleton";
 export * from "./Spinner/sgds-spinner";
+export * from "./StatusDot/sgds-status-dot";
 export * from "./Stepper/sgds-step";
 export * from "./Stepper/sgds-stepper";
 export * from "./Subnav/sgds-subnav";

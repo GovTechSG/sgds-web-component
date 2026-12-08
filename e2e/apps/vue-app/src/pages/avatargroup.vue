@@ -10,9 +10,9 @@ import "@govtechsg/sgds-web-component";
     <div class="sgds:mt-gap-text-md">
       <sgds-avatar-group>
         <sgds-avatar variant="initials" initials="A1" tone="purple"></sgds-avatar>
-        <sgds-avatar variant="initials" initials="A2" tone="blue"></sgds-avatar>
-        <sgds-avatar variant="initials" initials="A3" tone="green"></sgds-avatar>
-        <sgds-avatar variant="initials" initials="A4" tone="red"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A2" tone="green"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A3" tone="red"></sgds-avatar>
+        <sgds-avatar variant="initials" initials="A4" tone="yellow"></sgds-avatar>
         <sgds-avatar variant="initials" initials="A5" tone="purple"></sgds-avatar>
         <sgds-avatar variant="initials" initials="A6" tone="cyan"></sgds-avatar>
       </sgds-avatar-group>

@@ -5,9 +5,9 @@ export const AvatarGroup = () => {
     <>
       <SgdsAvatarGroup>
         <SgdsAvatar variant="initials" initials="A1" tone="purple"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A2" tone="blue"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A3" tone="green"></SgdsAvatar>
-        <SgdsAvatar variant="initials" initials="A4" tone="red"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A2" tone="green"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A3" tone="red"></SgdsAvatar>
+        <SgdsAvatar variant="initials" initials="A4" tone="yellow"></SgdsAvatar>
         <SgdsAvatar variant="initials" initials="A5" tone="purple"></SgdsAvatar>
         <SgdsAvatar variant="initials" initials="A6" tone="cyan"></SgdsAvatar>
       </SgdsAvatarGroup>

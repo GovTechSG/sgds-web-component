@@ -19,6 +19,12 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="alert" title="Alert">
             <Link to="/alert"></Link>
           </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatargroup" title="AvatarGroup">
+            <Link to="/avatargroup"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatar" title="Avatar">
+            <Link to="/avatar"></Link>
+          </SgdsSidebarItem>
           <SgdsSidebarItem name="appnav" title="Appnav">
             <Link to="/appnav"></Link>
           </SgdsSidebarItem>
@@ -33,12 +39,6 @@ export default function SidebarLayout() {
           </SgdsSidebarItem>
           <SgdsSidebarItem name="card" title="Card">
             <Link to="/card"></Link>
-          </SgdsSidebarItem>
-          <SgdsSidebarItem name="avatargroup" title="AvatarGroup">
-            <Link to="/avatargroup"></Link>
-          </SgdsSidebarItem>
-          <SgdsSidebarItem name="avatar" title="Avatar">
-            <Link to="/avatar"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="checkboxgroup" title="CheckboxGroup">
             <Link to="/checkboxgroup"></Link>
@@ -121,11 +121,11 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="select" title="Select">
             <Link to="/select"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="sidenav" title="Sidenav">
-            <Link to="/sidenav"></Link>
-          </SgdsSidebarItem>
           <SgdsSidebarItem name="sidebar" title="Sidebar">
             <Link to="/sidebar"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="sidenav" title="Sidenav">
+            <Link to="/sidenav"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="skeleton" title="Skeleton">
             <Link to="/skeleton"></Link>
@@ -139,14 +139,14 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="stepper" title="Stepper">
             <Link to="/stepper"></Link>
           </SgdsSidebarItem>
+          <SgdsSidebarItem name="subnav" title="Subnav">
+            <Link to="/subnav"></Link>
+          </SgdsSidebarItem>
           <SgdsSidebarItem name="switch" title="Switch">
             <Link to="/switch"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="systembanner" title="SystemBanner">
             <Link to="/systembanner"></Link>
-          </SgdsSidebarItem>
-          <SgdsSidebarItem name="subnav" title="Subnav">
-            <Link to="/subnav"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="tabgroup" title="TabGroup">
             <Link to="/tabgroup"></Link>

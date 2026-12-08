@@ -22,6 +22,12 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           <SgdsSidebarItem name="alert" title="Alert">
             <Link href="/alert"></Link>
           </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatargroup" title="AvatarGroup">
+            <Link href="/avatargroup"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatar" title="Avatar">
+            <Link href="/avatar"></Link>
+          </SgdsSidebarItem>
           <SgdsSidebarItem name="appnav" title="Appnav">
             <Link href="/appnav"></Link>
           </SgdsSidebarItem>
@@ -36,12 +42,6 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           </SgdsSidebarItem>
           <SgdsSidebarItem name="card" title="Card">
             <Link href="/card"></Link>
-          </SgdsSidebarItem>
-          <SgdsSidebarItem name="avatargroup" title="AvatarGroup">
-            <Link href="/avatargroup"></Link>
-          </SgdsSidebarItem>
-          <SgdsSidebarItem name="avatar" title="Avatar">
-            <Link href="/avatar"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="checkboxgroup" title="CheckboxGroup">
             <Link href="/checkboxgroup"></Link>
@@ -124,11 +124,11 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           <SgdsSidebarItem name="select" title="Select">
             <Link href="/select"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="sidenav" title="Sidenav">
-            <Link href="/sidenav"></Link>
-          </SgdsSidebarItem>
           <SgdsSidebarItem name="sidebar" title="Sidebar">
             <Link href="/sidebar"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="sidenav" title="Sidenav">
+            <Link href="/sidenav"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="skeleton" title="Skeleton">
             <Link href="/skeleton"></Link>
@@ -142,14 +142,14 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           <SgdsSidebarItem name="stepper" title="Stepper">
             <Link href="/stepper"></Link>
           </SgdsSidebarItem>
+          <SgdsSidebarItem name="subnav" title="Subnav">
+            <Link href="/subnav"></Link>
+          </SgdsSidebarItem>
           <SgdsSidebarItem name="switch" title="Switch">
             <Link href="/switch"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="systembanner" title="SystemBanner">
             <Link href="/systembanner"></Link>
-          </SgdsSidebarItem>
-          <SgdsSidebarItem name="subnav" title="Subnav">
-            <Link href="/subnav"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="tabgroup" title="TabGroup">
             <Link href="/tabgroup"></Link>

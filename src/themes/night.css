@@ -18,6 +18,8 @@
   --sgds-surface-default: var(--sgds-gray-900);
   --sgds-surface-raised: var(--sgds-gray-800);
   --sgds-surface-inverse: var(--sgds-gray-000);
+  --sgds-surface-subtle: var(--sgds-gray-600);
+  --sgds-surface-emphasis: var(--sgds-gray-300);
   --sgds-surface-fixed-light: var(--sgds-gray-000);
   --sgds-surface-fixed-dark: var(--sgds-gray-900);
   --sgds-color-default: var(--sgds-gray-100);

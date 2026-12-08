@@ -133,3 +133,4 @@ For form layout patterns (field pairing, spacing, width constraints, multi-step 
 | **Feedback** | Progress Bar | [→ references/progress-bar.md](references/progress-bar.md) |
 | **Feedback** | Toast | [→ references/toast.md](references/toast.md) |
 | **Feedback** | System Banner | [→ references/system-banner.md](references/system-banner.md) |
+| **Feedback** | Status Dot | [→ references/status-dot.md](references/status-dot.md) |
