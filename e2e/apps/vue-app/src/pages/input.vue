@@ -8,7 +8,7 @@ import "@govtechsg/sgds-web-component";
       Input
     </h1>
     <div class="sgds:mt-gap-text-md">
-      <sgds-input type="text" placeholder="placeholder" autocomplete="on" label="Input" size="lg">
+      <sgds-input type="text" placeholder="placeholder" autocomplete="on" label="Input">
         <sgds-icon slot="icon" name="placeholder" size="md"></sgds-icon>
       </sgds-input>
     </div>

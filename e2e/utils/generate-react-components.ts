@@ -4,7 +4,8 @@
  *
  * Run from root: tsx e2e/utils/generate-react-components.ts
  */
-import { writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { mkdirSync } from "node:fs";
+import { writeIfChanged, removeStaleFiles } from "./write-if-changed.js";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -17,10 +18,11 @@ const srcDir = resolve(__dirname, "../apps/react-app/src");
 function main() {
   const componentsDir = resolve(srcDir, "components");
   const pagesDir = resolve(srcDir, "pages");
-  rmSync(componentsDir, { recursive: true, force: true });
-  rmSync(pagesDir, { recursive: true, force: true });
   mkdirSync(componentsDir, { recursive: true });
   mkdirSync(pagesDir, { recursive: true });
+
+  const expectedComponentFiles = new Set<string>();
+  const expectedPageFiles = new Set<string>();
 
   const generated: string[] = [];
 
@@ -44,7 +46,8 @@ ${result.jsx}
   );
 };
 `;
-    writeFileSync(resolve(componentsDir, `${dirName}.jsx`), fileContent);
+    expectedComponentFiles.add(`${dirName}.jsx`);
+    writeIfChanged(resolve(componentsDir, `${dirName}.jsx`), fileContent);
     generated.push(dirName);
   }
 
@@ -63,7 +66,8 @@ export default function ${name}Page() {
   );
 }
 `;
-    writeFileSync(resolve(pagesDir, `${name.toLowerCase()}.jsx`), pageContent);
+    expectedPageFiles.add(`${name.toLowerCase()}.jsx`);
+    writeIfChanged(resolve(pagesDir, `${name.toLowerCase()}.jsx`), pageContent);
   }
 
   // Generate sidebar layout
@@ -95,7 +99,7 @@ ${sidebarItems}
   );
 }
 `;
-  writeFileSync(resolve(srcDir, "SidebarLayout.jsx"), sidebarLayoutContent);
+  writeIfChanged(resolve(srcDir, "SidebarLayout.jsx"), sidebarLayoutContent);
 
   // Generate App.jsx with BrowserRouter
   const routeImports = generated
@@ -129,7 +133,11 @@ ${routeElements}
 
 export default App;
 `;
-  writeFileSync(resolve(srcDir, "App.jsx"), appContent);
+  writeIfChanged(resolve(srcDir, "App.jsx"), appContent);
+
+  // Clean stale files from previous runs
+  removeStaleFiles(componentsDir, expectedComponentFiles);
+  removeStaleFiles(pagesDir, expectedPageFiles);
 
   console.log(`Generated ${generated.length} component wrappers, ${generated.length} route pages, sidebar layout, and App.jsx for React`);
 }
