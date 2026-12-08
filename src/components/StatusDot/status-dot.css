@@ -7,11 +7,14 @@
 /* Base shared styles */
 .status-dot {
   border-radius: var(--sgds-border-radius-full);
-  box-shadow: 0 0 0 2px var(--sgds-bg-default);
 }
 
 .status-dot:has(.status-dot--no-icon) {
   padding: var(--sgds-padding-3-xs);
+}
+
+.status-dot--no-icon {
+  box-shadow: 0 0 0 2px var(--sgds-bg-default);
 }
 
 /* No-icon variant: 8x8 solid circle */
@@ -23,12 +26,14 @@
   background-color: var(--status-dot-bg);
 }
 
-/* Icon variant: container with background layer behind the icon */
+/* Icon variant: circular outline via box-shadow */
 .status-dot--icon {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  border-radius: var(--sgds-border-radius-full);
+  box-shadow: inset 0 0 0 2px var(--sgds-bg-default);
 }
 
 /* Background layer underneath the icon */

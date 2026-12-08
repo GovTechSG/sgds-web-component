@@ -262,6 +262,7 @@
   --font-weight-bold: var(--sgds-font-weight-bold);
 
   /* Font Size - Primitive */
+  --text-10: var(--sgds-font-size-10);
   --text-12: var(--sgds-font-size-12);
   --text-14: var(--sgds-font-size-14);
   --text-16: var(--sgds-font-size-16);
@@ -316,6 +317,7 @@
   --tracking-wider: var(--sgds-letter-spacing-wider);
 
   /* Line Height */
+  --leading-12: var(--sgds-line-height-12);
   --leading-16: var(--sgds-line-height-16);
   --leading-20: var(--sgds-line-height-20);
   --leading-24: var(--sgds-line-height-24);
