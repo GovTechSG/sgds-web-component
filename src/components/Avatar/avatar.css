@@ -193,8 +193,8 @@
   user-select: none;
 }
 
-/* ========== Status indicator ========== */
-.avatar__status {
+/* ========== Indicator ========== */
+.avatar__indicator {
   position: absolute;
   display: flex;
   align-items: center;
@@ -202,12 +202,12 @@
   z-index: 1;
 }
 
-.avatar__status--top-right {
+.avatar__indicator--top-right {
   top: -2px;
   right: -2px;
 }
 
-.avatar__status--bottom-right {
+.avatar__indicator--bottom-right {
   bottom: -2px;
   right: -2px;
 }

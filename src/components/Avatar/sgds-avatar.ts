@@ -6,8 +6,8 @@ import { SgdsIcon, type IconSize } from "../Icon/sgds-icon";
 import { SgdsTooltip } from "../Tooltip/sgds-tooltip";
 import avatarStyle from "./avatar.css";
 
+export type AvatarIndicatorPosition = "top-right" | "bottom-right";
 export type AvatarSize = "2-xs" | "xs" | "sm" | "md" | "lg";
-export type AvatarStatusPosition = "top-right" | "bottom-right";
 export type AvatarTone = "blue" | "green" | "red" | "yellow" | "purple" | "cyan" | "white" | "black";
 
 const AVATAR_TO_ICON_SIZE: Record<AvatarSize, IconSize> = {
@@ -22,7 +22,7 @@ export type AvatarVariant = "default" | "image" | "initials";
 /**
  * @summary An avatar displays a user's profile image, initials, or a default icon.
  *
- * @slot status - Status indicator content (e.g. dot, badge) positioned on the avatar.
+ * @slot indicator - Indicator content (e.g. status dot, badge) positioned on the avatar.
  * @slot anchor - An anchor element to make the avatar clickable/navigable.
  */
 export class SgdsAvatar extends SgdsElement {
@@ -57,8 +57,8 @@ export class SgdsAvatar extends SgdsElement {
   /** Whether the avatar is disabled. */
   @property({ type: Boolean, reflect: true }) disabled = false;
 
-  /** Position of the status indicator slot. */
-  @property({ type: String, reflect: true }) statusPosition: AvatarStatusPosition = "top-right";
+  /** Position of the indicator slot. */
+  @property({ type: String, reflect: true }) indicatorPosition: AvatarIndicatorPosition = "top-right";
 
   /** Text to display in a tooltip above the avatar on hover. When empty, no tooltip is rendered. */
   @property({ type: String }) tooltipText = "";
@@ -107,10 +107,10 @@ export class SgdsAvatar extends SgdsElement {
       "avatar--disabled": this.disabled
     };
 
-    const statusClasses = {
-      avatar__status: true,
-      "avatar__status--top-right": this.statusPosition === "top-right",
-      "avatar__status--bottom-right": this.statusPosition === "bottom-right"
+    const indicatorClasses = {
+      avatar__indicator: true,
+      "avatar__indicator--top-right": this.indicatorPosition === "top-right",
+      "avatar__indicator--bottom-right": this.indicatorPosition === "bottom-right"
     };
 
     const avatarClasses = {
@@ -125,8 +125,8 @@ export class SgdsAvatar extends SgdsElement {
         aria-label=${this._hasAnchor ? "" : this.variant === "image" ? this.alt : this.initials || "avatar"}
       >
         <div class=${classMap(wrapperClasses)}>${this._renderContent()}</div>
-        <div class=${classMap(statusClasses)}>
-          <slot name="status"></slot>
+        <div class=${classMap(indicatorClasses)}>
+          <slot name="indicator"></slot>
         </div>
         <slot name="anchor" @slotchange=${this._handleAnchorSlotChange}></slot>
       </div>

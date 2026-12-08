@@ -27,8 +27,8 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 - Five sizes from `2-xs` (24px) to `lg` (56px); `md` (48px) is the default.
 - Eight tone options for the `initials` variant: `blue`, `green`, `red`, `yellow`, `purple`, `cyan`, `white` (default), `black`.
 - `outlined` style available for all tones — renders a tinted background with a toned border instead of a solid fill.
-- Optional `tooltipText` prop — when set, wraps the avatar in an `<sgds-tooltip>` that appears above on hover/focus.
-- Optional status indicator via the `status` slot — positioned at `top-right` (default) or `bottom-right`.
+- `tooltipText` prop — highly recommended when there is no visible label identifying the avatar. Wraps the avatar in an `<sgds-tooltip>` that appears above on hover/focus.
+- Optional status indicator via the `indicator` slot — positioned at `top-right` (default) or `bottom-right`.
 - Clickable via the `anchor` slot — place an `<a>` element inside to make the avatar a link with hover/focus overlay effects.
 - `disabled` state dims the avatar and prevents interaction.
 - Avatar group displays up to 5 avatars and shows a `+N` overflow counter for the rest. The group forwards the `outlined` prop to all children.
@@ -36,8 +36,8 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 ## Advanced Considerations
 
 - **Image fallback**: there is no built-in fallback when `src` fails to load — ensure image URLs are valid or switch to `initials` or `default` variant as a fallback strategy.
-- **Initials length**: keep initials to 1–2 characters — longer strings will overflow the circular container.
-- **Tooltip**: the `tooltipText` prop embeds an `<sgds-tooltip>` inside the shadow DOM — no need to wrap the avatar in an external tooltip. Leave `tooltipText` empty to omit the tooltip entirely.
+- **Initials length**: initials are automatically truncated to 2 characters and uppercased (e.g. `"CLK"` renders as `"CL"`).
+- **Tooltip**: the `tooltipText` prop embeds an `<sgds-tooltip>` inside the shadow DOM — no need to wrap the avatar in an external tooltip. Highly recommended when the avatar has no accompanying visible label.
 - **Anchor slot accessibility**: always provide `aria-label` on the anchor element since the link covers the entire avatar surface.
 - **Group ordering**: avatars in a group are stacked left-to-right with ascending z-index — the last visible avatar appears on top.
 - **Icon sizing**: the internal icon automatically maps to the correct `<sgds-icon>` size for each avatar size — do not override it.
@@ -71,7 +71,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 - Softer / secondary emphasis → add `outlined`
 
 **Need a tooltip?**
-- Add `tooltiptext="User Name"` to show the user's name on hover
+- Highly recommended when there is no visible label — add `tooltiptext="User Name"` to show the user's name on hover
 
 ```html
 <!-- Icon variant (default) with tooltip -->
@@ -88,7 +88,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 <!-- With status indicator -->
 <sgds-avatar tooltiptext="Online">
-  <span slot="status" style="width:12px;height:12px;border-radius:50%;background:#0e7c3d;border:2px solid white;display:block;"></span>
+  <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
 </sgds-avatar>
 
 <!-- Clickable avatar -->
@@ -127,8 +127,8 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 | `src` | string | `""` | Image URL for `variant="image"` |
 | `alt` | string | `""` | Alt text for the image |
 | `disabled` | boolean | `false` | Dims the avatar and prevents interaction |
-| `statusPosition` | `top-right \| bottom-right` | `top-right` | Position of the status indicator slot |
-| `tooltipText` | string | `""` | Text shown in a tooltip above the avatar on hover. When empty, no tooltip is rendered. |
+| `indicatorPosition` | `top-right \| bottom-right` | `top-right` | Position of the status indicator slot |
+| `tooltipText` | string | `""` | Text shown in a tooltip above the avatar on hover. Highly recommended when no visible label accompanies the avatar. |
 
 ### `<sgds-avatar-group>`
 
@@ -142,7 +142,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 | Slot | Purpose |
 |---|---|
-| `status` | Status indicator (dot, badge) positioned on the avatar |
+| `indicator` | Indicator (status dot, badge) positioned on the avatar |
 | `anchor` | An `<a>` element to make the avatar clickable. Always include `aria-label`. |
 
 ### `<sgds-avatar-group>`
@@ -164,7 +164,7 @@ None.
 **For AI agents**:
 1. Always include `tooltiptext` on avatars — it provides essential context on hover, especially for `default` and `image` variants where the user's identity is not visible as text.
 2. For `variant="image"`, always set both `src` and `alt` — `alt` is used for accessibility and as the `aria-label` when no anchor is present.
-3. Keep `initials` to 1–2 characters maximum — longer text overflows the circular avatar.
+3. Initials are auto-truncated to 2 characters and uppercased — passing longer strings is safe but only the first 2 render.
 4. In avatar groups, all children should use the same `size` — mixing sizes produces inconsistent overlap spacing.
 5. The `anchor` slot `<a>` must include `aria-label` since the link covers the entire avatar with no visible text.
 6. The `tooltipText` prop renders an internal `<sgds-tooltip>` — do not wrap the avatar in an external `<sgds-tooltip>` as well.

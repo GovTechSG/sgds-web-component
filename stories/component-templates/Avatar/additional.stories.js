@@ -97,25 +97,19 @@ export const ColoursOutlined = {
   parameters: {}
 };
 
-// --- Status indicator ---
+// --- Indicator ---
 
-const StatusPositionTemplate = _ => html`
+const IndicatorTemplate = _ => html`
   <div class="sgds:flex sgds:gap-lg sgds:items-center">
-    <sgds-avatar status-position="top-right" tooltiptext="Online">
-      <span
-        slot="status"
-        style="width:12px;height:12px;border-radius:50%;background:#0e7c3d;border:2px solid white;display:block;"
-      ></span>
+    <sgds-avatar indicator-position="top-right" tooltiptext="Online">
+      <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
     </sgds-avatar>
-    <sgds-avatar status-position="bottom-right" tooltiptext="Online">
-      <span
-        slot="status"
-        style="width:12px;height:12px;border-radius:50%;background:#0e7c3d;border:2px solid white;display:block;"
-      ></span>
+    <sgds-avatar indicator-position="bottom-right" tooltiptext="Online">
+      <sgds-status-dot slot="indicator" tone="success"></sgds-status-dot>
     </sgds-avatar>
     <sgds-avatar tooltiptext="3 notifications">
       <span
-        slot="status"
+        slot="indicator"
         style="min-width:16px;height:16px;border-radius:9999px;background:#cf2323;color:white;font-size:10px;line-height:12px;font-weight:600;display:grid;place-items:center;padding:2px 4px;box-sizing:border-box;"
         >3</span
       >
@@ -123,9 +117,9 @@ const StatusPositionTemplate = _ => html`
   </div>
 `;
 
-export const StatusIndicator = {
-  render: StatusPositionTemplate.bind({}),
-  name: "Status indicator",
+export const Indicator = {
+  render: IndicatorTemplate.bind({}),
+  name: "Indicator",
   args: {},
   parameters: {}
 };

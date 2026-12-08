@@ -12,7 +12,7 @@ describe("<sgds-avatar>", () => {
     expect(el.tone).to.equal("white");
     expect(el.outlined).to.be.false;
     expect(el.disabled).to.be.false;
-    expect(el.statusPosition).to.equal("top-right");
+    expect(el.indicatorPosition).to.equal("top-right");
 
     const wrapper = el.shadowRoot?.querySelector(".avatar");
     expect(wrapper).to.exist;
@@ -112,26 +112,26 @@ describe("<sgds-avatar>", () => {
     expect(wrapper).to.have.class("avatar--disabled");
   });
 
-  // Status slot
-  describe("status slot", () => {
-    it("renders a status slot", async () => {
-      const el = await fixture<SgdsAvatar>(html`<sgds-avatar><span slot="status">online</span></sgds-avatar>`);
-      const statusSlot = el.shadowRoot?.querySelector('slot[name="status"]');
-      expect(statusSlot).to.exist;
+  // Indicator slot
+  describe("indicator slot", () => {
+    it("renders an indicator slot", async () => {
+      const el = await fixture<SgdsAvatar>(html`<sgds-avatar><span slot="indicator">online</span></sgds-avatar>`);
+      const indicatorSlot = el.shadowRoot?.querySelector('slot[name="indicator"]');
+      expect(indicatorSlot).to.exist;
     });
 
-    it("positions status at top-right by default", async () => {
-      const el = await fixture<SgdsAvatar>(html`<sgds-avatar><span slot="status">dot</span></sgds-avatar>`);
-      const statusContainer = el.shadowRoot?.querySelector(".avatar__status");
-      expect(statusContainer).to.have.class("avatar__status--top-right");
+    it("positions indicator at top-right by default", async () => {
+      const el = await fixture<SgdsAvatar>(html`<sgds-avatar><span slot="indicator">dot</span></sgds-avatar>`);
+      const indicatorContainer = el.shadowRoot?.querySelector(".avatar__indicator");
+      expect(indicatorContainer).to.have.class("avatar__indicator--top-right");
     });
 
-    it("positions status at bottom-right when statusPosition is bottom-right", async () => {
+    it("positions indicator at bottom-right when indicatorPosition is bottom-right", async () => {
       const el = await fixture<SgdsAvatar>(
-        html`<sgds-avatar statusposition="bottom-right"><span slot="status">dot</span></sgds-avatar>`
+        html`<sgds-avatar indicatorposition="bottom-right"><span slot="indicator">dot</span></sgds-avatar>`
       );
-      const statusContainer = el.shadowRoot?.querySelector(".avatar__status");
-      expect(statusContainer).to.have.class("avatar__status--bottom-right");
+      const indicatorContainer = el.shadowRoot?.querySelector(".avatar__indicator");
+      expect(indicatorContainer).to.have.class("avatar__indicator--bottom-right");
     });
   });
 
