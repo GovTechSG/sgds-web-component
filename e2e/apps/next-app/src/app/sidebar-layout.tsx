@@ -22,6 +22,12 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           <SgdsSidebarItem name="alert" title="Alert">
             <Link href="/alert"></Link>
           </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatargroup" title="AvatarGroup">
+            <Link href="/avatargroup"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatar" title="Avatar">
+            <Link href="/avatar"></Link>
+          </SgdsSidebarItem>
           <SgdsSidebarItem name="appnav" title="Appnav">
             <Link href="/appnav"></Link>
           </SgdsSidebarItem>

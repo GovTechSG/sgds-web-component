@@ -5,6 +5,8 @@ export const routes: Routes = [
   { path: "accordion", loadComponent: () => import("./pages/accordion.component").then(m => m.AccordionPageComponent) },
   { path: "alertlink", loadComponent: () => import("./pages/alertlink.component").then(m => m.AlertLinkPageComponent) },
   { path: "alert", loadComponent: () => import("./pages/alert.component").then(m => m.AlertPageComponent) },
+  { path: "avatargroup", loadComponent: () => import("./pages/avatargroup.component").then(m => m.AvatarGroupPageComponent) },
+  { path: "avatar", loadComponent: () => import("./pages/avatar.component").then(m => m.AvatarPageComponent) },
   { path: "appnav", loadComponent: () => import("./pages/appnav.component").then(m => m.AppnavPageComponent) },
   { path: "badge", loadComponent: () => import("./pages/badge.component").then(m => m.BadgePageComponent) },
   { path: "breadcrumb", loadComponent: () => import("./pages/breadcrumb.component").then(m => m.BreadcrumbPageComponent) },

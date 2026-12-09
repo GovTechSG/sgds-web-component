@@ -26,12 +26,7 @@ export const ProfileReadOnly = {
         ariaLabel="Toggle dark mode"
       ></sgds-icon-button>
       <sgds-mainnav-profile slot="profile" label="User Name" secondaryText="Agency (admin)" ariaLabel="Profile info">
-        <span slot="avatar" class="sgds:h-10 sgds:w-10 sgds:shrink-0 sgds:overflow-hidden sgds:rounded-full">
-          <span
-            class="sgds:h-full sgds:w-full sgds:block sgds:bg-neutral-surface-muted sgds:rounded-[50%]"
-            style="border-radius: 50%;"
-          ></span>
-        </span>
+        <sgds-avatar slot="avatar" size="sm"></sgds-avatar>
       </sgds-mainnav-profile>
     </sgds-mainnav>
   `,
@@ -64,17 +59,12 @@ export const ProfileSlot = {
         ariaLabel="Profile menu"
         close="outside"
       >
-        <span slot="avatar" class="sgds:h-10 sgds:w-10 sgds:shrink-0 sgds:overflow-hidden sgds:rounded-full">
-          <span
-            class="sgds:h-full sgds:w-full sgds:block sgds:bg-neutral-surface-muted sgds:rounded-[50%]"
-            style="border-radius: 50%;"
-          ></span>
-        </span>
+        <sgds-avatar slot="avatar" size="sm"></sgds-avatar>
         <sgds-dropdown-item readonly>
           <div class="sgds:flex sgds:flex-col sgds:gap-4">
             <span class="sgds:text-label-xs sgds:leading-3-xs sgds:tracking-normal sgds:text-subtle">Account</span>
             <div class="sgds:flex sgds:items-center sgds:gap-3 sgds:py-1">
-              <span class="sgds:h-12 sgds:w-12 sgds:shrink-0 sgds:rounded-full sgds:bg-neutral-surface-muted"></span>
+              <sgds-avatar size="md"></sgds-avatar>
               <div class="sgds:flex sgds:flex-col sgds:justify-center">
                 <span
                   class="sgds:text-label-md sgds:font-semibold sgds:leading-xs sgds:tracking-normal sgds:text-default"

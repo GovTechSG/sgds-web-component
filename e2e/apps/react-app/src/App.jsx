@@ -7,6 +7,8 @@ import SidebarLayout from "./SidebarLayout";
 import AccordionPage from "./pages/accordion";
 import AlertLinkPage from "./pages/alertlink";
 import AlertPage from "./pages/alert";
+import AvatarGroupPage from "./pages/avatargroup";
+import AvatarPage from "./pages/avatar";
 import AppnavPage from "./pages/appnav";
 import BadgePage from "./pages/badge";
 import BreadcrumbPage from "./pages/breadcrumb";
@@ -65,6 +67,8 @@ function App() {
           <Route path="/accordion" element={<AccordionPage />} />
           <Route path="/alertlink" element={<AlertLinkPage />} />
           <Route path="/alert" element={<AlertPage />} />
+          <Route path="/avatargroup" element={<AvatarGroupPage />} />
+          <Route path="/avatar" element={<AvatarPage />} />
           <Route path="/appnav" element={<AppnavPage />} />
           <Route path="/badge" element={<BadgePage />} />
           <Route path="/breadcrumb" element={<BreadcrumbPage />} />

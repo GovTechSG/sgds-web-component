@@ -24,6 +24,12 @@ const active = computed(() => {
           <sgds-sidebar-item name="alert" title="Alert">
               <router-link to="/alert"></router-link>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
+              <router-link to="/avatargroup"></router-link>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatar" title="Avatar">
+              <router-link to="/avatar"></router-link>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="appnav" title="Appnav">
               <router-link to="/appnav"></router-link>
             </sgds-sidebar-item>

@@ -24,6 +24,12 @@ const active = computed(() => {
           <sgds-sidebar-item name="alert" title="Alert">
               <NuxtLink to="/alert"></NuxtLink>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
+              <NuxtLink to="/avatargroup"></NuxtLink>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatar" title="Avatar">
+              <NuxtLink to="/avatar"></NuxtLink>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="appnav" title="Appnav">
               <NuxtLink to="/appnav"></NuxtLink>
             </sgds-sidebar-item>

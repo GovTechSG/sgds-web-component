@@ -19,6 +19,12 @@ export default function SidebarLayout() {
           <SgdsSidebarItem name="alert" title="Alert">
             <Link to="/alert"></Link>
           </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatargroup" title="AvatarGroup">
+            <Link to="/avatargroup"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="avatar" title="Avatar">
+            <Link to="/avatar"></Link>
+          </SgdsSidebarItem>
           <SgdsSidebarItem name="appnav" title="Appnav">
             <Link to="/appnav"></Link>
           </SgdsSidebarItem>

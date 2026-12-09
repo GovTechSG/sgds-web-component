@@ -47,5 +47,6 @@ import "./components/IconCard";
 import "./components/Sidebar";
 import "./components/DataTable";
 import "./components/Appnav";
+import "./components/Avatar";
 import "./components/StatusDot";
 // COMPONENT IMPORTS

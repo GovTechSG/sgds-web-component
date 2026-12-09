@@ -21,6 +21,12 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="alert" title="Alert">
               <a routerLink="/alert"></a>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
+              <a routerLink="/avatargroup"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatar" title="Avatar">
+              <a routerLink="/avatar"></a>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="appnav" title="Appnav">
               <a routerLink="/appnav"></a>
             </sgds-sidebar-item>
