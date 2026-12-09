@@ -4,7 +4,8 @@
  *
  * Run from root: tsx e2e/utils/generate-angular-components.ts
  */
-import { writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { mkdirSync } from "node:fs";
+import { writeIfChanged, removeStaleFiles } from "./write-if-changed.js";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -20,8 +21,9 @@ function toKebab(name: string): string {
 
 function main() {
   const pagesDir = resolve(appDir, "pages");
-  rmSync(pagesDir, { recursive: true, force: true });
   mkdirSync(pagesDir, { recursive: true });
+
+  const expectedPageFiles = new Set<string>();
 
   const generated: string[] = [];
 
@@ -53,7 +55,8 @@ import "@govtechsg/sgds-web-component";
 })
 export class ${dirName}PageComponent {}
 `;
-    writeFileSync(resolve(pagesDir, `${slug}.component.ts`), componentContent);
+    expectedPageFiles.add(`${slug}.component.ts`);
+    writeIfChanged(resolve(pagesDir, `${slug}.component.ts`), componentContent);
     generated.push(dirName);
   }
 
@@ -69,7 +72,7 @@ export const routes: Routes = [
 ${routeEntries}
 ];
 `;
-  writeFileSync(resolve(appDir, "app.routes.ts"), routesContent);
+  writeIfChanged(resolve(appDir, "app.routes.ts"), routesContent);
 
   // Generate sidebar-layout.component.ts
   const sidebarItems = generated
@@ -117,7 +120,7 @@ export class SidebarLayoutComponent {
   }
 }
 `;
-  writeFileSync(resolve(appDir, "sidebar-layout.component.ts"), sidebarLayoutContent);
+  writeIfChanged(resolve(appDir, "sidebar-layout.component.ts"), sidebarLayoutContent);
 
   // Generate app.component.ts
   const appComponentContent = `import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
@@ -148,7 +151,7 @@ export class AppComponent {
   }
 }
 `;
-  writeFileSync(resolve(appDir, "app.component.ts"), appComponentContent);
+  writeIfChanged(resolve(appDir, "app.component.ts"), appComponentContent);
 
   // Generate main.ts
   const mainContent = `import { bootstrapApplication } from "@angular/platform-browser";
@@ -160,7 +163,10 @@ bootstrapApplication(AppComponent, {
   providers: [provideRouter(routes)],
 }).catch(err => console.error(err));
 `;
-  writeFileSync(resolve(appDir, "../main.ts"), mainContent);
+  writeIfChanged(resolve(appDir, "../main.ts"), mainContent);
+
+  // Clean stale files from previous runs
+  removeStaleFiles(pagesDir, expectedPageFiles);
 
   console.log(`Generated ${generated.length} component pages, sidebar layout, app.component.ts, app.routes.ts, and main.ts for Angular`);
 }

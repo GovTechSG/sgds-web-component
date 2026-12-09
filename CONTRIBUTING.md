@@ -55,6 +55,31 @@ All test needs to pass in order for aws amplify deployment build to pass
 To run single test file, run the output javascript test file instead of the typescript file
 `pnpm run test test-outdir/mainnav.test.js`
 
+## E2E Tests
+
+E2E tests live in `e2e/` and use Playwright to verify components across framework integration apps (Next.js, Nuxt, React, Vue, Angular).
+
+### How it works
+
+`pnpm e2e:generate` reads the component templates, CEM, and React exports to auto-generate framework-specific source files in `e2e/apps/`. These generated files are **committed to the repo** so the apps can build without running the generator first.
+
+### When to regenerate
+
+Run `pnpm e2e:generate` and commit the results whenever you change any of the following:
+
+- **Storybook templates** — `stories/component-templates/<Component>/basic.js` (args, slots, props)
+- **Component exports** — `src/components/index.ts` or `src/react/index.ts`
+- **Custom Elements Manifest** — `custom-elements.json` (new/removed attributes, slots, events)
+
+If you did not change any of the above, running `e2e:generate` should produce **zero file changes**. If it does produce unexpected diffs, it means the committed files are out of sync — regenerate and commit them.
+
+### Running E2E tests
+
+```bash
+pnpm e2e:test       # generate, build apps, then run Playwright
+pnpm e2e:test:ui    # same but with Playwright UI mode
+```
+
 ## Storybook
 
 To start the storybook server

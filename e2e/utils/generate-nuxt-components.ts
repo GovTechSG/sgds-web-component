@@ -5,7 +5,8 @@
  *
  * Run from root: tsx e2e/utils/generate-nuxt-components.ts
  */
-import { writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { mkdirSync } from "node:fs";
+import { writeIfChanged, removeStaleFiles } from "./write-if-changed.js";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -18,9 +19,10 @@ const appDir = resolve(__dirname, "../apps/nuxt-app");
 function main() {
   const pagesDir = resolve(appDir, "pages");
   const layoutsDir = resolve(appDir, "layouts");
-  rmSync(pagesDir, { recursive: true, force: true });
   mkdirSync(pagesDir, { recursive: true });
   mkdirSync(layoutsDir, { recursive: true });
+
+  const expectedPageFiles = new Set<string>();
 
   const generated: string[] = [];
 
@@ -54,7 +56,8 @@ ${importLines}
   </div>
 </template>
 `;
-    writeFileSync(resolve(pagesDir, `${slug}.vue`), pageContent);
+    expectedPageFiles.add(`${slug}.vue`);
+    writeIfChanged(resolve(pagesDir, `${slug}.vue`), pageContent);
     generated.push(dirName);
   }
 
@@ -90,7 +93,7 @@ ${sidebarItems}
   </div>
 </template>
 `;
-  writeFileSync(resolve(layoutsDir, "default.vue"), layoutContent);
+  writeIfChanged(resolve(layoutsDir, "default.vue"), layoutContent);
 
   const appContent = `<template>
   <NuxtLayout>
@@ -98,7 +101,7 @@ ${sidebarItems}
   </NuxtLayout>
 </template>
 `;
-  writeFileSync(resolve(appDir, "app.vue"), appContent);
+  writeIfChanged(resolve(appDir, "app.vue"), appContent);
 
   const indexContent = `<script setup lang="ts">
 navigateTo("/${generated[0].toLowerCase()}", { redirectCode: 302 });
@@ -108,7 +111,11 @@ navigateTo("/${generated[0].toLowerCase()}", { redirectCode: 302 });
   <div></div>
 </template>
 `;
-  writeFileSync(resolve(pagesDir, "index.vue"), indexContent);
+  expectedPageFiles.add("index.vue");
+  writeIfChanged(resolve(pagesDir, "index.vue"), indexContent);
+
+  // Clean stale files from previous runs
+  removeStaleFiles(pagesDir, expectedPageFiles);
 
   console.log(`Generated ${generated.length} component pages, sidebar layout, app.vue, and index.vue for Nuxt`);
 }
