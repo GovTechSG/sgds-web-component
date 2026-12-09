@@ -12,6 +12,7 @@ export const Template = args => html`
     ?disabled=${args.disabled}
     invalidFeedback=${args.invalidFeedback}
     size=${args.size}
+    variant=${args.variant}
   ></sgds-otp-input>
 `;
 
@@ -19,13 +20,14 @@ export const args = {
   length: 6,
   value: "",
   label: "Verification code",
-  hintText: "",
+  hintText: "Enter the 6-digit code sent to your phone.",
   required: false,
   invalid: false,
   hasFeedback: false,
   disabled: false,
   invalidFeedback: "",
-  size: "lg"
+  size: "lg",
+  variant: "separate"
 };
 export const parameters = {};
 export const play = undefined;

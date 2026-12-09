@@ -30,6 +30,9 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
   // `input` is set by the mixin's firstUpdated via querySelector("input").
   // The hidden validation input must be the FIRST <input> in the template.
 
+  /** Visual style of the digit boxes. */
+  @property({ reflect: true }) variant: "separate" | "joined" = "separate";
+
   /** Number of digits, clamped to the range 4–8. */
   @property({ type: Number, reflect: true }) length = 6;
 

@@ -41,6 +41,15 @@
       </section>
 
       <section class="sgds:flex sgds:flex-col sgds:gap-md">
+        <h2>Joined variant</h2>
+        <div class="sgds:flex sgds:flex-col sgds:gap-lg">
+          <sgds-otp-input label="Large (default)" variant="joined"></sgds-otp-input>
+          <sgds-otp-input label="Medium" variant="joined" size="md"></sgds-otp-input>
+          <sgds-otp-input label="Joined with error" variant="joined" invalid hasFeedback invalidFeedback="The code is incorrect or has expired."></sgds-otp-input>
+        </div>
+      </section>
+
+      <section class="sgds:flex sgds:flex-col sgds:gap-md">
         <h2>With hint text</h2>
         <sgds-otp-input label="Verification code" hintText="Enter the 6-digit code sent to your phone."></sgds-otp-input>
       </section>

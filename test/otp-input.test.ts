@@ -251,6 +251,49 @@ describe("OTP form validation (mixin-based)", () => {
   });
 });
 
+describe("OTP variant", () => {
+  afterEach(() => fixtureCleanup());
+
+  it("defaults to separate variant with individual .otp-box wrappers", async () => {
+    const el = await fixture<SgdsOtpInput>(html`<sgds-otp-input></sgds-otp-input>`);
+    expect(el.variant).to.equal("separate");
+    expect(el.shadowRoot!.querySelectorAll(".otp-box").length).to.equal(6);
+    expect(el.shadowRoot!.querySelector(".otp-joined")).to.not.exist;
+  });
+
+  it("joined variant reflects attribute and uses same .otp-box structure", async () => {
+    const el = await fixture<SgdsOtpInput>(html`<sgds-otp-input variant="joined"></sgds-otp-input>`);
+    expect(el).to.have.attribute("variant", "joined");
+    // Same DOM structure — CSS handles visual difference
+    expect(el.shadowRoot!.querySelectorAll(".otp-box").length).to.equal(6);
+  });
+
+  it("joined variant applies is-invalid class on boxes when invalid", async () => {
+    const el = await fixture<SgdsOtpInput>(html`<sgds-otp-input variant="joined" invalid></sgds-otp-input>`);
+    expect(el.shadowRoot!.querySelectorAll(".otp-box.is-invalid").length).to.equal(6);
+  });
+
+  it("joined variant supports typing and paste", async () => {
+    const el = await fixture<SgdsOtpInput>(html`<sgds-otp-input variant="joined" name="otp"></sgds-otp-input>`);
+    const inputs = el.shadowRoot!.querySelectorAll<HTMLInputElement>("input:not(.otp-validation-input)");
+    inputs[0].value = "123456";
+    inputs[0].dispatchEvent(new InputEvent("input", { bubbles: true }));
+    await el.updateComplete;
+    expect(el.value).to.equal("123456");
+  });
+
+  it("joined variant supports backspace and arrow navigation", async () => {
+    const el = await fixture<SgdsOtpInput>(html`<sgds-otp-input variant="joined" value="012345"></sgds-otp-input>`);
+    const inputs = el.shadowRoot!.querySelectorAll<HTMLInputElement>("input:not(.otp-validation-input)");
+    inputs[2].dispatchEvent(new KeyboardEvent("keydown", { key: "Backspace", bubbles: true }));
+    await el.updateComplete;
+    expect(inputs[2].value).to.equal("");
+    inputs[3].focus();
+    inputs[3].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    expect(el.shadowRoot!.activeElement).to.equal(inputs[2]);
+  });
+});
+
 describe("OTP events", () => {
   afterEach(() => fixtureCleanup());
 

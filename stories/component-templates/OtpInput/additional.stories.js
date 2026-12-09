@@ -36,16 +36,16 @@ const submitValidation = event => {
 
 const renderValidation = (custom = false) => html`
   <form
-    class="sgds:flex sgds:flex-col sgds:gap-md sgds:min-w-0"
+    class="sgds:flex sgds:flex-col sgds:gap-form-2-xl sgds:w-fit"
     @submit=${custom ? submitCustomValidation : submitValidation}
     @reset=${clearValidationStatus}
     @sgds-input=${clearValidationStatus}
     @sgds-invalid=${clearValidationStatus}
   >
     <sgds-otp-input name="code" label="Verification code" required hasFeedback ?noValidate=${custom}></sgds-otp-input>
-    <div class="sgds:flex sgds:gap-sm">
-      <sgds-button type="submit">Verify</sgds-button>
-      <sgds-button type="reset" variant="ghost">Reset</sgds-button>
+    <div class="sgds:flex sgds:flex-col sgds:gap-form-lg">
+      <sgds-button type="submit" variant="primary" tone="neutral" fullWidth>Verify</sgds-button>
+      <sgds-button type="reset" variant="ghost" tone="neutral" fullWidth>Reset</sgds-button>
     </div>
     <output role="status" aria-live="polite"></output>
   </form>
@@ -65,15 +65,43 @@ export const CustomValidation = {
   parameters: { controls: { disable: true } }
 };
 
+export const Variant = {
+  render: () => html`
+    <div class="sgds:flex sgds:flex-col sgds:gap-xl">
+      <sgds-otp-input label="Separate (default)" variant="separate"></sgds-otp-input>
+      <sgds-otp-input label="Joined" variant="joined"></sgds-otp-input>
+    </div>
+  `,
+  name: "Variant",
+  tags: ["!dev"],
+  parameters: { controls: { disable: true } }
+};
+
 export const Size = {
   render: () => html`
     <div class="sgds:flex sgds:flex-col sgds:gap-xl">
       <sgds-otp-input
-        label="Large (default)"
+        label="Separate — Large (default)"
         size="lg"
         hintText="Enter the 6-digit code sent to your phone."
       ></sgds-otp-input>
-      <sgds-otp-input label="Medium" size="md" hintText="Enter the 6-digit code sent to your phone."></sgds-otp-input>
+      <sgds-otp-input
+        label="Separate — Medium"
+        size="md"
+        hintText="Enter the 6-digit code sent to your phone."
+      ></sgds-otp-input>
+      <sgds-otp-input
+        label="Joined — Large (default)"
+        size="lg"
+        variant="joined"
+        hintText="Enter the 6-digit code sent to your phone."
+      ></sgds-otp-input>
+      <sgds-otp-input
+        label="Joined — Medium"
+        size="md"
+        variant="joined"
+        hintText="Enter the 6-digit code sent to your phone."
+      ></sgds-otp-input>
     </div>
   `,
   name: "Size",

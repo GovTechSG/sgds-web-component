@@ -116,6 +116,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 | Property | Type | Default | Description |
 |---|---|---|---|
+| `variant` | `"separate" \| "joined"` | `"separate"` | Visual style: individual boxes or connected segmented field |
 | `label` | `string` | `""` | The input's label |
 | `hintText` | `string` | `""` | Helper text below the label |
 | `name` | `string` | — | Form field name |

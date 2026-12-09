@@ -4,7 +4,10 @@
 }
 .otp-fields {
   display: flex;
-  gap: var(--sgds-gap-sm);
+  gap: var(--sgds-form-gap-lg);
+}
+:host([size="md"]) .otp-fields {
+  gap: var(--sgds-form-gap-md);
 }
 .otp-box {
   min-width: 0;
@@ -14,9 +17,37 @@
 .otp-box .form-control {
   text-align: center;
 }
+.form-control-group{
+    width: var(--sgds-form-control-size-lg);
+
+}
+
+:host([size="md"]) .form-control-group {
+  width: var(--sgds-form-control-size-md)
+}
 .form-label {
   margin: 0;
 }
+
+/* Joined variant: collapse gaps, strip individual borders, add internal dividers */
+:host([variant="joined"]) .otp-fields {
+  gap: var(--sgds-gap-none);
+}
+:host([variant="joined"]) .otp-box {
+  border-radius: var(--sgds-form-border-radius-none);
+  border-right: none;
+}
+:host([variant="joined"]) .otp-box:first-child {
+  border-radius: var(--sgds-form-border-radius) var(--sgds-form-border-radius-none) var(--sgds-form-border-radius-none) var(--sgds-form-border-radius);
+}
+:host([variant="joined"]) .otp-box:last-child {
+  border-radius: var(--sgds-form-border-radius-none) var(--sgds-form-border-radius) var(--sgds-form-border-radius) var(--sgds-form-border-radius-none);
+  border-right: var(--sgds-form-border-width-default) solid var(--sgds-border-color-default);
+}
+:host([variant="joined"]) .otp-box.is-invalid:last-child {
+  border-right-color: var(--sgds-form-danger-border-color-default);
+}
+
 .otp-validation-input {
   display: none;
 }
