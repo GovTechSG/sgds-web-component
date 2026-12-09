@@ -5,8 +5,8 @@ import { SgdsRadioGroup, SgdsRadio } from '@govtechsg/sgds-web-component/react';
 export const RadioGroup = () => {
   return (
     <>
-      <SgdsRadioGroup label="RadioGroup" size="lg">
-        <SgdsRadio size="lg">
+      <SgdsRadioGroup label="RadioGroup">
+        <SgdsRadio>
           Radio content
         </SgdsRadio>
       </SgdsRadioGroup>

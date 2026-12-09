@@ -5,7 +5,8 @@
  * Run from root: tsx e2e/utils/generate-component-html.ts
  */
 import { render } from "@lit-labs/ssr";
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { writeIfChanged } from "./write-if-changed.js";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -103,11 +104,11 @@ async function main() {
   }
 
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(
+  writeIfChanged(
     resolve(outDir, "component-html.json"),
     JSON.stringify(htmlMap, null, 2) + "\n"
   );
-  writeFileSync(
+  writeIfChanged(
     resolve(outDir, "component-args.json"),
     JSON.stringify(argsMap, null, 2) + "\n"
   );

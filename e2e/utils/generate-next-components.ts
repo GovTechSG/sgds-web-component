@@ -5,7 +5,8 @@
  *
  * Run from root: tsx e2e/utils/generate-next-components.ts
  */
-import { writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from "node:fs";
+import { mkdirSync, readdirSync, existsSync, rmSync } from "node:fs";
+import { writeIfChanged, removeStaleFiles } from "./write-if-changed.js";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -16,18 +17,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const outDir = resolve(__dirname, "../apps/next-app/src/app/components");
 
 function main() {
-  // Clean stale files from previous runs
   const appDir = resolve(outDir, "..");
-  rmSync(outDir, { recursive: true, force: true });
-  // Remove old route directories (lowercase dirs with page.tsx)
-  if (existsSync(appDir)) {
-    for (const entry of readdirSync(appDir, { withFileTypes: true })) {
-      if (entry.isDirectory() && entry.name === entry.name.toLowerCase() && existsSync(resolve(appDir, entry.name, "page.tsx"))) {
-        rmSync(resolve(appDir, entry.name), { recursive: true, force: true });
-      }
-    }
-  }
   mkdirSync(outDir, { recursive: true });
+
+  const expectedComponentFiles = new Set<string>();
+  const expectedRouteDirs = new Set<string>();
 
   const generated: string[] = [];
 
@@ -53,7 +47,8 @@ ${result.jsx}
 };
 `;
 
-    writeFileSync(resolve(outDir, `${dirName}.tsx`), fileContent);
+    expectedComponentFiles.add(`${dirName}.tsx`);
+    writeIfChanged(resolve(outDir, `${dirName}.tsx`), fileContent);
     generated.push(dirName);
   }
 
@@ -76,7 +71,8 @@ export default function ${name}Page() {
   );
 }
 `;
-    writeFileSync(resolve(routeDir, "page.tsx"), routeContent);
+    expectedRouteDirs.add(slug);
+    writeIfChanged(resolve(routeDir, "page.tsx"), routeContent);
   }
 
   // Generate sidebar layout that wraps all routes
@@ -111,7 +107,7 @@ ${sidebarItems}
   );
 }
 `;
-  writeFileSync(resolve(appDir, "sidebar-layout.tsx"), sidebarLayoutContent);
+  writeIfChanged(resolve(appDir, "sidebar-layout.tsx"), sidebarLayoutContent);
 
   // Generate root page.tsx (landing — redirects to first component)
   const pageContent = `import { redirect } from "next/navigation";
@@ -120,7 +116,18 @@ export default function Home() {
   redirect("/${generated[0].toLowerCase()}");
 }
 `;
-  writeFileSync(resolve(appDir, "page.tsx"), pageContent);
+  writeIfChanged(resolve(appDir, "page.tsx"), pageContent);
+
+  // Clean stale files from previous runs
+  removeStaleFiles(outDir, expectedComponentFiles);
+  // Remove stale route directories
+  if (existsSync(appDir)) {
+    for (const entry of readdirSync(appDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && entry.name === entry.name.toLowerCase() && !expectedRouteDirs.has(entry.name) && existsSync(resolve(appDir, entry.name, "page.tsx"))) {
+        rmSync(resolve(appDir, entry.name), { recursive: true, force: true });
+      }
+    }
+  }
 
   console.log(`Generated ${generated.length} component wrappers, ${generated.length} route pages, sidebar layout, and page.tsx for Next.js`);
 }
