@@ -1,10 +1,17 @@
 import { assert, expect, fixture, waitUntil } from "@open-wc/testing";
-import { html } from "lit";
+import { html, nothing } from "lit";
 import * as sinon from "sinon";
 import { SgdsIconButton, SgdsSystemBanner } from "../src/components";
 import SgdsSystemBannerItem from "../src/components/SystemBanner/sgds-system-banner-item";
 import "./sgds-web-component";
 import { moveMouseOnElement, moveMouseOutOfElement } from "./utils";
+
+// Mirrors the line-clamp values and desktop breakpoint in system-banner-item.css
+const DESKTOP_MIN_WIDTH = "(min-width: 1024px)";
+const DESKTOP_CLAMPED_LINES = 2;
+const MOBILE_CLAMPED_LINES = 5;
+const getClampedLines = () =>
+  window.matchMedia(DESKTOP_MIN_WIDTH).matches ? DESKTOP_CLAMPED_LINES : MOBILE_CLAMPED_LINES;
 
 describe("<sgds-system-banner>", () => {
   it("matches the shadowDOM", async () => {
@@ -301,6 +308,98 @@ describe("<sgds-system-banner>", () => {
     expect(messageDiv?.classList.contains("truncated")).to.be.true;
     const showMore = el.shadowRoot?.querySelector(".show-more");
     expect(showMore).to.exist;
+  });
+
+  it("when content overflows by less than half a line, show more link does not appear", async () => {
+    const clampedLines = getClampedLines();
+    // Last line holds an inline-block 3px taller than the 20px line, so the overflow is deterministic and font independent
+    const lines = Array.from(
+      { length: clampedLines },
+      (_, i) =>
+        html`${i === clampedLines - 1
+          ? html`Line ${i + 1}<span style="display:inline-block;height:23px;vertical-align:top"></span>`
+          : html`Line ${i + 1}<br />`}`
+    );
+    // Foundation tokens are not loaded in unit tests, so set the ones that drive the line box
+    const el = await fixture<SgdsSystemBannerItem>(html`<sgds-system-banner-item
+      style="--sgds-font-size-label-sm: 14px; --sgds-line-height-2-xs: 20px; --sgds-padding-2-xs: 4px"
+    >
+      ${lines}
+    </sgds-system-banner-item>`);
+
+    await el.updateComplete;
+    const messageDiv = el.shadowRoot?.querySelector(".message") as HTMLElement;
+    // Nothing to wait for in the negative case, so let the clamp check (requestAnimationFrame) run
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    expect(messageDiv.scrollHeight).to.be.greaterThan(messageDiv.clientHeight);
+    expect(messageDiv.classList.contains("truncated")).to.be.false;
+    expect(el.shadowRoot?.querySelector(".show-more")).to.not.exist;
+  });
+
+  it("when every clamped line ends with an external link, show more link does not appear", async () => {
+    const clampedLines = getClampedLines();
+    const links = Array.from(
+      { length: clampedLines },
+      (_, i) => html`<a href="#" target="_blank">Link ${i + 1}</a>${i < clampedLines - 1 ? html`<br />` : nothing}`
+    );
+    // Foundation tokens are not loaded in unit tests, so set the ones that drive the line box
+    const el = await fixture<SgdsSystemBannerItem>(html`<sgds-system-banner-item
+      style="--sgds-font-size-label-sm: 14px; --sgds-line-height-2-xs: 20px; --sgds-padding-2-xs: 4px"
+    >
+      ${links}
+    </sgds-system-banner-item>`);
+
+    await el.updateComplete;
+    const messageDiv = el.shadowRoot?.querySelector(".message") as HTMLElement;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    expect(messageDiv.classList.contains("truncated")).to.be.false;
+    expect(el.shadowRoot?.querySelector(".show-more")).to.not.exist;
+  });
+
+  it("when line count exceeds the truncation, show more link appears", async () => {
+    const clampedLines = getClampedLines();
+    const lines = Array.from(
+      { length: clampedLines + 1 },
+      (_, i) => html`Line ${i + 1}${i < clampedLines ? html`<br />` : nothing}`
+    );
+    // Foundation tokens are not loaded in unit tests, so set the ones that drive the line box
+    const el = await fixture<SgdsSystemBannerItem>(html`<sgds-system-banner-item
+      style="--sgds-font-size-label-sm: 14px; --sgds-line-height-2-xs: 20px; --sgds-padding-2-xs: 4px"
+    >
+      ${lines}
+    </sgds-system-banner-item>`);
+
+    await el.updateComplete;
+    const messageDiv = el.shadowRoot?.querySelector(".message") as HTMLElement;
+    await waitUntil(() => messageDiv.classList.contains("truncated"), "Message div did not get truncated");
+
+    expect(messageDiv.scrollHeight).to.be.greaterThan(messageDiv.clientHeight);
+    expect(el.shadowRoot?.querySelector(".show-more")).to.exist;
+  });
+
+  it("when line count is exactly at the truncation limit, show more link does not appear", async () => {
+    const clampedLines = getClampedLines();
+    const lines = Array.from(
+      { length: clampedLines },
+      (_, i) => html`Line ${i + 1}${i < clampedLines - 1 ? html`<br />` : nothing}`
+    );
+    // Foundation tokens are not loaded in unit tests, so set the ones that drive the line box
+    const el = await fixture<SgdsSystemBannerItem>(html`<sgds-system-banner-item
+      style="--sgds-font-size-label-sm: 14px; --sgds-line-height-2-xs: 20px; --sgds-padding-2-xs: 4px"
+    >
+      ${lines}
+    </sgds-system-banner-item>`);
+
+    await el.updateComplete;
+    const messageDiv = el.shadowRoot?.querySelector(".message") as HTMLElement;
+    // Nothing to wait for in the negative case, so let the clamp check (requestAnimationFrame) run
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    expect(messageDiv.scrollHeight).to.be.at.most(messageDiv.clientHeight);
+    expect(messageDiv.classList.contains("truncated")).to.be.false;
+    expect(el.shadowRoot?.querySelector(".show-more")).to.not.exist;
   });
 
   it("clicking show more link emits sgds-show-more event", async () => {
