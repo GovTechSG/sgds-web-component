@@ -2,89 +2,85 @@ import { html, nothing, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { live } from "lit/directives/live.js";
-import SgdsElement from "../../base/sgds-element";
+import FormControlElement from "../../base/form-control-element";
+import { SgdsFormValidatorMixin } from "../../utils/validatorMixin";
+import { watch } from "../../utils/watch";
 import controlStyles from "../../styles/form-text-control.css";
-import labelStyles from "../../styles/form-label.css";
 import feedbackStyles from "../../styles/feedback.css";
 import inputStyles from "../Input/input.css";
 import styles from "./otp-input.css";
 import SgdsIcon from "../Icon/sgds-icon";
+import type { SgdsFormControl } from "../../utils/formSubmitController";
 
 /**
- * @summary Collects a four to eight digit one-time code. Feedback appears only on submission or reportValidity().
- * @slot label - The accessible label for the code.
+ * @summary Collects a four to eight digit one-time code.
+ *
  * @event sgds-input - Emitted when the code changes during input. Cancel to prevent automatic focus movement.
  * @event sgds-change - Emitted when the user commits a change.
  * @event sgds-focus - Emitted when focus enters the component.
- * @event sgds-blur - Emitted when focus leaves the component, without validation.
- * @event sgds-invalid - Emitted when validation reports an invalid code.
- * @event sgds-valid - Emitted when explicit validation succeeds.
+ * @event sgds-blur - Emitted when focus leaves the component.
+ * @event sgds-invalid - Emitted when the component's invalid state is set to true.
+ * @event sgds-valid - Emitted when the component's invalid state is set to false.
  */
-// FormControlElement exposes excluded label, hint and disabled properties.
-// Its validator mixin assumes a single input; OTP validates the combined code
-// and reports errors only on submission. Keep this adapter separate while
-// reusing the shared form styles and public validation API.
-export class SgdsOtpInput extends SgdsElement {
-  static formAssociated = true;
+export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) implements SgdsFormControl {
   /** @internal */
   static dependencies = { "sgds-icon": SgdsIcon };
-  static styles = [...SgdsElement.styles, controlStyles, labelStyles, feedbackStyles, inputStyles, styles];
+  static styles = [...FormControlElement.styles, controlStyles, feedbackStyles, inputStyles, styles];
 
-  /** Choose numbers-only digit boxes or a single input with a prefix. */
-  @property({ reflect: true }) variant: "numbers-only" | "with-prefix" = "numbers-only";
+  // `input` is set by the mixin's firstUpdated via querySelector("input").
+  // The hidden validation input must be the FIRST <input> in the template.
+
   /** Number of digits, clamped to the range 4–8. */
   @property({ type: Number, reflect: true }) length = 6;
-  /** The code. Leading zeros are preserved. */
+
+  /** The code value. Leading zeros are preserved. */
   @property() value = "";
-  /** Form field name. */
-  @property({ reflect: true }) name = "";
-  /** Prefix displayed in the single-input variant. */
-  @property() prefix = "";
+
   /** Requires a complete code on submission. */
   @property({ type: Boolean, reflect: true }) required = false;
-  /** Disables automatic constraint validation for custom validation. */
-  @property({ type: Boolean, reflect: true }) noValidate = false;
-  /** Displays the error state. */
-  @property({ type: Boolean, reflect: true }) invalid = false;
-  /** Optional custom error message. */
-  @property() invalidFeedback = "";
 
-  @state() private _label = "Verification code";
-  @state() private _formDisabled = false;
-  private _internals = this.attachInternals();
+  /** Disables native and sgds validation. */
+  @property({ type: Boolean, reflect: true }) noValidate = false;
+
+  /** Feedback text for error state when validated. */
+  @property({ type: String, reflect: true }) invalidFeedback = "";
+
+  /** Allows invalidFeedback, invalid and valid styles to be visible with the input. */
+  @property({ type: Boolean, reflect: true }) hasFeedback = false;
+
+  /** @internal */
+  @state() defaultValue = "";
+
+  @state() private _isTouched = false;
   private _digits: string[] = [];
   private _lastValue = "";
-  private _defaultValue = "";
-  private _form: HTMLFormElement | null = null;
-  private _customValidity: { flags: ValidityStateFlags; message: string; anchor?: HTMLElement } | null = null;
-  private _handleSubmit = () => {
-    if (this._shouldSkipValidation()) return;
-    this.invalid = false;
-  };
-
-  constructor() {
-    super();
-    this.addEventListener("invalid", e => {
-      e.preventDefault();
-      this.invalid = true;
-      this.emit("sgds-invalid");
-      this.focus();
-    });
-  }
 
   private get _count() {
     return Number.isFinite(this.length) ? Math.max(4, Math.min(8, Math.trunc(this.length))) : 6;
   }
-  private get _disabled() {
-    return this._formDisabled;
+
+  /**
+   * OTP requires a custom _mixinResetFormControl as the digits array
+   * needs to be reset alongside the value and hidden input.
+   */
+  private _mixinResetFormControl() {
+    this.value = this.defaultValue;
+    this._digits = this.value.split("");
+    this._lastValue = this.value;
+    this._updateHiddenInput("reset");
+    this._mixinResetValidity(this.input);
   }
-  private get _message() {
-    return this.invalidFeedback || this._customValidity?.message || `Enter a code with ${this._count} digits.`;
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.defaultValue = this.value;
+    this.addEventListener("sgds-blur", () => {
+      this._isTouched = true;
+    });
   }
 
   protected willUpdate(changes: PropertyValues) {
     super.willUpdate(changes);
-    if (!this.hasUpdated) this._defaultValue = this.value;
     if (this.value !== this._lastValue || changes.has("length")) {
       this.value = String(this.value ?? "")
         .replace(/\D/g, "")
@@ -93,154 +89,135 @@ export class SgdsOtpInput extends SgdsElement {
       this._lastValue = this.value;
     }
   }
-  protected updated(changes: PropertyValues) {
-    super.updated(changes);
-    this._syncValidity();
+
+  @watch("value", { waitUntilFirstUpdate: true })
+  async _handleValueChange() {
+    // Sync hidden input value without dispatching a change event.
+    // A dispatched "change" would trigger _mixinHandleChange which sets invalid,
+    // but we only want to update ValidityState here (not the invalid prop).
+    if (this.input) this.input.value = this.value;
+    this._mixinSetFormValue();
+    await this.updateComplete;
+    if (this._mixinShouldSkipSgdsValidation()) return;
+    this._mixinValidate(this.input);
   }
 
-  private _shouldSkipValidation(): boolean {
-    return this.noValidate || !!this._internals.form?.noValidate;
+  @watch("_isTouched", { waitUntilFirstUpdate: true })
+  _handleIsTouched() {
+    if (this._mixinShouldSkipSgdsValidation()) return;
+    if (this._isTouched) {
+      this.invalid = !this.input.checkValidity();
+    }
   }
 
-  private _syncValidity() {
-    this._internals.setFormValue(this._disabled ? null : this.value);
-    const incomplete = this._digits.filter(Boolean).length !== this._count;
-    const skip = this._disabled || this._shouldSkipValidation();
-    const flags = skip
-      ? {}
-      : this._customValidity
-      ? this._customValidity.flags
-      : !this.value && this.required
-      ? { valueMissing: true }
-      : this.value && incomplete
-      ? { patternMismatch: true }
-      : {};
-    this._internals.setValidity(
-      flags,
-      Object.keys(flags).length ? this._message : "",
-      this._customValidity?.anchor || this.shadowRoot?.querySelector("input") || undefined
-    );
+  @watch("disabled", { waitUntilFirstUpdate: true })
+  _handleDisabledChange() {
+    this.setInvalid(false);
   }
 
-  /** Checks validity without changing the displayed error state. */
-  public checkValidity() {
-    this._syncValidity();
-    return this._internals.validity.valid;
+  /**
+   * Syncs the hidden validation input's value and fires a change event
+   * so the mixin's InputValidationController picks up the new state.
+   */
+  private _updateHiddenInput(eventName = "change") {
+    if (!this.input) return;
+    this.input.value = this.value;
+    this.input.dispatchEvent(new InputEvent(eventName));
   }
-  /** Validates the code and displays feedback. Call from a custom submit handler. */
-  public reportValidity() {
-    if (this._shouldSkipValidation()) return true;
-    this.setInvalid(!this.checkValidity());
-    if (this.invalid) this.focus();
-    return !this.invalid;
+
+  /** Checks for validity. */
+  public reportValidity(): boolean {
+    return this._mixinReportValidity();
   }
-  /** Sets a server-side or custom validation error state. */
-  public setInvalid(invalid: boolean) {
-    this.invalid = invalid;
-    this.emit(invalid ? "sgds-invalid" : "sgds-valid");
+
+  /** Checks for validity without displaying native error popup. */
+  public checkValidity(): boolean {
+    return this._mixinCheckValidity();
   }
-  /** Sets custom constraint validity without displaying feedback. Clear with setValidity({}); reset also clears it. */
-  public setValidity(flags: ValidityStateFlags = {}, message?: string, anchor?: HTMLElement): void {
-    if (this._shouldSkipValidation()) return;
-    // Let ElementInternals validate the message and anchor before storing the override.
-    this._internals.setValidity(flags, message, anchor);
-    this._customValidity = Object.values(flags).some(Boolean)
-      ? { flags: { ...flags }, message: message ?? "", anchor }
-      : null;
-    this._syncValidity();
-    this.requestUpdate();
+
+  /** Returns the ValidityState object. */
+  public get validity(): ValidityState {
+    return this._mixinGetValidity();
   }
-  /** The current constraint validity. */
-  public get validity() {
-    return this._internals.validity;
+
+  /** Returns the validation message based on the ValidityState. */
+  public get validationMessage(): string {
+    return this._mixinGetValidationMessage();
   }
-  /** The current constraint validation message. */
-  public get validationMessage() {
-    return this._internals.validationMessage;
+
+  /** Sets custom constraint validity. */
+  public setValidity(flags?: ValidityStateFlags, message?: string, anchor?: HTMLElement): void {
+    return this._mixinSetValidity(flags, message, anchor);
   }
-  /** Focuses the first digit. */
+
+  /** Focuses the first digit input. */
   public focus(options?: FocusOptions) {
-    this.shadowRoot?.querySelector("input")?.focus(options);
+    this.shadowRoot?.querySelectorAll<HTMLInputElement>("input:not(.otp-validation-input)")[0]?.focus(options);
   }
+
   /** Removes focus from the active internal input. */
   public blur(): void {
     (this.shadowRoot?.activeElement as HTMLElement | null)?.blur();
   }
+
   private _handleFocus(event: FocusEvent) {
     if (this._containsFocusTarget(event.relatedTarget)) return;
     this.emit("sgds-focus");
   }
+
   private _handleBlur(event: FocusEvent) {
     if (this._containsFocusTarget(event.relatedTarget)) return;
     this.emit("sgds-blur", { cancelable: true });
   }
+
   private _containsFocusTarget(target: EventTarget | null): boolean {
     return target instanceof Node && (this.contains(target) || !!this.shadowRoot?.contains(target));
   }
-  /** @internal */
-  public formAssociatedCallback(form: HTMLFormElement | null) {
-    this._form?.removeEventListener("submit", this._handleSubmit);
-    this._form = form;
-    form?.addEventListener("submit", this._handleSubmit);
-  }
-  /** @internal */
-  public formDisabledCallback(disabled: boolean) {
-    this._formDisabled = disabled;
-  }
-  /** @internal */
-  public formResetCallback() {
-    this._customValidity = null;
-    this.value = this._defaultValue;
-    this._digits = this.value.split("");
-    this.invalid = false;
-    this._syncValidity();
-  }
-  /** @internal */
-  public formStateRestoreCallback(value: string) {
-    this.value = value;
-  }
 
   private async _setDigits(text: string, index: number) {
-    if (this._disabled) return;
+    if (this.disabled) return;
     const digits = text.replace(/\D/g, "");
-    if (this.variant === "with-prefix") this._digits = digits.slice(0, this._count).split("");
-    else {
-      const start = digits.length >= this._count ? 0 : index;
-      if (!digits) this._digits[index] = "";
-      else
-        digits
-          .slice(0, this._count - start)
-          .split("")
-          .forEach((digit, offset) => {
-            this._digits[start + offset] = digit;
-          });
-      index = start;
-    }
+    const start = digits.length >= this._count ? 0 : index;
+    if (!digits) this._digits[index] = "";
+    else
+      digits
+        .slice(0, this._count - start)
+        .split("")
+        .forEach((digit, offset) => {
+          this._digits[start + offset] = digit;
+        });
+    const newIndex = start;
     this.value = this._digits.join("");
     this._lastValue = this.value;
-    this._syncValidity();
     this.requestUpdate();
     const inputEvent = this.emit("sgds-input", { cancelable: true });
     await this.updateComplete;
     if (inputEvent.defaultPrevented) return;
-    if (this.variant === "numbers-only" && digits) this._focusDigit(Math.min(index + digits.length, this._count - 1));
+    if (digits) this._focusDigit(Math.min(newIndex + digits.length, this._count - 1));
   }
+
   private _focusDigit(index: number) {
-    const input = this.shadowRoot?.querySelectorAll("input")[index];
+    const inputs = this.shadowRoot?.querySelectorAll<HTMLInputElement>("input:not(.otp-validation-input)");
+    const input = inputs?.[index];
     input?.focus();
     input?.select();
   }
+
   private _handleKey(event: KeyboardEvent, index: number) {
     if (event.key === "Enter") {
       event.preventDefault();
-      this._internals.form?.requestSubmit();
+      this.closest("form")?.requestSubmit();
       return;
     }
-    if (this.variant !== "numbers-only") return;
-    const targets = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: this._count - 1 };
+    const targets: Record<string, number> = {
+      ArrowLeft: index - 1,
+      ArrowRight: index + 1,
+      Home: 0,
+      End: this._count - 1
+    };
     if (event.key in targets) {
       event.preventDefault();
-      this._focusDigit(Math.max(0, Math.min(this._count - 1, targets[event.key as keyof typeof targets])));
+      this._focusDigit(Math.max(0, Math.min(this._count - 1, targets[event.key])));
     } else if (event.key === "Backspace") {
       event.preventDefault();
       const target = this._digits[index] ? index : Math.max(0, index - 1);
@@ -248,39 +225,25 @@ export class SgdsOtpInput extends SgdsElement {
       this._focusDigit(target);
     }
   }
-  private _handleLabel(event: Event) {
-    const text = (event.target as HTMLSlotElement)
-      .assignedNodes({ flatten: true })
-      .map(node => node.textContent)
-      .join(" ")
-      .trim();
-    this._label = text || "Verification code";
-  }
-  private _renderInput(index: number) {
-    const boxes = this.variant === "numbers-only";
+
+  private _renderDigitInput(index: number) {
     return html`<div
       class="form-control-group ${classMap({
-        disabled: this._disabled,
+        disabled: this.disabled,
         "is-invalid": this.invalid,
-        "otp-box": boxes
+        "otp-box": true
       })}"
     >
-      ${!boxes && this.prefix ? html`<span class="form-control-prefix">${this.prefix}</span>` : nothing}
       <input
         class="form-control"
         type="text"
         inputmode="numeric"
-        size=${boxes ? 1 : this._count}
-        autocomplete=${index === 0 ? "one-time-code" : "off"}
-        aria-label=${boxes ? `${this._label}, digit ${index + 1} of ${this._count}` : this._label}
-        aria-invalid=${String(this.invalid)}
-        aria-required=${String(this.required)}
-        aria-describedby=${this.invalid ? "otp-error" : nothing}
-        ?disabled=${this._disabled}
-        .value=${live(boxes ? this._digits[index] || "" : this.value)}
-        @focus=${(e: FocusEvent) => {
-          if (boxes) (e.target as HTMLInputElement).select();
-        }}
+        size="1"
+        .autocomplete=${index === 0 ? "one-time-code" : "off"}
+        aria-label="${this.label || "Verification code"}, digit ${index + 1} of ${this._count}"
+        ?disabled=${this.disabled}
+        .value=${live(this._digits[index] || "")}
+        @focus=${(e: FocusEvent) => (e.target as HTMLInputElement).select()}
         @keydown=${(e: KeyboardEvent) => this._handleKey(e, index)}
         @input=${(e: InputEvent) => {
           if (!e.isComposing) void this._setDigits((e.target as HTMLInputElement).value, index);
@@ -294,24 +257,42 @@ export class SgdsOtpInput extends SgdsElement {
       />
     </div>`;
   }
+
   public render() {
     return html`<div
-      class="form-control-container ${classMap({ disabled: this._disabled })}"
+      class="form-control-container ${classMap({ disabled: this.disabled })}"
       @focusin=${this._handleFocus}
       @focusout=${this._handleBlur}
     >
-      <div class="form-label" id="otp-label" @click=${() => this.focus()}>
-        <slot name="label" @slotchange=${this._handleLabel}></slot>
+      ${this.label
+        ? html`<label
+            class=${classMap({
+              "form-label": true,
+              required: this.required
+            })}
+            @click=${() => this.focus()}
+            >${this.label}</label
+          >`
+        : nothing}
+      ${this.hintText ? html`<div class="form-text">${this.hintText}</div>` : nothing}
+      <input
+        type="text"
+        class="otp-validation-input"
+        ?required=${this.required}
+        pattern="\\d{${this._count}}"
+        tabindex="-1"
+        .value=${live(this.value)}
+        @change=${(e: Event) => super._mixinHandleChange(e)}
+      />
+      <div class="otp-fields" role="group" aria-labelledby=${this._labelId}>
+        ${Array.from({ length: this._count }, (_, index) => this._renderDigitInput(index))}
       </div>
-      <div class="otp-fields" role="group" aria-labelledby="otp-label">
-        ${Array.from({ length: this.variant === "with-prefix" ? 1 : this._count }, (_, index) =>
-          this._renderInput(index)
-        )}
-      </div>
-      ${this.invalid
+      ${this.invalid && this.hasFeedback
         ? html`<div class="invalid-feedback-container">
             <sgds-icon name="exclamation-circle-fill" size="md"></sgds-icon>
-            <div id="otp-error" class="invalid-feedback" role="alert">${this._message}</div>
+            <div class="invalid-feedback" role="alert">
+              ${this.invalidFeedback ? this.invalidFeedback : this.input?.validationMessage}
+            </div>
           </div>`
         : nothing}
     </div>`;

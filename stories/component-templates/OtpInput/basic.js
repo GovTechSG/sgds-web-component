@@ -1,28 +1,31 @@
-import { html, nothing } from "lit";
+import { html } from "lit";
 
 export const Template = args => html`
   <sgds-otp-input
-    variant=${args.variant}
     .length=${args.length}
-    prefix=${args.prefix}
     .value=${args.value}
+    label=${args.label}
+    hintText=${args.hintText}
     ?required=${args.required}
     ?invalid=${args.invalid}
+    ?hasFeedback=${args.hasFeedback}
+    ?disabled=${args.disabled}
     invalidFeedback=${args.invalidFeedback}
-    >${args.hideLabel
-      ? nothing
-      : args.labelContent ?? html`<span slot="label">Verification code</span>`}</sgds-otp-input
-  >
+    size=${args.size}
+  ></sgds-otp-input>
 `;
 
 export const args = {
-  variant: "numbers-only",
   length: 6,
-  prefix: "KRM-",
   value: "",
+  label: "Verification code",
+  hintText: "",
   required: false,
   invalid: false,
-  invalidFeedback: ""
+  hasFeedback: false,
+  disabled: false,
+  invalidFeedback: "",
+  size: "lg"
 };
 export const parameters = {};
 export const play = undefined;

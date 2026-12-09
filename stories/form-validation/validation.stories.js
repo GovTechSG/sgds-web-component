@@ -123,6 +123,15 @@ const ConstraintValidationTemplate = args => {
                 >
               </div>
               <div>
+                <sgds-otp-input
+                  label="Verification code"
+                  hintText="Enter the 6-digit code sent to your phone"
+                  name="otp"
+                  required
+                  hasFeedback
+                ></sgds-otp-input>
+              </div>
+              <div>
                 <sgds-checkbox name="consentA" value="consentA" required hasFeedback="both"
                   >I consent to ...</sgds-checkbox
                 >
