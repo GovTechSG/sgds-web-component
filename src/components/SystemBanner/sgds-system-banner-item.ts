@@ -61,7 +61,11 @@ export class SgdsSystemBannerItem extends SgdsElement {
   private _clampCheck() {
     const textEl = this.shadowRoot.querySelector(".message");
     requestAnimationFrame(() => {
-      this.clamped = textEl.scrollHeight > textEl.clientHeight;
+      // The external link icon is 1.5em tall, which can make each line box slightly taller than the
+      // line-height, and this accumulates across lines (and varies by browser). Genuinely clamped text
+      // hides at least one full line, so only treat overflow of nearly a full line-height as clamped.
+      const lineHeight = parseFloat(getComputedStyle(textEl).lineHeight) || 0;
+      this.clamped = textEl.scrollHeight - textEl.clientHeight > lineHeight * 0.9;
     });
   }
 
