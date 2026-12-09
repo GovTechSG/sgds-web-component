@@ -54,14 +54,14 @@ const renderValidation = (custom = false) => html`
 export const Validation = {
   render: () => renderValidation(),
   name: "Validation",
-  tags: ["!dev"],
+  tags: [],
   parameters: { controls: { disable: true } }
 };
 
 export const CustomValidation = {
   render: () => renderValidation(true),
   name: "Custom validation",
-  tags: ["!dev"],
+  tags: [],
   parameters: { controls: { disable: true } }
 };
 
@@ -73,7 +73,7 @@ export const Variant = {
     </div>
   `,
   name: "Variant",
-  tags: ["!dev"],
+  tags: [],
   parameters: { controls: { disable: true } }
 };
 
@@ -105,6 +105,6 @@ export const Size = {
     </div>
   `,
   name: "Size",
-  tags: ["!dev"],
+  tags: [],
   parameters: { controls: { disable: true } }
 };
