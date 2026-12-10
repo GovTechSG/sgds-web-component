@@ -85,9 +85,8 @@ export default class SgdsElement extends LitElement {
     // SSR path: shadow root already exists from DSD, associate scoped registry via initialize()
     // Must read _scopedRegistry before super call for SSR, trigger getter to ensure it's created
     if (this.shadowRoot && hasScopedRegistry && Object.keys(ctor.dependencies).length > 0) {
-      // Access shadowRootOptions to ensure registry is created
-      ctor.shadowRootOptions;
-      const registry = ctor._scopedRegistry;
+      // Access shadowRootOptions to ensure the scoped registry is created before we read it
+      const { customElementRegistry: registry } = ctor.shadowRootOptions as ShadowRootInit & { customElementRegistry?: CustomElementRegistry };
       if (registry) {
         try {
           registry.initialize(this.shadowRoot);
