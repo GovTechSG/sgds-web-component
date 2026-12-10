@@ -99,21 +99,24 @@ describe("scoped custom element registry", () => {
   });
 
   describe("version conflict resolution", () => {
-    (hasScopedRegistry ? it : it.skip)("should resolve internal dep from scoped registry when a different class is registered globally", async () => {
-      // FakeChild is registered globally as "test-conflict-child"
-      // ParentWithDeps has static dependencies pointing to RealChild
-      // The scoped registry should win inside the parent's shadow DOM
-      expect(customElements.get("test-conflict-child")).to.equal(FakeChild);
+    (hasScopedRegistry ? it : it.skip)(
+      "should resolve internal dep from scoped registry when a different class is registered globally",
+      async () => {
+        // FakeChild is registered globally as "test-conflict-child"
+        // ParentWithDeps has static dependencies pointing to RealChild
+        // The scoped registry should win inside the parent's shadow DOM
+        expect(customElements.get("test-conflict-child")).to.equal(FakeChild);
 
-      const el = await fixture(html`<test-conflict-parent></test-conflict-parent>`);
-      const child = el.shadowRoot!.querySelector("test-conflict-child");
-      expect(child).to.exist;
+        const el = await fixture(html`<test-conflict-parent></test-conflict-parent>`);
+        const child = el.shadowRoot!.querySelector("test-conflict-child");
+        expect(child).to.exist;
 
-      // The child should be RealChild (from scoped registry), not FakeChild (from global)
-      expect(child).to.be.an.instanceOf(RealChild);
-      expect(child!.shadowRoot!.querySelector(".real")).to.exist;
-      expect(child!.shadowRoot!.querySelector(".fake")).to.not.exist;
-    });
+        // The child should be RealChild (from scoped registry), not FakeChild (from global)
+        expect(child).to.be.an.instanceOf(RealChild);
+        expect(child!.shadowRoot!.querySelector(".real")).to.exist;
+        expect(child!.shadowRoot!.querySelector(".fake")).to.not.exist;
+      }
+    );
 
     (hasScopedRegistry ? it : it.skip)("global usage should still resolve the fake", async () => {
       // Outside any scoped shadow root, the global registry's FakeChild is used
