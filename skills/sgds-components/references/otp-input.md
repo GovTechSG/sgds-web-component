@@ -14,7 +14,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 ### When NOT to use
 
-- When the code contains letters or special characters -> use `<sgds-input>` with a prefix instead.
+- When the code has a fixed prefix or is alphanumeric (e.g. `G-123456`, `AB12CD`) -> use `<sgds-input prefix="G-">` instead. Most prefixed OTP codes are alphanumeric and better suited to a single text field.
 - When the code length exceeds 6 digits -> use `<sgds-input>`.
 - For general numeric input -> use `<sgds-input type="number">` or `<sgds-quantity-toggle>`.
 

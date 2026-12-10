@@ -32,7 +32,7 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
   @property({ type: Number, reflect: true }) length = 6;
 
   /** The code value. Leading zeros are preserved. */
-  @property() value = "";
+  @property({ type: String, reflect: true }) value = "";
 
   /** Requires a complete code on submission. */
   @property({ type: Boolean, reflect: true }) required = false;
@@ -176,14 +176,16 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
     if (this.disabled) return;
     const digits = text.replace(/\D/g, "");
     const start = digits.length >= this._count ? 0 : index;
-    if (!digits) this._digits[index] = "";
-    else
+    if (!digits) {
+      this._digits[index] = "";
+    } else {
       digits
         .slice(0, this._count - start)
         .split("")
         .forEach((digit, offset) => {
           this._digits[start + offset] = digit;
         });
+    }
     const newIndex = start;
     this.value = this._digits.join("");
     this._lastValue = this.value;
