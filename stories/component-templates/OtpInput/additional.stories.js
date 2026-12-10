@@ -92,6 +92,26 @@ export const AutoSubmit = {
   parameters: { controls: { disable: true } }
 };
 
+export const PrefixOtpInput = {
+  render: () => html`
+    <sgds-input
+      class="sgds:w-fit"
+      label="Verification code"
+      hintText="Enter the alphanumeric code sent to your phone."
+      prefix="GXD-"
+      placeholder="A1B2C3"
+      name="code"
+      pattern="[A-Za-z0-9]{6}"
+      maxlength="6"
+      required
+      hasFeedback
+    ></sgds-input>
+  `,
+  name: "Prefix OTP input",
+  tags: [],
+  parameters: { controls: { disable: true } }
+};
+
 export const Size = {
   render: () => html`
     <div class="sgds:flex sgds:flex-col sgds:gap-xl">

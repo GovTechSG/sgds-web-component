@@ -25,3 +25,9 @@ Set `noValidate` to handle validation yourself. Use `invalidFeedback` for the me
 Try **123456** to succeed, or another code to show an error. This example simulates verification; check codes on your server in production.
 
 <Canvas of={OtpInputStories.CustomValidation} />
+
+## Prefix OTP input
+
+If your verification code has a fixed prefix or is alphanumeric (e.g. `GXD-A1B2C3`), use `<sgds-input>` with the `prefix` prop instead. The prefix is displayed inline inside the input border and is not part of the submitted value. A single text field is more natural than individual digit boxes when the code contains letters or a prefix.
+
+<Canvas of={OtpInputStories.PrefixOtpInput} />

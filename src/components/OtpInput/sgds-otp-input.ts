@@ -20,22 +20,19 @@ import type { SgdsFormControl } from "../../utils/formSubmitController";
  * @event sgds-focus - Emitted when focus enters the component.
  * @event sgds-blur - Emitted when focus leaves the component.
  * @event sgds-invalid - Emitted when the component's invalid state is set to true.
- * @event sgds-complete - Emitted when all digit slots are filled.
  * @event sgds-valid - Emitted when the component's invalid state is set to false.
+ * @event sgds-complete - Emitted when all digit slots are filled.
  */
 export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) implements SgdsFormControl {
   /** @internal */
   static dependencies = { "sgds-icon": SgdsIcon };
   static styles = [...FormControlElement.styles, controlStyles, feedbackStyles, inputStyles, styles];
 
-  // `input` is set by the mixin's firstUpdated via querySelector("input").
-  // The hidden validation input must be the FIRST <input> in the template.
-
   /** Number of digits, clamped to the range 2–6. */
   @property({ type: Number, reflect: true }) length = 6;
 
   /** The code value. Leading zeros are preserved. */
-  @property() value = "";
+  @property({ type: String, reflect: true }) value = "";
 
   /** Requires a complete code on submission. */
   @property({ type: Boolean, reflect: true }) required = false;
@@ -179,14 +176,16 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
     if (this.disabled) return;
     const digits = text.replace(/\D/g, "");
     const start = digits.length >= this._count ? 0 : index;
-    if (!digits) this._digits[index] = "";
-    else
+    if (!digits) {
+      this._digits[index] = "";
+    } else {
       digits
         .slice(0, this._count - start)
         .split("")
         .forEach((digit, offset) => {
           this._digits[start + offset] = digit;
         });
+    }
     const newIndex = start;
     this.value = this._digits.join("");
     this._lastValue = this.value;
