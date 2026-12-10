@@ -4,7 +4,8 @@
  *
  * Run from root: tsx e2e/utils/generate-vue-components.ts
  */
-import { writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { mkdirSync } from "node:fs";
+import { writeIfChanged, removeStaleFiles } from "./write-if-changed.js";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -16,8 +17,9 @@ const srcDir = resolve(__dirname, "../apps/vue-app/src");
 
 function main() {
   const pagesDir = resolve(srcDir, "pages");
-  rmSync(pagesDir, { recursive: true, force: true });
   mkdirSync(pagesDir, { recursive: true });
+
+  const expectedPageFiles = new Set<string>();
 
   const generated: string[] = [];
 
@@ -45,7 +47,8 @@ import "@govtechsg/sgds-web-component";
   </div>
 </template>
 `;
-    writeFileSync(resolve(pagesDir, `${slug}.vue`), pageContent);
+    expectedPageFiles.add(`${slug}.vue`);
+    writeIfChanged(resolve(pagesDir, `${slug}.vue`), pageContent);
     generated.push(dirName);
   }
 
@@ -82,7 +85,7 @@ ${sidebarItems}
   </div>
 </template>
 `;
-  writeFileSync(resolve(srcDir, "SidebarLayout.vue"), sidebarLayoutContent);
+  writeIfChanged(resolve(srcDir, "SidebarLayout.vue"), sidebarLayoutContent);
 
   // Generate App.vue
   const appContent = `<script setup lang="ts">
@@ -93,7 +96,7 @@ import SidebarLayout from "./SidebarLayout.vue";
   <SidebarLayout />
 </template>
 `;
-  writeFileSync(resolve(srcDir, "App.vue"), appContent);
+  writeIfChanged(resolve(srcDir, "App.vue"), appContent);
 
   // Generate main.ts with router
   const routeImports = generated
@@ -120,7 +123,10 @@ const router = createRouter({
 
 createApp(App).use(router).mount("#app");
 `;
-  writeFileSync(resolve(srcDir, "main.ts"), mainContent);
+  writeIfChanged(resolve(srcDir, "main.ts"), mainContent);
+
+  // Clean stale files from previous runs
+  removeStaleFiles(pagesDir, expectedPageFiles);
 
   console.log(`Generated ${generated.length} component pages, sidebar layout, App.vue, and main.ts for Vue`);
 }

@@ -4,7 +4,8 @@
  *
  * Run: tsx e2e/utils/generate-component-list.ts
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync } from "node:fs";
+import { writeIfChanged } from "./write-if-changed.js";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,6 +38,6 @@ const manifest = { tags, react };
 
 const outDir = resolve(__dirname, "../fixtures");
 mkdirSync(outDir, { recursive: true });
-writeFileSync(resolve(outDir, "component-list.json"), JSON.stringify(manifest, null, 2) + "\n");
+writeIfChanged(resolve(outDir, "component-list.json"), JSON.stringify(manifest, null, 2) + "\n");
 
 console.log(`Generated component-list.json: ${tags.length} tags, ${Object.keys(react).length} React wrappers`);

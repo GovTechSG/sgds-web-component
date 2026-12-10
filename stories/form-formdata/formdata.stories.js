@@ -129,6 +129,15 @@ const FormDataTemplate = args => {
                 >
               </div>
               <div>
+                <sgds-otp-input
+                  label="Verification code"
+                  hintText="Enter the 6-digit code sent to your phone"
+                  name="otp"
+                  required
+                  hasFeedback
+                ></sgds-otp-input>
+              </div>
+              <div>
                 <sgds-checkbox name="consentA" value="consentA" required hasFeedback="both"
                   >I consent to ...</sgds-checkbox
                 >
@@ -273,6 +282,9 @@ const FormDataPrefillTemplate = args => {
                 <div>
                   <sgds-textarea name="comments" resize="auto" label="Comments"></sgds-textarea>
                 </div>
+                <div>
+                  <sgds-otp-input label="Verification code" name="otp"></sgds-otp-input>
+                </div>
               </div>
             </form>
           </div>
@@ -310,7 +322,8 @@ const FormDataPrefillTemplate = args => {
           dependentCount: 5,
           food: "vegetarian",
           gender: "female",
-          comments: "Hello world"
+          comments: "Hello world",
+          otp: "123456"
         };
 
         const COMPONENT_LABELS = {
@@ -321,7 +334,8 @@ const FormDataPrefillTemplate = args => {
           dependentCount: "sgds-quantity-toggle",
           food: "sgds-checkbox-group",
           gender: "sgds-radio-group",
-          comments: "sgds-textarea"
+          comments: "sgds-textarea",
+          otp: "sgds-otp-input"
         };
 
         // Wait for first render, then assign values programmatically

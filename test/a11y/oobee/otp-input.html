@@ -1,0 +1,24 @@
+<html>
+  <head>
+    <script type="module" src="/src/index.ts"></script>
+    <link href="/src/themes/day.css" rel="stylesheet" type="text/css" />
+    <link href="/src/css/sgds.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <sgds-otp-input label="Verification code"></sgds-otp-input>
+
+    <sgds-otp-input label="Verification code" hintText="Enter the 6-digit code sent to your phone"></sgds-otp-input>
+
+    <sgds-otp-input label="Verification code" required></sgds-otp-input>
+
+    <sgds-otp-input
+      label="Verification code"
+      invalid
+      hasFeedback
+      invalidFeedback="The code is incorrect or has expired"
+    ></sgds-otp-input>
+
+
+    <sgds-otp-input label="Verification code" size="md"></sgds-otp-input>
+  </body>
+</html>
