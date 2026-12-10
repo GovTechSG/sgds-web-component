@@ -2,7 +2,7 @@ import { isServer, LitElement, type CSSResult } from "lit";
 import style from "./sgds-element.css";
 import { property } from "lit/decorators.js";
 
-/** @internal Whether the browser supports native scoped custom element registries*/   
+/** @internal Whether the browser supports native scoped custom element registries*/
 const hasScopedRegistry =
   !isServer &&
   typeof CustomElementRegistry === "function" &&

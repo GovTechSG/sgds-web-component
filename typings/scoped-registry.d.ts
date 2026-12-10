@@ -11,7 +11,6 @@ interface CustomElementRegistry {
   initialize(target: ShadowRoot | Document): void;
 }
 
-
 interface ShadowRoot {
   customElementRegistry?: CustomElementRegistry;
 }

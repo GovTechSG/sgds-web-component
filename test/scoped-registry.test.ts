@@ -6,8 +6,7 @@ import { SgdsFileUpload } from "../src/components/FileUpload/sgds-file-upload";
 import { SgdsAlert } from "../src/components/Alert/sgds-alert";
 
 const hasScopedRegistry =
-  typeof CustomElementRegistry === "function" &&
-  typeof CustomElementRegistry.prototype.initialize === "function";
+  typeof CustomElementRegistry === "function" && typeof CustomElementRegistry.prototype.initialize === "function";
 
 describe("scoped custom element registry", () => {
   describe("components with static dependencies", () => {
@@ -42,7 +41,9 @@ describe("scoped custom element registry", () => {
 
   describe("components without static dependencies", () => {
     it("should not create a scoped registry", async () => {
-      const options = SgdsElement.shadowRootOptions as ShadowRootInit & { customElementRegistry?: CustomElementRegistry };
+      const options = SgdsElement.shadowRootOptions as ShadowRootInit & {
+        customElementRegistry?: CustomElementRegistry;
+      };
       expect(options.customElementRegistry).to.be.undefined;
     });
 
