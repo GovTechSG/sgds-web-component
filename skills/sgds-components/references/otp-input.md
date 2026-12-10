@@ -1,6 +1,6 @@
 # SGDS OTP Input Component Skill
 
-`<sgds-otp-input>` collects a four to eight digit one-time code via individual digit boxes. It extends `SgdsFormValidatorMixin(FormControlElement)` and uses a hidden `<input>` as its validation anchor, following the same pattern as `<sgds-radio-group>`.
+`<sgds-otp-input>` collects a two to six digit one-time code via individual digit boxes. It extends `SgdsFormValidatorMixin(FormControlElement)` and uses a hidden `<input>` as its validation anchor, following the same pattern as `<sgds-radio-group>`.
 
 No CSS styling modifications — custom properties and CSS parts are not exposed on this component.
 
@@ -10,12 +10,12 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 - When collecting a numeric one-time password, verification code, or PIN from the user.
 - When each digit should be visually separated into its own box for clarity.
-- When the code length is between 4 and 8 digits.
+- When the code length is between 2 and 6 digits.
 
 ### When NOT to use
 
 - When the code contains letters or special characters -> use `<sgds-input>` with a prefix instead.
-- When the code length exceeds 8 digits -> use `<sgds-input>`.
+- When the code length exceeds 6 digits -> use `<sgds-input>`.
 - For general numeric input -> use `<sgds-input type="number">` or `<sgds-quantity-toggle>`.
 
 ## Behaviour
@@ -26,6 +26,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 - Arrow keys navigate between boxes. Home/End jump to first/last box.
 - Pasting a code fills all boxes at once, stripping non-digit characters.
 - Enter submits the parent form.
+- `sgds-complete` fires when all digit slots are filled — use it to auto-submit the form.
 - `sgds-focus` and `sgds-blur` fire only at the component boundary, not between individual digit boxes.
 - Validation uses a hidden `<input>` with `required` and `pattern` attributes. Validation feedback shows only when `hasFeedback` is set.
 - Supported states: default, hover, focus, disabled, and error (validation failure).
@@ -44,7 +45,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 - **Partial input**: An incomplete code triggers `patternMismatch` on the hidden input when `required` is set.
 - **Non-digit paste**: Non-digit characters are stripped automatically; only digits are accepted.
-- **Length clamping**: Values below 4 are clamped to 4; values above 8 are clamped to 8.
+- **Length clamping**: Values below 2 are clamped to 2; values above 6 are clamped to 6.
 - **Leading zeros**: Preserved in the value string (e.g., "012345").
 - **Cancelling input**: Listening to `sgds-input` and calling `preventDefault()` retains the value but prevents automatic focus movement.
 
@@ -57,6 +58,8 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 **Need validation feedback?** -> Set `hasFeedback` and optionally `invalidFeedback`
 
 **Custom server-side validation?** -> Set `noValidate`, then use `setInvalid()` and `invalidFeedback`
+
+**Auto-submit when code is complete?** -> Listen for `sgds-complete` and call `form.requestSubmit()`
 
 **Need a compact layout?** -> Set `size="md"`
 
@@ -99,6 +102,23 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
   });
 </script>
 
+<!-- Auto-submit on complete -->
+<form id="otp-form">
+  <sgds-otp-input
+    id="otp-auto"
+    label="Verification code"
+    name="otp"
+    required
+    hasFeedback
+  ></sgds-otp-input>
+  <sgds-button type="submit">Verify</sgds-button>
+</form>
+<script>
+  document.getElementById("otp-auto").addEventListener("sgds-complete", () => {
+    document.getElementById("otp-form").requestSubmit();
+  });
+</script>
+
 <!-- Inside a form -->
 <form>
   <sgds-otp-input
@@ -116,12 +136,11 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `"separate" \| "joined"` | `"separate"` | Visual style: individual boxes or connected segmented field |
 | `label` | `string` | `""` | The input's label |
 | `hintText` | `string` | `""` | Helper text below the label |
 | `name` | `string` | — | Form field name |
 | `value` | `string` | `""` | The code value (leading zeros preserved) |
-| `length` | `number` | `6` | Number of digits (clamped 4-8) |
+| `length` | `number` | `6` | Number of digits (clamped 2-6) |
 | `required` | `boolean` | `false` | Requires a complete code on submission |
 | `disabled` | `boolean` | `false` | Disables the input |
 | `invalid` | `boolean` | `false` | Displays the error state |
@@ -142,6 +161,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 | Event | Description |
 |---|---|
 | `sgds-input` | Emitted on typing (cancelable — prevents auto-focus-move) |
+| `sgds-complete` | Emitted when all digit slots are filled |
 | `sgds-change` | Emitted on commit |
 | `sgds-focus` | Emitted when focus enters the component |
 | `sgds-blur` | Emitted when focus leaves the component |

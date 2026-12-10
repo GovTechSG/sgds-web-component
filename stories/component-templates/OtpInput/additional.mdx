@@ -1,14 +1,14 @@
-## Variant
-
-Use `variant="joined"` to connect all digit boxes into a single segmented field. The default is `separate`.
-
-<Canvas of={OtpInputStories.Variant} />
-
 ## Size
 
 Use `size="md"` for a compact layout. The default is `lg`.
 
 <Canvas of={OtpInputStories.Size} />
+
+## Auto-submit on complete
+
+Listen for `sgds-complete` to automatically submit the form when all digits are filled. This is useful for SMS verification flows where the user should not need to press a button.
+
+<Canvas of={OtpInputStories.AutoSubmit} />
 
 ## Validation
 

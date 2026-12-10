@@ -8,7 +8,7 @@ import "@govtechsg/sgds-web-component/components/OtpInput/index.js";
       OtpInput
     </h1>
     <div class="sgds:mt-gap-text-md">
-      <sgds-otp-input variant="separate" length="6" label="OtpInput" size="lg"></sgds-otp-input>
+      <sgds-otp-input length="6" label="OtpInput" size="lg"></sgds-otp-input>
     </div>
   </div>
 </template>

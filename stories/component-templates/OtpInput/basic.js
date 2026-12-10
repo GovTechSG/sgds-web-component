@@ -12,7 +12,6 @@ export const Template = args => html`
     ?disabled=${args.disabled}
     invalidFeedback=${args.invalidFeedback}
     size=${args.size}
-    variant=${args.variant}
   ></sgds-otp-input>
 `;
 
@@ -26,8 +25,7 @@ export const args = {
   hasFeedback: false,
   disabled: false,
   invalidFeedback: "",
-  size: "lg",
-  variant: "separate"
+  size: "lg"
 };
 export const parameters = {};
 export const play = undefined;

@@ -13,13 +13,14 @@ import SgdsIcon from "../Icon/sgds-icon";
 import type { SgdsFormControl } from "../../utils/formSubmitController";
 
 /**
- * @summary Collects a four to eight digit one-time code.
+ * @summary Collects a two to six digit one-time code.
  *
  * @event sgds-input - Emitted when the code changes during input. Cancel to prevent automatic focus movement.
  * @event sgds-change - Emitted when the user commits a change.
  * @event sgds-focus - Emitted when focus enters the component.
  * @event sgds-blur - Emitted when focus leaves the component.
  * @event sgds-invalid - Emitted when the component's invalid state is set to true.
+ * @event sgds-complete - Emitted when all digit slots are filled.
  * @event sgds-valid - Emitted when the component's invalid state is set to false.
  */
 export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) implements SgdsFormControl {
@@ -30,10 +31,7 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
   // `input` is set by the mixin's firstUpdated via querySelector("input").
   // The hidden validation input must be the FIRST <input> in the template.
 
-  /** Visual style of the digit boxes. */
-  @property({ reflect: true }) variant: "separate" | "joined" = "separate";
-
-  /** Number of digits, clamped to the range 4–8. */
+  /** Number of digits, clamped to the range 2–6. */
   @property({ type: Number, reflect: true }) length = 6;
 
   /** The code value. Leading zeros are preserved. */
@@ -59,7 +57,7 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
   private _lastValue = "";
 
   private get _count() {
-    return Number.isFinite(this.length) ? Math.max(4, Math.min(8, Math.trunc(this.length))) : 6;
+    return Number.isFinite(this.length) ? Math.max(2, Math.min(6, Math.trunc(this.length))) : 6;
   }
 
   /**
@@ -197,6 +195,13 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
     await this.updateComplete;
     if (inputEvent.defaultPrevented) return;
     if (digits) this._focusDigit(Math.min(newIndex + digits.length, this._count - 1));
+    if (this.value.length === this._count) {
+      // Sync hidden input + validity before emitting so consumers can requestSubmit() without validation failing
+      if (this.input) this.input.value = this.value;
+      this._mixinSetFormValue();
+      this._mixinValidate(this.input);
+      this.emit("sgds-complete");
+    }
   }
 
   private _focusDigit(index: number) {
