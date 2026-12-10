@@ -8,6 +8,33 @@ import { SgdsAlert } from "../src/components/Alert/sgds-alert";
 const hasScopedRegistry =
   typeof CustomElementRegistry === "function" && typeof CustomElementRegistry.prototype.initialize === "function";
 
+// Test-only elements for version conflict tests
+class RealChild extends SgdsElement {
+  render() {
+    return html`<span class="real">REAL</span>`;
+  }
+}
+
+class FakeChild extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" }).innerHTML = `<span class="fake">FAKE</span>`;
+  }
+}
+
+class ParentWithDeps extends SgdsElement {
+  static dependencies = {
+    "test-conflict-child": RealChild
+  };
+  render() {
+    return html`<test-conflict-child></test-conflict-child>`;
+  }
+}
+
+// Register the FAKE globally, then the parent
+customElements.define("test-conflict-child", FakeChild);
+customElements.define("test-conflict-parent", ParentWithDeps);
+
 describe("scoped custom element registry", () => {
   describe("components with static dependencies", () => {
     (hasScopedRegistry ? it : it.skip)("should create a scoped registry from static dependencies", async () => {
@@ -68,6 +95,33 @@ describe("scoped custom element registry", () => {
       const button = el.shadowRoot!.querySelector("sgds-button");
       expect(button).to.exist;
       expect(button!.shadowRoot).to.exist;
+    });
+  });
+
+  describe("version conflict resolution", () => {
+    (hasScopedRegistry ? it : it.skip)("should resolve internal dep from scoped registry when a different class is registered globally", async () => {
+      // FakeChild is registered globally as "test-conflict-child"
+      // ParentWithDeps has static dependencies pointing to RealChild
+      // The scoped registry should win inside the parent's shadow DOM
+      expect(customElements.get("test-conflict-child")).to.equal(FakeChild);
+
+      const el = await fixture(html`<test-conflict-parent></test-conflict-parent>`);
+      const child = el.shadowRoot!.querySelector("test-conflict-child");
+      expect(child).to.exist;
+
+      // The child should be RealChild (from scoped registry), not FakeChild (from global)
+      expect(child).to.be.an.instanceOf(RealChild);
+      expect(child!.shadowRoot!.querySelector(".real")).to.exist;
+      expect(child!.shadowRoot!.querySelector(".fake")).to.not.exist;
+    });
+
+    (hasScopedRegistry ? it : it.skip)("global usage should still resolve the fake", async () => {
+      // Outside any scoped shadow root, the global registry's FakeChild is used
+      const el = document.createElement("test-conflict-child");
+      document.body.appendChild(el);
+      expect(el).to.be.an.instanceOf(FakeChild);
+      expect(el.shadowRoot!.querySelector(".fake")).to.exist;
+      el.remove();
     });
   });
 

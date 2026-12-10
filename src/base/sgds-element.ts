@@ -81,27 +81,37 @@ export default class SgdsElement extends LitElement {
 
   createRenderRoot() {
     const ctor = this.constructor as typeof SgdsElement;
-    const registry = ctor._scopedRegistry;
 
     // SSR path: shadow root already exists from DSD, associate scoped registry via initialize()
-    if (this.shadowRoot && registry) {
-      try {
-        registry.initialize(this.shadowRoot);
-      } catch {
-        /* graceful fallback if initialize() fails */
+    // Must read _scopedRegistry before super call for SSR, trigger getter to ensure it's created
+    if (this.shadowRoot && hasScopedRegistry && Object.keys(ctor.dependencies).length > 0) {
+      // Access shadowRootOptions to ensure registry is created
+      ctor.shadowRootOptions;
+      const registry = ctor._scopedRegistry;
+      if (registry) {
+        try {
+          registry.initialize(this.shadowRoot);
+        } catch {
+          /* graceful fallback if initialize() fails */
+        }
       }
     }
 
+    // super.createRenderRoot() calls attachShadow(shadowRootOptions),
+    // which triggers the getter that creates _scopedRegistry
     const root = super.createRenderRoot();
 
+    // Now _scopedRegistry is available
+    const registry = ctor._scopedRegistry;
+
     // Tell lit-html to clone templates using the scoped registry.
-    // Current Lit (pre-PR#5246) requires creationScope.importNode.
-    // Once Lit merges PR#5260, this can be simplified to just:
-    //   this.renderOptions.creationScope ??= root;
+    // document.importNode accepts { customElementRegistry } as the second arg.
+    // Current Lit (pre-PR#5246) requires creationScope.importNode override.
+    // Once Lit merges PR#5260, this simplifies to: this.renderOptions.creationScope ??= root;
     if (registry && root instanceof ShadowRoot) {
       this.renderOptions.creationScope = {
         importNode(node: Node) {
-          return document.importNode(node, root as unknown as boolean);
+          return document.importNode(node, { customElementRegistry: registry });
         }
       };
     }

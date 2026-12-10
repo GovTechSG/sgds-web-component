@@ -5,6 +5,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { html } from "lit/static-html.js";
 import FormControlElement from "../../base/form-control-element";
+import SgdsIcon from "../Icon/sgds-icon";
 import { defaultValue } from "../../utils/defaultvalue";
 import { SgdsFormControl } from "../../utils/formSubmitController";
 import { SgdsFormValidatorMixin } from "../../utils/validatorMixin";
@@ -26,6 +27,10 @@ import formTextControlStyles from "../../styles/form-text-control.css";
  */
 export class SgdsTextarea extends SgdsFormValidatorMixin(FormControlElement) implements SgdsFormControl {
   static styles = [...FormControlElement.styles, formTextControlStyles, textareaStyle];
+  /** @internal */
+  static dependencies = {
+    "sgds-icon": SgdsIcon
+  };
   /**@internal */
   @query("textarea.form-control-group") textarea: HTMLTextAreaElement;
   /**@internal */

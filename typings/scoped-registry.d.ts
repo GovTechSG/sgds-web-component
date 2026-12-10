@@ -11,6 +11,10 @@ interface CustomElementRegistry {
   initialize(target: ShadowRoot | Document): void;
 }
 
+interface Document {
+  importNode(node: Node, options: { customElementRegistry?: CustomElementRegistry }): Node;
+}
+
 interface ShadowRoot {
   customElementRegistry?: CustomElementRegistry;
 }

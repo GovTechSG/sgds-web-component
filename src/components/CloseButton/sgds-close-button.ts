@@ -1,14 +1,18 @@
 import { html, PropertyValueMap } from "lit";
 import { property } from "lit/decorators.js";
 import SgdsElement from "../../base/sgds-element";
+import SgdsIcon from "../Icon/sgds-icon";
 import closeButtonStyles from "./close-button.css";
-import { warnUnregisteredElements } from "../../utils/ce-registry";
 /**
  * @summary Close button for closing actions. Used in Modal, Drawer, Alert and Toast.
  *
  */
 export class SgdsCloseButton extends SgdsElement {
   static styles = [...SgdsElement.styles, closeButtonStyles];
+  /** @internal */
+  static dependencies = {
+    "sgds-icon": SgdsIcon
+  };
 
   /** Specifies a large or small button */
   @property({ type: String, reflect: true }) size: "sm" | "md" = "md";
@@ -33,9 +37,6 @@ export class SgdsCloseButton extends SgdsElement {
 
   firstUpdated(changedProperties: PropertyValueMap<this>) {
     super.firstUpdated(changedProperties);
-
-    /** Cannot register sgds-icon as dependency due to some circular dependencies, so we check and warn instead */
-    warnUnregisteredElements("sgds-icon");
   }
   render() {
     return html`
