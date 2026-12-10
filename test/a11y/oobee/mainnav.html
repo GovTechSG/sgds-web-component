@@ -3,15 +3,6 @@
     <script type="module" src="/src/index.ts"></script>
     <link href="/src/themes/day.css" rel="stylesheet" type="text/css" />
     <link href="/src/css/sgds.css" rel="stylesheet" type="text/css" />
-    <style>
-      .avatar-circle {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background-color: var(--sgds-surface-raised);
-        display: block;
-      }
-    </style>
   </head>
   <body>
     <sgds-mainnav>
@@ -37,7 +28,7 @@
       </sgds-mainnav-item>
       <sgds-icon-button slot="non-collapsible" name="moon" variant="ghost" size="sm" ariaLabel="Toggle dark mode"></sgds-icon-button>
       <sgds-mainnav-profile slot="profile" label="User Name" secondaryText="Agency (admin)">
-        <span slot="avatar" class="avatar-circle"></span>
+        <sgds-avatar slot="avatar" size="sm"></sgds-avatar>
         <sgds-dropdown-item readonly>
           <div>
             <span>Account</span>
@@ -66,7 +57,7 @@
         <a href="#">Home</a>
       </sgds-mainnav-item>
       <sgds-mainnav-profile slot="profile" label="User Name" secondaryText="Agency (admin)">
-        <span slot="avatar" class="avatar-circle"></span>
+        <sgds-avatar slot="avatar" size="sm"></sgds-avatar>
       </sgds-mainnav-profile>
     </sgds-mainnav>
   </body>

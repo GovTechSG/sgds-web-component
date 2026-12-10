@@ -32,6 +32,13 @@ export const Surface = () =>
       "--sgds-surface-fixed-dark",
       "sgds:bg-surface-fixed-dark",
       "sgds:text-fixed-light"
+    ),
+    ColorItem("sgds:bg-surface-subtle", "--sgds-surface-subtle", "sgds:bg-surface-subtle"),
+    ColorItem(
+      "sgds:bg-surface-emphasis",
+      "--sgds-surface-emphasis",
+      "sgds:bg-surface-emphasis",
+      "sgds:text-fixed-light"
     )
   );
 
