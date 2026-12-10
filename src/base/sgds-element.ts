@@ -2,6 +2,12 @@ import { isServer, LitElement, type CSSResult } from "lit";
 import style from "./sgds-element.css";
 import { property } from "lit/decorators.js";
 
+/** @internal Whether the browser supports native scoped custom element registries*/   
+const hasScopedRegistry =
+  !isServer &&
+  typeof CustomElementRegistry === "function" &&
+  typeof CustomElementRegistry.prototype.initialize === "function";
+
 export default class SgdsElement extends LitElement {
   static styles: CSSResult[] = [style];
   /**@internal Set to true in SSR environment, continues to be true in the client to signify that component came from ssr origins */
@@ -41,11 +47,77 @@ export default class SgdsElement extends LitElement {
   /** @internal */
   static dependencies: Record<string, typeof SgdsElement> = {};
 
+  /** @internal Scoped registry instance, created once per class that has dependencies */
+  private static _scopedRegistry?: CustomElementRegistry;
+
+  /**
+   * Returns shadow root options with a scoped CustomElementRegistry when the class
+   * has static dependencies. This ensures internal sub-components always resolve the
+   * version they were built with, regardless of what is in the global registry.
+   * @see https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/CustomElementRegistry
+   */
+  static get shadowRootOptions(): ShadowRootInit {
+    const deps = this.dependencies;
+
+    if (!hasScopedRegistry || Object.keys(deps).length === 0) {
+      return { mode: "open" };
+    }
+
+    // Create and cache a scoped registry per class (not per instance)
+    if (!Object.prototype.hasOwnProperty.call(this, "_scopedRegistry")) {
+      const registry = new CustomElementRegistry();
+      for (const [name, ctor] of Object.entries(deps)) {
+        try {
+          registry.define(name, ctor as unknown as CustomElementConstructor);
+        } catch {
+          /* already defined in this registry */
+        }
+      }
+      this._scopedRegistry = registry;
+    }
+
+    return { mode: "open", customElementRegistry: this._scopedRegistry as CustomElementRegistry };
+  }
+
+  createRenderRoot() {
+    const ctor = this.constructor as typeof SgdsElement;
+    const registry = ctor._scopedRegistry;
+
+    // SSR path: shadow root already exists from DSD, associate scoped registry via initialize()
+    if (this.shadowRoot && registry) {
+      try {
+        registry.initialize(this.shadowRoot);
+      } catch {
+        /* graceful fallback if initialize() fails */
+      }
+    }
+
+    const root = super.createRenderRoot();
+
+    // Tell lit-html to clone templates using the scoped registry.
+    // Current Lit (pre-PR#5246) requires creationScope.importNode.
+    // Once Lit merges PR#5260, this can be simplified to just:
+    //   this.renderOptions.creationScope ??= root;
+    if (registry && root instanceof ShadowRoot) {
+      this.renderOptions.creationScope = {
+        importNode(node: Node) {
+          return document.importNode(node, root as unknown as boolean);
+        }
+      };
+    }
+
+    return root;
+  }
+
   constructor() {
     super();
-    Object.entries((this.constructor as typeof SgdsElement).dependencies).forEach(([name, component]) => {
-      (this.constructor as typeof SgdsElement).define(name, component);
-    });
+    const ctor = this.constructor as typeof SgdsElement;
+    // Only register deps globally when scoped registry is not available (graceful degradation)
+    if (!ctor._scopedRegistry) {
+      Object.entries(ctor.dependencies).forEach(([name, component]) => {
+        ctor.define(name, component);
+      });
+    }
   }
 
   protected firstUpdated(changedProperties: Parameters<LitElement["firstUpdated"]>[0]): void {

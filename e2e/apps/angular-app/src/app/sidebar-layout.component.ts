@@ -21,12 +21,6 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="alert" title="Alert">
               <a routerLink="/alert"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
-              <a routerLink="/avatargroup"></a>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="avatar" title="Avatar">
-              <a routerLink="/avatar"></a>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="appnav" title="Appnav">
               <a routerLink="/appnav"></a>
             </sgds-sidebar-item>
@@ -35,6 +29,12 @@ import "@govtechsg/sgds-web-component";
             </sgds-sidebar-item>
           <sgds-sidebar-item name="breadcrumb" title="Breadcrumb">
               <a routerLink="/breadcrumb"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatargroup" title="AvatarGroup">
+              <a routerLink="/avatargroup"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="avatar" title="Avatar">
+              <a routerLink="/avatar"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="button" title="Button">
               <a routerLink="/button"></a>
@@ -54,17 +54,20 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="datatable" title="DataTable">
               <a routerLink="/datatable"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="datepicker" title="Datepicker">
-              <a routerLink="/datepicker"></a>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="descriptionlistgroup" title="DescriptionListGroup">
-              <a routerLink="/descriptionlistgroup"></a>
+          <sgds-sidebar-item name="drawer" title="Drawer">
+              <a routerLink="/drawer"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="divider" title="Divider">
               <a routerLink="/divider"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="drawer" title="Drawer">
-              <a routerLink="/drawer"></a>
+          <sgds-sidebar-item name="descriptionlistgroup" title="DescriptionListGroup">
+              <a routerLink="/descriptionlistgroup"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="datepicker" title="Datepicker">
+              <a routerLink="/datepicker"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="icon" title="Icon">
+              <a routerLink="/icon"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="dropdown" title="Dropdown">
               <a routerLink="/dropdown"></a>
@@ -75,29 +78,26 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="footer" title="Footer">
               <a routerLink="/footer"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="icon" title="Icon">
-              <a routerLink="/icon"></a>
+          <sgds-sidebar-item name="iconcard" title="IconCard">
+              <a routerLink="/iconcard"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="iconbutton" title="IconButton">
               <a routerLink="/iconbutton"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="iconcard" title="IconCard">
-              <a routerLink="/iconcard"></a>
+          <sgds-sidebar-item name="imagecard" title="ImageCard">
+              <a routerLink="/imagecard"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="iconlist" title="IconList">
               <a routerLink="/iconlist"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="imagecard" title="ImageCard">
-              <a routerLink="/imagecard"></a>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="input" title="Input">
               <a routerLink="/input"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="link" title="Link">
-              <a routerLink="/link"></a>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="mainnav" title="Mainnav">
               <a routerLink="/mainnav"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="link" title="Link">
+              <a routerLink="/link"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="masthead" title="Masthead">
               <a routerLink="/masthead"></a>
@@ -105,17 +105,17 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="modal" title="Modal">
               <a routerLink="/modal"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="overflowmenu" title="OverflowMenu">
-              <a routerLink="/overflowmenu"></a>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="pagination" title="Pagination">
               <a routerLink="/pagination"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="progressbar" title="ProgressBar">
-              <a routerLink="/progressbar"></a>
+          <sgds-sidebar-item name="overflowmenu" title="OverflowMenu">
+              <a routerLink="/overflowmenu"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="quantitytoggle" title="QuantityToggle">
               <a routerLink="/quantitytoggle"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="progressbar" title="ProgressBar">
+              <a routerLink="/progressbar"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="radiogroup" title="RadioGroup">
               <a routerLink="/radiogroup"></a>
@@ -123,14 +123,11 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="select" title="Select">
               <a routerLink="/select"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="sidebar" title="Sidebar">
-              <a routerLink="/sidebar"></a>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="sidenav" title="Sidenav">
               <a routerLink="/sidenav"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="skeleton" title="Skeleton">
-              <a routerLink="/skeleton"></a>
+          <sgds-sidebar-item name="sidebar" title="Sidebar">
+              <a routerLink="/sidebar"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="spinner" title="Spinner">
               <a routerLink="/spinner"></a>
@@ -144,11 +141,17 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="subnav" title="Subnav">
               <a routerLink="/subnav"></a>
             </sgds-sidebar-item>
+          <sgds-sidebar-item name="statusdot" title="StatusDot">
+              <a routerLink="/statusdot"></a>
+            </sgds-sidebar-item>
           <sgds-sidebar-item name="switch" title="Switch">
               <a routerLink="/switch"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="systembanner" title="SystemBanner">
               <a routerLink="/systembanner"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="skeleton" title="Skeleton">
+              <a routerLink="/skeleton"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="tabgroup" title="TabGroup">
               <a routerLink="/tabgroup"></a>
@@ -159,11 +162,11 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="tableofcontents" title="TableOfContents">
               <a routerLink="/tableofcontents"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="textarea" title="Textarea">
-              <a routerLink="/textarea"></a>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="thumbnailcard" title="ThumbnailCard">
               <a routerLink="/thumbnailcard"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="textarea" title="Textarea">
+              <a routerLink="/textarea"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="toastcontainer" title="ToastContainer">
               <a routerLink="/toastcontainer"></a>
