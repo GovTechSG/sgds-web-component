@@ -1,28 +1,17 @@
-/* Component-internal geometry; the text fields reuse the shared input styles. */
-.form-control-container {
-  min-width: 0;
-}
+
 .otp-fields {
   display: flex;
   gap: var(--sgds-form-gap-lg);
 }
-.otp-box {
-  min-width: 0;
-  box-sizing: border-box;
-  width: auto;
-}
 .otp-box .form-control {
   text-align: center;
 }
-.form-control-group {
+.otp-box {
   width: var(--sgds-form-control-size-lg);
 }
 
-:host([size="md"]) .form-control-group {
+:host([size="md"]) .otp-box {
   width: var(--sgds-form-control-size-md);
-}
-.form-label {
-  margin: 0;
 }
 
 .otp-validation-input {
