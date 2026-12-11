@@ -18,9 +18,6 @@ import CheckboxGroupPage from "./pages/checkboxgroup";
 import CloseButtonPage from "./pages/closebutton";
 import ComboBoxPage from "./pages/combobox";
 import DataTablePage from "./pages/datatable";
-import DatepickerPage from "./pages/datepicker";
-import DescriptionListGroupPage from "./pages/descriptionlistgroup";
-import DividerPage from "./pages/divider";
 import DrawerPage from "./pages/drawer";
 import FileUploadPage from "./pages/fileupload";
 import DropdownPage from "./pages/dropdown";
@@ -29,8 +26,10 @@ import IconPage from "./pages/icon";
 import FooterPage from "./pages/footer";
 import IconListPage from "./pages/iconlist";
 import ImageCardPage from "./pages/imagecard";
+import IconListPage from "./pages/iconlist";
 import InputPage from "./pages/input";
 import MainnavPage from "./pages/mainnav";
+import LinkPage from "./pages/link";
 import MastheadPage from "./pages/masthead";
 import ModalPage from "./pages/modal";
 import LinkPage from "./pages/link";
@@ -38,8 +37,9 @@ import IconCardPage from "./pages/iconcard";
 import OtpInputPage from "./pages/otpinput";
 import OverflowMenuPage from "./pages/overflowmenu";
 import PaginationPage from "./pages/pagination";
-import ProgressBarPage from "./pages/progressbar";
+import OverflowMenuPage from "./pages/overflowmenu";
 import QuantityTogglePage from "./pages/quantitytoggle";
+import ProgressBarPage from "./pages/progressbar";
 import RadioGroupPage from "./pages/radiogroup";
 import SidenavPage from "./pages/sidenav";
 import SidebarPage from "./pages/sidebar";
@@ -80,9 +80,6 @@ function App() {
           <Route path="/closebutton" element={<CloseButtonPage />} />
           <Route path="/combobox" element={<ComboBoxPage />} />
           <Route path="/datatable" element={<DataTablePage />} />
-          <Route path="/datepicker" element={<DatepickerPage />} />
-          <Route path="/descriptionlistgroup" element={<DescriptionListGroupPage />} />
-          <Route path="/divider" element={<DividerPage />} />
           <Route path="/drawer" element={<DrawerPage />} />
           <Route path="/fileupload" element={<FileUploadPage />} />
           <Route path="/dropdown" element={<DropdownPage />} />
@@ -91,8 +88,10 @@ function App() {
           <Route path="/footer" element={<FooterPage />} />
           <Route path="/iconlist" element={<IconListPage />} />
           <Route path="/imagecard" element={<ImageCardPage />} />
+          <Route path="/iconlist" element={<IconListPage />} />
           <Route path="/input" element={<InputPage />} />
           <Route path="/mainnav" element={<MainnavPage />} />
+          <Route path="/link" element={<LinkPage />} />
           <Route path="/masthead" element={<MastheadPage />} />
           <Route path="/modal" element={<ModalPage />} />
           <Route path="/link" element={<LinkPage />} />
@@ -100,8 +99,9 @@ function App() {
           <Route path="/otpinput" element={<OtpInputPage />} />
           <Route path="/overflowmenu" element={<OverflowMenuPage />} />
           <Route path="/pagination" element={<PaginationPage />} />
-          <Route path="/progressbar" element={<ProgressBarPage />} />
+          <Route path="/overflowmenu" element={<OverflowMenuPage />} />
           <Route path="/quantitytoggle" element={<QuantityTogglePage />} />
+          <Route path="/progressbar" element={<ProgressBarPage />} />
           <Route path="/radiogroup" element={<RadioGroupPage />} />
           <Route path="/sidenav" element={<SidenavPage />} />
           <Route path="/sidebar" element={<SidebarPage />} />

@@ -55,17 +55,20 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           <SgdsSidebarItem name="datatable" title="DataTable">
             <Link href="/datatable"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="datepicker" title="Datepicker">
-            <Link href="/datepicker"></Link>
-          </SgdsSidebarItem>
-          <SgdsSidebarItem name="descriptionlistgroup" title="DescriptionListGroup">
-            <Link href="/descriptionlistgroup"></Link>
+          <SgdsSidebarItem name="drawer" title="Drawer">
+            <Link href="/drawer"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="divider" title="Divider">
             <Link href="/divider"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="drawer" title="Drawer">
-            <Link href="/drawer"></Link>
+          <SgdsSidebarItem name="descriptionlistgroup" title="DescriptionListGroup">
+            <Link href="/descriptionlistgroup"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="datepicker" title="Datepicker">
+            <Link href="/datepicker"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="icon" title="Icon">
+            <Link href="/icon"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="fileupload" title="FileUpload">
             <Link href="/fileupload"></Link>
@@ -85,14 +88,14 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           <SgdsSidebarItem name="iconlist" title="IconList">
             <Link href="/iconlist"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="imagecard" title="ImageCard">
-            <Link href="/imagecard"></Link>
-          </SgdsSidebarItem>
           <SgdsSidebarItem name="input" title="Input">
             <Link href="/input"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="mainnav" title="Mainnav">
             <Link href="/mainnav"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="link" title="Link">
+            <Link href="/link"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="masthead" title="Masthead">
             <Link href="/masthead"></Link>
@@ -115,11 +118,14 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           <SgdsSidebarItem name="pagination" title="Pagination">
             <Link href="/pagination"></Link>
           </SgdsSidebarItem>
-          <SgdsSidebarItem name="progressbar" title="ProgressBar">
-            <Link href="/progressbar"></Link>
+          <SgdsSidebarItem name="overflowmenu" title="OverflowMenu">
+            <Link href="/overflowmenu"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="quantitytoggle" title="QuantityToggle">
             <Link href="/quantitytoggle"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="progressbar" title="ProgressBar">
+            <Link href="/progressbar"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="radiogroup" title="RadioGroup">
             <Link href="/radiogroup"></Link>
@@ -150,6 +156,9 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
           </SgdsSidebarItem>
           <SgdsSidebarItem name="stepper" title="Stepper">
             <Link href="/stepper"></Link>
+          </SgdsSidebarItem>
+          <SgdsSidebarItem name="skeleton" title="Skeleton">
+            <Link href="/skeleton"></Link>
           </SgdsSidebarItem>
           <SgdsSidebarItem name="tabgroup" title="TabGroup">
             <Link href="/tabgroup"></Link>
