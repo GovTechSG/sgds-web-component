@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OTP input · SGDS Playground</title>
+    <script type="module" src="../src/index.ts"></script>
+    <link href="../src/themes/day.css" rel="stylesheet" />
+    <link href="../src/themes/night.css" rel="stylesheet" />
+    <link href="../src/css/sgds.css" rel="stylesheet" />
+    <link href="./css/utility.css" rel="stylesheet" />
+    <style>
+      sgds-otp-input { overflow-x: auto; }
+    </style>
+  </head>
+  <body class="sgds:p-layout-md">
+    <main class="sgds:flex sgds:flex-col sgds:gap-xl">
+      <header>
+        <a href="/">Back to components</a>
+        <h1>OTP input</h1>
+        <div>
+          Compare the input states. Error feedback requires <code>hasFeedback</code>. Validation is submit-triggered.
+        </div>
+      </header>
+      <div class="sgds:flex sgds:flex-wrap sgds:items-center sgds:gap-lg">
+        <div class="sgds:flex sgds:items-center sgds:gap-sm">
+          <label for="length">Number of digits</label>
+          <select id="length">
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option selected>6</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="sgds:flex sgds:flex-col sgds:gap-md">
+        <h2>Default</h2>
+        <sgds-otp-input label="Verification code"></sgds-otp-input>
+      </section>
+
+      <section class="sgds:flex sgds:flex-col sgds:gap-md">
+        <h2>With hint text</h2>
+        <sgds-otp-input label="Verification code" hintText="Enter the 6-digit code sent to your phone."></sgds-otp-input>
+      </section>
+
+      <section class="sgds:flex sgds:flex-col sgds:gap-md">
+        <h2>Filled</h2>
+        <sgds-otp-input label="Verification code" value="123456" data-filled></sgds-otp-input>
+      </section>
+
+      <section class="sgds:flex sgds:flex-col sgds:gap-md">
+        <h2>Error with hasFeedback</h2>
+        <sgds-otp-input
+          label="Verification code"
+          invalid
+          hasFeedback
+          invalidFeedback="The code is incorrect or has expired."
+        ></sgds-otp-input>
+      </section>
+
+      <section class="sgds:flex sgds:flex-col sgds:gap-md">
+        <h2>Size</h2>
+        <div class="sgds:flex sgds:flex-col sgds:gap-lg">
+          <sgds-otp-input label="Large (default)" size="lg" hintText="Enter the 6-digit code sent to your phone."></sgds-otp-input>
+          <sgds-otp-input label="Medium" size="md" hintText="Enter the 6-digit code sent to your phone."></sgds-otp-input>
+        </div>
+      </section>
+
+      <section class="sgds:flex sgds:flex-col sgds:gap-md">
+        <h2>Disabled</h2>
+        <sgds-otp-input label="Verification code" disabled value="123456"></sgds-otp-input>
+      </section>
+
+      <section class="sgds:flex sgds:flex-col sgds:gap-md">
+        <h2>Form submission with validation</h2>
+        <form id="otp-form">
+          <sgds-otp-input name="otp" label="Verification code" required hasFeedback></sgds-otp-input>
+          <div class="sgds:flex sgds:gap-sm sgds:mt-md">
+            <sgds-button type="submit">Submit</sgds-button>
+            <sgds-button type="reset" variant="outline">Reset</sgds-button>
+          </div>
+          <pre id="form-output" class="sgds:mt-sm"></pre>
+        </form>
+      </section>
+    </main>
+    <script type="module">
+      await customElements.whenDefined("sgds-otp-input");
+      const lengthControl = document.querySelector("#length");
+      function updateExamples(resetValues = false) {
+        const length = Number(lengthControl.value);
+        document.querySelectorAll("sgds-otp-input").forEach(input => {
+          input.length = length;
+          if (resetValues) input.value = input.hasAttribute("data-filled") ? "12345678".slice(0, length) : "";
+        });
+      }
+      lengthControl.addEventListener("change", () => updateExamples(true));
+      updateExamples();
+
+      const form = document.querySelector("#otp-form");
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const data = new FormData(form);
+        document.querySelector("#form-output").textContent = `FormData: otp = "${data.get("otp")}"`;
+      });
+    </script>
+  </body>
+</html>

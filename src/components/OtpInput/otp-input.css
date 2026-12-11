@@ -1,0 +1,19 @@
+
+.otp-fields {
+  display: flex;
+  gap: var(--sgds-form-gap-lg);
+}
+.otp-box .form-control {
+  text-align: center;
+}
+.otp-box {
+  width: var(--sgds-form-control-size-lg);
+}
+
+:host([size="md"]) .otp-box {
+  width: var(--sgds-form-control-size-md);
+}
+
+.otp-validation-input {
+  display: none;
+}

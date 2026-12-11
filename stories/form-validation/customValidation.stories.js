@@ -137,6 +137,16 @@ const DisableValidationByInputTemplate = args => {
                 </sgds-checkbox-group>
               </div>
               <div>
+                <sgds-otp-input
+                  noValidate
+                  label="Verification code"
+                  hintText="Must be 123456"
+                  name="otp"
+                  hasFeedback
+                  id="custom-validation__otp-novalidate"
+                ></sgds-otp-input>
+              </div>
+              <div>
                 <sgds-quantity-toggle
                   noValidate
                   min="3"
@@ -162,6 +172,16 @@ const DisableValidationByInputTemplate = args => {
       formOne.addEventListener("submit", e => {
         e.preventDefault();
 
+        // Validate otp-input on submit
+        const otpSubmit = document.getElementById("custom-validation__otp-novalidate");
+        if (otpSubmit.value.length !== 6) {
+          otpSubmit.setInvalid(true);
+          otpSubmit.invalidFeedback = "Enter a 6-digit code";
+        } else if (otpSubmit.value !== "123456") {
+          otpSubmit.setInvalid(true);
+          otpSubmit.invalidFeedback = "The code is incorrect or has expired";
+        }
+
         // Validate quantity-toggle on submit
         const qtSubmit = document.getElementById("custom-validation__quantity-toggle-novalidate");
         if (qtSubmit.value !== 0 && qtSubmit.value % 5 !== 0) {
@@ -170,7 +190,7 @@ const DisableValidationByInputTemplate = args => {
         }
 
         const components = formOne.querySelectorAll(
-          "sgds-input, sgds-textarea, sgds-combo-box, sgds-select, sgds-file-upload, sgds-datepicker, sgds-quantity-toggle"
+          "sgds-input, sgds-textarea, sgds-combo-box, sgds-select, sgds-file-upload, sgds-datepicker, sgds-quantity-toggle, sgds-otp-input"
         );
         let hasInvalid = false;
         components.forEach(c => {
@@ -288,6 +308,11 @@ const DisableValidationByInputTemplate = args => {
         } else {
           e.target.setInvalid(false);
         }
+      });
+
+      const otpOne = document.getElementById("custom-validation__otp-novalidate");
+      otpOne.addEventListener("sgds-input", e => {
+        e.target.setInvalid(false);
       });
 
       const qtOne = document.getElementById("custom-validation__quantity-toggle-novalidate");
@@ -427,6 +452,15 @@ const DisableValidationByFormTemplate = args => {
                 </sgds-checkbox-group>
               </div>
               <div>
+                <sgds-otp-input
+                  label="Verification code"
+                  hintText="Must be 123456"
+                  name="otp"
+                  hasFeedback
+                  id="custom-validation__otp-two-novalidate"
+                ></sgds-otp-input>
+              </div>
+              <div>
                 <sgds-quantity-toggle
                   min="3"
                   max="50"
@@ -451,6 +485,16 @@ const DisableValidationByFormTemplate = args => {
       formTwo.addEventListener("submit", e => {
         e.preventDefault();
 
+        // Validate otp-input on submit
+        const otpSubmitTwo = document.getElementById("custom-validation__otp-two-novalidate");
+        if (otpSubmitTwo.value.length !== 6) {
+          otpSubmitTwo.setInvalid(true);
+          otpSubmitTwo.invalidFeedback = "Enter a 6-digit code";
+        } else if (otpSubmitTwo.value !== "123456") {
+          otpSubmitTwo.setInvalid(true);
+          otpSubmitTwo.invalidFeedback = "The code is incorrect or has expired";
+        }
+
         // Validate quantity-toggle on submit
         const qtSubmitTwo = document.getElementById("custom-validation__quantity-toggle-two-novalidate");
         if (qtSubmitTwo.value !== 0 && qtSubmitTwo.value % 5 !== 0) {
@@ -459,7 +503,7 @@ const DisableValidationByFormTemplate = args => {
         }
 
         const components = formTwo.querySelectorAll(
-          "sgds-input, sgds-textarea, sgds-combo-box, sgds-select, sgds-file-upload, sgds-datepicker, sgds-quantity-toggle"
+          "sgds-input, sgds-textarea, sgds-combo-box, sgds-select, sgds-file-upload, sgds-datepicker, sgds-quantity-toggle, sgds-otp-input"
         );
         let hasInvalid = false;
         components.forEach(c => {
@@ -578,6 +622,11 @@ const DisableValidationByFormTemplate = args => {
         } else {
           e.target.setInvalid(false);
         }
+      });
+
+      const otpTwo = document.getElementById("custom-validation__otp-two-novalidate");
+      otpTwo.addEventListener("sgds-input", e => {
+        e.target.setInvalid(false);
       });
 
       const qtTwo = document.getElementById("custom-validation__quantity-toggle-two-novalidate");

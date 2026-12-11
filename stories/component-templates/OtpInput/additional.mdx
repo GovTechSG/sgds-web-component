@@ -1,0 +1,33 @@
+## Size
+
+Use `size="md"` for a compact layout. The default is `lg`.
+
+<Canvas of={OtpInputStories.Size} />
+
+## Auto-submit on complete
+
+Listen for `sgds-complete` to automatically submit the form when all digits are filled. This is useful for SMS verification flows where the user should not need to press a button.
+
+<Canvas of={OtpInputStories.AutoSubmit} />
+
+## Validation
+
+Select **Verify** with an empty or incomplete code to show an error. Enter any six digits to submit successfully. **Reset** clears the form.
+
+Validation runs on submit or `reportValidity()`, not while typing or leaving the field. Set `hasFeedback` to display the error message.
+
+<Canvas of={OtpInputStories.Validation} />
+
+### Custom validation
+
+Set `noValidate` to handle validation yourself. Use `invalidFeedback` for the message and `setInvalid()` for the error state.
+
+Try **123456** to succeed, or another code to show an error. This example simulates verification; check codes on your server in production.
+
+<Canvas of={OtpInputStories.CustomValidation} />
+
+## Prefix OTP input
+
+If your verification code has a fixed prefix or is alphanumeric (e.g. `GXD-A1B2C3`), use `<sgds-input>` with the `prefix` prop instead. The prefix is displayed inline inside the input border and is not part of the submitted value. A single text field is more natural than individual digit boxes when the code contains letters or a prefix.
+
+<Canvas of={OtpInputStories.PrefixOtpInput} />

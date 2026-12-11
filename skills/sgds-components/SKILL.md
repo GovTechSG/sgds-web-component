@@ -104,6 +104,7 @@ When a user reports unexpected component behaviour (wrong event, property not re
 | **Forms** | Datepicker | [→ references/datepicker.md](references/datepicker.md) |
 | **Forms** | File Upload | [→ references/file-upload.md](references/file-upload.md) |
 | **Forms** | Quantity Toggle | [→ references/quantity-toggle.md](references/quantity-toggle.md) |
+| **Forms** | OTP Input | [→ references/otp-input.md](references/otp-input.md) |
 | **Feedback** | Switch | [→ references/switch.md](references/switch.md) |
 | **Workflow** | Stepper | [→ references/stepper.md](references/stepper.md) |
 
@@ -111,7 +112,7 @@ When a user reports unexpected component behaviour (wrong event, property not re
 
 ## Form Input Components
 
-When building forms, use these 9 form input components to capture user data:
+When building forms, use these 10 form input components to capture user data:
 1. `<sgds-input>` — text fields
 2. `<sgds-textarea>` — multi-line text
 3. `<sgds-select>` — dropdown selection
@@ -121,6 +122,7 @@ When building forms, use these 9 form input components to capture user data:
 7. `<sgds-datepicker>` — date input
 8. `<sgds-file-upload>` — file picker
 9. `<sgds-quantity-toggle>` — numeric counter
+10. `<sgds-otp-input>` — one-time code
 
 **DO NOT use in forms (these are feedback/state, not input):**
 - `<sgds-switch>` — This is a **feedback component** (displays toggle state), not a form input. Use `<sgds-checkbox>` or `<sgds-radio-group>` to collect user choice instead.
