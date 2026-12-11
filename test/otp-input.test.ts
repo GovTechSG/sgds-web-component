@@ -42,6 +42,13 @@ describe("<sgds-otp-input>", () => {
     expect(hidden?.tabIndex).to.equal(-1);
   });
 
+  it("first digit has autocomplete one-time-code, others have off", async () => {
+    const el = await fixture<SgdsOtpInput>(html`<sgds-otp-input></sgds-otp-input>`);
+    const inputs = el.shadowRoot?.querySelectorAll<HTMLInputElement>("input:not(.otp-validation-input)");
+    expect(inputs?.[0].autocomplete).to.equal("one-time-code");
+    expect(inputs?.[1].autocomplete).to.equal("off");
+  });
+
   it("renders hintText when provided", async () => {
     const el = await fixture<SgdsOtpInput>(
       html`<sgds-otp-input hintText="Enter the code sent to your phone"></sgds-otp-input>`
