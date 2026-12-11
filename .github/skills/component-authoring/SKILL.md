@@ -130,7 +130,29 @@ All SGDS components must be SSR-safe. Read the [SSR-first principles reference](
 
 ---
 
-## Step 5 — Preview in Playground
+## Step 5 — Update oobee accessibility tests (if HTML structure changed)
+
+If your changes affect the HTML structure of the component's **light DOM or shadow DOM** (e.g., new slots, changed element roles, added/removed ARIA attributes, restructured markup), update the corresponding axe-core a11y test file:
+
+```
+test/a11y/axe-core/<component-name>.a11y.test.ts
+```
+
+Each test renders HTML snippets that exercise the component's accessible markup. Add or update test cases to cover the new structure. Then regenerate the oobee HTML files:
+
+```bash
+node scripts/generate-oobee-html.mjs
+```
+
+This extracts the `html\`` snippets from axe-core tests into `test/a11y/oobee/` for the oobee accessibility scanner (`pnpm test:a11y`).
+
+**When to update:** any change that alters rendered HTML — new elements, changed roles/ARIA, restructured slots, added/removed attributes that affect accessibility.
+
+**When to skip:** pure styling changes, internal logic changes, or property additions that don't affect the rendered DOM structure.
+
+---
+
+## Step 6 — Preview in Playground
 
 While developing, create a playground HTML file to get a live visual check outside of Storybook. Playground files are flat HTML files at the root of `playground/` — one per component:
 
@@ -142,7 +164,7 @@ Plop does not generate this file — create it manually. Look at an existing fil
 
 ---
 
-## Step 6 — Build
+## Step 7 — Build
 
 When development is complete, build the library to update the compiled output in `lib/`:
 
@@ -154,7 +176,7 @@ Confirm the build passes before proceeding.
 
 ---
 
-## Step 7 — Storybook stories (prompt the author)
+## Step 8 — Storybook stories (prompt the author)
 
 When the author signals development is complete, ask:
 

@@ -129,6 +129,66 @@ Do not edit README.md file directly. Instead edit the markdown files in docs fol
 
 - All steps in this section are included in `npm run build:lib`
 
+## Deprecation
+
+When removing or replacing a feature, follow this deprecation process to maintain backward compatibility and give consumers time to migrate.
+
+### 1. Mark the feature as deprecated
+
+Use `@deprecated` JSDoc with the version number and migration guidance:
+
+```ts
+// Property replacement
+/** @deprecated since v3.5.6 — use `tone` instead. */
+@property({ reflect: true }) variant: string;
+
+// Slot replacement
+/** @slot link - @deprecated since v3.3.2 — use `footer` slot instead. */
+
+// Event replacement
+/** @event sgds-files-selected - @deprecated since v3.19.0 — use `sgds-change` instead. */
+
+// Entire component
+/** @deprecated since v3.21.0 — use a native `<a>` element directly inside `<sgds-alert>` instead. */
+```
+
+### 2. Maintain backward compatibility
+
+Deprecated features must continue to work until the next major version. Common patterns:
+
+- **Property/attribute:** Keep the old property functional alongside the new one.
+- **Event:** Emit both old and new events during the transition period.
+- **CSS token:** Move to `src/themes/deprecated.css` and alias to the current token:
+
+```css
+/* Deprecated since v3.20.0 - Form Padding Inline */
+--sgds-form-padding-inline-sm: var(--sgds-padding-2-xs);
+```
+
+- **Slot:** Support both old and new slot names via fallback logic.
+
+### 3. Write an ADR (for significant deprecations)
+
+For cross-cutting changes that affect multiple components (e.g., deprecating `brandHref` across nav components), write an Architecture Decision Record in `contributing/architecture-decision-record/`. See the existing ADR `deprecate-brandhref-for-slotted-anchor.md` as an example.
+
+### 4. PR and release conventions
+
+- Include "deprecat" in the PR title so the `deprecation` label is auto-applied by CI (e.g., `feat(button): deprecate href property`).
+- Deprecations appear under the **Deprecated** section in GitHub releases.
+- Deprecations are **minor** version bumps (non-breaking). Removals are **major** version bumps.
+
+### 5. Storybook
+
+Storybook stories should **not** demonstrate the deprecated way of using a feature. Always update stories to show the new, recommended usage. The `@deprecated` JSDoc tag will automatically add a deprecation badge to the property in the Storybook args table, so consumers are still informed about the change.
+
+### 6. Unit tests
+
+Do **not** remove unit tests for deprecated features. These tests ensure backward compatibility is maintained until the feature is removed in the next major version.
+
+### 7. Removal timeline
+
+Deprecated features are removed in the next **major** version. Until then, they must remain functional.
+
 ## Publishing (for admin only)
 
 Library publication is performed in workflow by github actions. When ready for publishing, perform the following steps
