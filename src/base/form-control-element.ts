@@ -27,7 +27,9 @@ export default class FormControlElement extends SgdsElement {
   /** The size of the form control. `lg` is the default size. */
   @property({ reflect: true }) size: "lg" | "md" = "lg";
 
+  /** @internal */
   protected _controlId = generateId("input");
+  /** @internal */
   protected _labelId = generateId("label");
 
   /** Programatically sets the invalid state of the input. Pass in boolean value in the argument */

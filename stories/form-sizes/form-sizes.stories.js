@@ -107,6 +107,17 @@ const Template = ({ size }) => html`
                 </sgds-input>
               </div>
               <div class="sgds-grid sgds:gap-component-sm">
+                <sgds-otp-input
+                  class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-6"
+                  label="Verification code"
+                  name="otp"
+                  hintText="Enter the 6-digit code sent to your phone."
+                  required
+                  hasFeedback
+                  size=${size}
+                ></sgds-otp-input>
+              </div>
+              <div class="sgds-grid sgds:gap-component-sm">
                 <sgds-select
                   class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-6"
                   label="Country"
