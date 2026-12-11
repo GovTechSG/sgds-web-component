@@ -124,7 +124,7 @@ export default class SgdsElement extends LitElement {
     super();
     const ctor = this.constructor as typeof SgdsElement;
     // Only register deps globally when scoped registry is not available (graceful degradation)
-    if (!ctor._scopedRegistry) {
+    if (!hasScopedRegistry) {
       Object.entries(ctor.dependencies).forEach(([name, component]) => {
         ctor.define(name, component);
       });

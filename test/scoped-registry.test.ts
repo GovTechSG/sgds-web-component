@@ -128,6 +128,40 @@ describe("scoped custom element registry", () => {
     });
   });
 
+  describe("constructor does not leak deps globally", () => {
+    (hasScopedRegistry ? it : it.skip)(
+      "should not register dependencies in the global registry when scoped registry is supported",
+      async () => {
+        // test-no-leak-child is NOT globally registered
+        class NoLeakChild extends SgdsElement {
+          render() {
+            return html`<span>no-leak</span>`;
+          }
+        }
+
+        class NoLeakParent extends SgdsElement {
+          static dependencies = {
+            "test-no-leak-child": NoLeakChild
+          };
+          render() {
+            return html`<test-no-leak-child></test-no-leak-child>`;
+          }
+        }
+
+        customElements.define("test-no-leak-parent", NoLeakParent);
+
+        // Before rendering: dep should not be globally registered
+        expect(customElements.get("test-no-leak-child")).to.be.undefined;
+
+        // Render the parent (triggers constructor + createRenderRoot)
+        await fixture(html`<test-no-leak-parent></test-no-leak-parent>`);
+
+        // After rendering: dep should still not be globally registered
+        expect(customElements.get("test-no-leak-child")).to.be.undefined;
+      }
+    );
+  });
+
   describe("graceful degradation", () => {
     it("should fall back to global registration when scoped registries are unsupported", async () => {
       // Components should work regardless of scoped registry support
