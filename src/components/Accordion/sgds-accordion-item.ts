@@ -3,6 +3,7 @@ import { property, query } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import SgdsElement from "../../base/sgds-element";
+import { SgdsIcon } from "../Icon/sgds-icon";
 import { animateTo, shimKeyframesHeightAuto, stopAnimations } from "../../utils/animate";
 import { getAnimation, setDefaultAnimation } from "../../utils/animation-registry";
 import { waitForEvent } from "../../utils/event";
@@ -26,6 +27,10 @@ import { AccordionDensity } from "./sgds-accordion";
  */
 export class SgdsAccordionItem extends SgdsElement {
   static styles = [...SgdsElement.styles, accordionItemStyle];
+  /** @internal */
+  static dependencies = {
+    "sgds-icon": SgdsIcon
+  };
   /** @internal */
   @query(".accordion-item") accordion: HTMLElement;
   /** @internal */
