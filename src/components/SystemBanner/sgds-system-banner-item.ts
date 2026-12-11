@@ -61,7 +61,10 @@ export class SgdsSystemBannerItem extends SgdsElement {
   private _clampCheck() {
     const textEl = this.shadowRoot.querySelector(".message");
     requestAnimationFrame(() => {
-      this.clamped = textEl.scrollHeight > textEl.clientHeight;
+      // A hidden line overflows by a whole line-height. Anything under half a line is the painted overflow of inline
+      // content such as the external link icon, which should not show "show more".
+      const lineHeight = parseFloat(getComputedStyle(textEl).lineHeight) || 0;
+      this.clamped = textEl.scrollHeight - textEl.clientHeight > lineHeight / 2;
     });
   }
 
