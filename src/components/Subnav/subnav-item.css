@@ -1,16 +1,16 @@
 /* ===== .subnav-item (inner shadow DOM — protected from external CSS) ===== */
 
 .subnav-item {
-  display: inline-block;
+  display: flex;
   width: 100%;
   font-size: var(--sgds-font-size-label-sm);
-  padding: var(--sgds-padding-sm) var(--sgds-padding-lg);
+  padding: 0;
+  --subnav-item-padding: var(--sgds-padding-sm) var(--sgds-padding-lg);
   box-sizing: border-box;
   white-space: nowrap;
 }
 
 :host(:not([disabled])[active]:not([active="false"])) .subnav-item {
-  border-bottom: none;
   background-color: var(--sgds-bg-translucent-subtle);
 }
 
@@ -20,12 +20,12 @@
 
 @media screen and (min-width: 1024px) {
   .subnav-item {
-    padding: var(--sgds-padding-lg) var(--sgds-padding-none);
-    border-bottom: var(--sgds-border-width-2) solid transparent;
+    --subnav-item-padding: var(--sgds-padding-lg) var(--sgds-padding-none);
+    --subnav-item-border-width: var(--sgds-border-width-2);
   }
 
   :host(:not([disabled])[active]:not([active="false"])) .subnav-item {
-    border-bottom: var(--sgds-border-width-2) solid var(--sgds-primary-border-color-default);
+    --subnav-item-border-color: var(--sgds-primary-border-color-default);
     background-color: inherit;
   }
 }
@@ -37,6 +37,14 @@
   text-decoration: none !important;
   color: var(--sgds-link-color-default, var(--sgds-color-default));
   cursor: pointer;
+  /* padding and border live on the anchor so they are part of its clickable area */
+  padding: var(--subnav-item-padding) !important;
+  border-bottom: var(--subnav-item-border-width, 0) solid var(--subnav-item-border-color, transparent) !important;
+  box-sizing: border-box;
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
 }
 
 ::slotted(*)::after {
