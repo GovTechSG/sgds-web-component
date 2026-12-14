@@ -20,6 +20,8 @@ import { provide } from "@lit/context";
  *
  * @slot default - The slot to pass in `sgds-system-banner-item`
  *
+ * @cssproperty --sgds-system-banner-max-width - Sets the max-width of the message text of every `sgds-system-banner-item`. Defaults to `var(--sgds-dimension-872)`. Set to `none` to remove the constraint
+ *
  * @event sgds-show - Emitted when the banner has start to appear on screen
  * @event sgds-hide - Emitted when the banner is disappearing from the screen
  */

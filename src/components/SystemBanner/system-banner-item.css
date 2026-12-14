@@ -47,7 +47,7 @@
 .clamped-container {
   position: relative;
   display: inline-block;
-  max-width: var(--sgds-dimension-872);
+  max-width: var(--sgds-system-banner-max-width);
   margin-right: var(--sgds-margin-2-xl);
 }
 

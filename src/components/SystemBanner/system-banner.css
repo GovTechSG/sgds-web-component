@@ -1,3 +1,7 @@
+:host {
+  --sgds-system-banner-max-width: var(--sgds-dimension-872);
+}
+
 .banner-wrapper {
   display: block;
   width: 100%;
