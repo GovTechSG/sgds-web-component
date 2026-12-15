@@ -70,6 +70,7 @@ The test must be **red** before any implementation code is written.
 
 Read `CODE_CONVENTIONS.md → ## Testing` before writing any test. Key rules:
 
+- **Use optional chaining (`?.`), never non-null assertions (`!`).** The linter forbids `!`. Always use `el.shadowRoot?.querySelector(...)` not `el.shadowRoot!.querySelector(...)`.
 - **Test DOM outcomes, not class internals.** Assert CSS classes, attributes, and rendered elements — never `@state()` fields prefixed with `_`.
 - **Public methods and properties may be tested directly.** No `_` prefix, no `private`/`protected` modifier = public API = valid to assert.
 
