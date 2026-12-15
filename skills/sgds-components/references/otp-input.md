@@ -14,13 +14,13 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 ### When NOT to use
 
-- When the code has a fixed prefix or is alphanumeric (e.g. `G-123456`, `AB12CD`) -> use `<sgds-input prefix="G-">` instead. Most prefixed OTP codes are alphanumeric and better suited to a single text field.
+- When the code has a fixed prefix (e.g. `GTO-AB12CD`) -> use `<sgds-input prefix="GTO-">` instead. Prefixed codes are typically alphanumeric and better suited to a single text field.
 - When the code length exceeds 6 digits -> use `<sgds-input>`.
-- For general numeric input -> use `<sgds-input type="number">` or `<sgds-quantity-toggle>`.
+- For general numeric input -> use `<sgds-input type="number">`.
 
 ## Behaviour
 
-- Renders individual digit boxes (default 6, configurable 4-8 via `length`).
+- Renders individual digit boxes (default 6, configurable 2-6 via `length`).
 - Typing a digit automatically advances focus to the next box.
 - Backspace clears the current digit; if empty, moves focus to the previous box.
 - Arrow keys navigate between boxes. Home/End jump to first/last box.

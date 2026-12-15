@@ -3,6 +3,7 @@ import { classMap } from "lit/directives/class-map.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { html, literal } from "lit/static-html.js";
 import ButtonElement from "../../base/button-element";
+import SgdsSpinner from "../Spinner/sgds-spinner";
 import { sanitizeHref } from "../../utils/safeUrl";
 import { HasSlotController } from "../../utils/slot";
 import { FormSubmitController } from "../../utils/formSubmitController";
@@ -25,6 +26,10 @@ export type ButtonVariant = "primary" | "outline" | "ghost" | "danger";
  */
 export class SgdsButton extends ButtonElement {
   static styles = [...ButtonElement.styles, anchorStyles, buttonStyles];
+  /** @internal */
+  static dependencies = {
+    "sgds-spinner": SgdsSpinner
+  };
 
   /** @internal */
   private readonly formSubmitController = new FormSubmitController(this, {

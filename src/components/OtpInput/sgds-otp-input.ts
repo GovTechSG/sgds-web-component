@@ -246,7 +246,7 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
         type="text"
         inputmode="numeric"
         size="1"
-        .autocomplete=${index === 0 ? "one-time-code" : "off"}
+        autocomplete=${index === 0 ? "one-time-code" : "off"}
         aria-label="${this.label || "Verification code"}, digit ${index + 1} of ${this._count}"
         ?disabled=${this.disabled}
         .value=${live(this._digits[index] || "")}
