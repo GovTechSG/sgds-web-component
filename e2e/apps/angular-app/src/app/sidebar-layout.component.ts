@@ -54,17 +54,20 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="datatable" title="DataTable">
               <a routerLink="/datatable"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="datepicker" title="Datepicker">
-              <a routerLink="/datepicker"></a>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="descriptionlistgroup" title="DescriptionListGroup">
-              <a routerLink="/descriptionlistgroup"></a>
+          <sgds-sidebar-item name="drawer" title="Drawer">
+              <a routerLink="/drawer"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="divider" title="Divider">
               <a routerLink="/divider"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="drawer" title="Drawer">
-              <a routerLink="/drawer"></a>
+          <sgds-sidebar-item name="descriptionlistgroup" title="DescriptionListGroup">
+              <a routerLink="/descriptionlistgroup"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="datepicker" title="Datepicker">
+              <a routerLink="/datepicker"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="icon" title="Icon">
+              <a routerLink="/icon"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="fileupload" title="FileUpload">
               <a routerLink="/fileupload"></a>
@@ -84,14 +87,14 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="iconlist" title="IconList">
               <a routerLink="/iconlist"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="imagecard" title="ImageCard">
-              <a routerLink="/imagecard"></a>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="input" title="Input">
               <a routerLink="/input"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="mainnav" title="Mainnav">
               <a routerLink="/mainnav"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="link" title="Link">
+              <a routerLink="/link"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="masthead" title="Masthead">
               <a routerLink="/masthead"></a>
@@ -114,11 +117,14 @@ import "@govtechsg/sgds-web-component";
           <sgds-sidebar-item name="pagination" title="Pagination">
               <a routerLink="/pagination"></a>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="progressbar" title="ProgressBar">
-              <a routerLink="/progressbar"></a>
+          <sgds-sidebar-item name="overflowmenu" title="OverflowMenu">
+              <a routerLink="/overflowmenu"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="quantitytoggle" title="QuantityToggle">
               <a routerLink="/quantitytoggle"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="progressbar" title="ProgressBar">
+              <a routerLink="/progressbar"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="radiogroup" title="RadioGroup">
               <a routerLink="/radiogroup"></a>
@@ -149,6 +155,9 @@ import "@govtechsg/sgds-web-component";
             </sgds-sidebar-item>
           <sgds-sidebar-item name="stepper" title="Stepper">
               <a routerLink="/stepper"></a>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="skeleton" title="Skeleton">
+              <a routerLink="/skeleton"></a>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="tabgroup" title="TabGroup">
               <a routerLink="/tabgroup"></a>

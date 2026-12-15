@@ -1,0 +1,102 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="../src/themes/day.css" rel="stylesheet" type="text/css" />
+    <link href="../src/css/sgds.css" rel="stylesheet" type="text/css" />
+    <style>
+      body { font-family: system-ui; max-width: 900px; margin: 36px auto; }
+      h2 { margin-top: 32px; }
+      .result { padding: 8px 12px; border-radius: 4px; margin: 8px 0; font-family: monospace; font-size: 13px; }
+      .pass { background: #d4edda; color: #155724; }
+      .fail { background: #f8d7da; color: #721c24; }
+      .info { background: #d1ecf1; color: #0c5460; }
+      .banner { background: #fff3cd; color: #856404; padding: 12px; border-radius: 6px; margin: 12px 0; }
+    </style>
+
+    <!-- Step 1: Register FAKE components BEFORE SGDS loads -->
+    <script src="./fake-v2-components.js"></script>
+
+    <!-- Step 2: Load real SGDS -->
+    <script type="module" src="../src/index.ts"></script>
+  </head>
+  <body>
+    <h1>Scoped Registry - Version Conflict Test</h1>
+
+    <div class="banner">
+      <strong>Setup:</strong> Fake "v2" <code>sgds-close-button</code> (red button) and
+      <code>sgds-icon</code> (orange badge) registered globally before SGDS loaded.
+    </div>
+
+    <h2>1. Global registry (FAKE versions)</h2>
+    <p>These use the global registry — should show the red/orange fakes:</p>
+    <sgds-close-button></sgds-close-button>
+    <sgds-icon name="info-circle"></sgds-icon>
+    <div id="check1"></div>
+
+    <h2>2. sgds-alert (should use REAL via scoped registry)</h2>
+    <sgds-alert show dismissible variant="info">
+      The close button here should be the real SGDS one, not the red fake.
+    </sgds-alert>
+    <div id="check2"></div>
+
+    <h2>3. sgds-file-upload (should use REAL via scoped registry)</h2>
+    <sgds-file-upload></sgds-file-upload>
+    <div id="check3"></div>
+
+    <h2>4. sgds-modal (should use REAL via scoped registry)</h2>
+    <sgds-modal open>
+      <div slot="header">Modal Title</div>
+      Modal content here.
+    </sgds-modal>
+    <div id="check4"></div>
+
+    <h2>5. sgds-drawer (should use REAL via scoped registry)</h2>
+    <sgds-drawer open>Drawer content</sgds-drawer>
+    <div id="check5"></div>
+
+    <script type="module">
+      async function check() {
+        await new Promise(r => setTimeout(r, 1500));
+
+        const globalCB = customElements.get('sgds-close-button');
+        const globalIcon = customElements.get('sgds-icon');
+        const isFakeCB = globalCB?.name === 'FakeCloseButton';
+        const isFakeIcon = globalIcon?.name === 'FakeIcon';
+
+        document.getElementById('check1').innerHTML = `
+          <div class="result ${isFakeCB ? 'pass' : 'fail'}">Global sgds-close-button is fake: ${isFakeCB} (${globalCB?.name})</div>
+          <div class="result ${isFakeIcon ? 'pass' : 'fail'}">Global sgds-icon is fake: ${isFakeIcon} (${globalIcon?.name})</div>
+        `;
+
+        const components = [
+          { id: 'check2', tag: 'sgds-alert', depTags: ['sgds-close-button', 'sgds-icon'] },
+          { id: 'check3', tag: 'sgds-file-upload', depTags: ['sgds-button', 'sgds-icon'] },
+          { id: 'check4', tag: 'sgds-modal', depTags: ['sgds-close-button'] },
+          { id: 'check5', tag: 'sgds-drawer', depTags: ['sgds-close-button'] },
+        ];
+
+        for (const { id, tag, depTags } of components) {
+          const el = document.querySelector(tag);
+          const root = el?.shadowRoot;
+          const reg = root?.customElementRegistry;
+          let html = `<div class="result ${reg ? 'pass' : 'fail'}">${tag}: scoped registry = ${!!reg}</div>`;
+
+          for (const dep of depTags) {
+            const depEl = root?.querySelector(dep);
+            if (!depEl) {
+              html += `<div class="result info">${tag} > ${dep}: not rendered (may be conditional)</div>`;
+              continue;
+            }
+            const depShadow = depEl.shadowRoot;
+            const hasFakeMarker = depShadow?.textContent?.includes('FAKE v2');
+            const isReal = !hasFakeMarker;
+            html += `<div class="result ${isReal ? 'pass' : 'fail'}">${tag} > ${dep} is REAL: ${isReal}</div>`;
+          }
+
+          document.getElementById(id).innerHTML = html;
+        }
+      }
+      check();
+    </script>
+  </body>
+</html>

@@ -99,8 +99,8 @@ importers:
         specifier: ^3.0.0-next.5
         version: 3.2.2
       '@playwright/test':
-        specifier: ^1.62.1
-        version: 1.62.1
+        specifier: ^1.65.2
+        version: 1.65.2
       '@rollup/plugin-node-resolve':
         specifier: ^11.2.1
         version: 11.2.1(rollup@4.68.6)
@@ -151,7 +151,7 @@ importers:
         version: 5.62.0(eslint@8.57.1)(typescript@5.9.3)
       '@vitest/browser-playwright':
         specifier: ^4.1.11
-        version: 4.1.11(playwright@1.62.1)(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
+        version: 4.1.11(playwright@1.65.2)(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
       '@wc-toolkit/cem-inheritance':
         specifier: ^1.2.2
         version: 1.2.2
@@ -255,8 +255,8 @@ importers:
         specifier: ^4.0.0
         version: 4.0.0
       playwright:
-        specifier: ^1.62.1
-        version: 1.62.1
+        specifier: ^1.65.2
+        version: 1.65.2
       plop:
         specifier: ^4.0.5
         version: 4.0.5(@types/node@25.0.8)
@@ -392,7 +392,7 @@ importers:
         version: 0.0.10
       next:
         specifier: 16.3.8
-        version: 16.3.8(@babel/core@7.29.6)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(sass@1.97.3)
+        version: 16.3.8(@babel/core@7.29.6)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@20.19.43)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(sass@1.97.3)
       react:
         specifier: 19.2.3
         version: 19.2.3
@@ -3569,8 +3569,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@playwright/test@1.65.1':
-    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -9872,8 +9872,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright-core@1.65.1:
-    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -9882,8 +9882,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.1:
-    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -14905,14 +14905,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@crawlee/browser-pool@3.18.0(playwright@1.62.1)':
+  '@crawlee/browser-pool@3.18.0(playwright@1.65.2)':
     dependencies:
       '@apify/log': 2.5.39
       '@apify/timeout': 0.4.8
       '@crawlee/core': 3.18.0
       '@crawlee/types': 3.18.0
       fingerprint-generator: 2.1.82
-      fingerprint-injector: 2.1.82(playwright@1.62.1)
+      fingerprint-injector: 2.1.82(playwright@1.65.2)
       lodash.merge: 4.6.2
       nanoid: 6.0.1
       ow: 0.28.2
@@ -14922,22 +14922,22 @@ snapshots:
       tiny-typed-emitter: 2.1.0
       tslib: 2.8.1
     optionalDependencies:
-      playwright: 1.62.1
+      playwright: 1.65.2
     transitivePeerDependencies:
       - supports-color
 
-  '@crawlee/browser@3.18.0(playwright@1.62.1)':
+  '@crawlee/browser@3.18.0(playwright@1.65.2)':
     dependencies:
       '@apify/timeout': 0.4.8
       '@crawlee/basic': 3.18.0
-      '@crawlee/browser-pool': 3.18.0(playwright@1.62.1)
+      '@crawlee/browser-pool': 3.18.0(playwright@1.65.2)
       '@crawlee/types': 3.18.0
       '@crawlee/utils': 3.18.0
       ow: 0.28.2
       tslib: 2.8.1
       type-fest: 4.41.0
     optionalDependencies:
-      playwright: 1.62.1
+      playwright: 1.65.2
     transitivePeerDependencies:
       - supports-color
 
@@ -15059,13 +15059,13 @@ snapshots:
       proper-lockfile: 4.1.2
       tslib: 2.8.1
 
-  '@crawlee/playwright@3.18.0(playwright@1.62.1)':
+  '@crawlee/playwright@3.18.0(playwright@1.65.2)':
     dependencies:
       '@apify/datastructures': 2.0.6
       '@apify/log': 2.5.39
       '@apify/timeout': 0.4.8
-      '@crawlee/browser': 3.18.0(playwright@1.62.1)
-      '@crawlee/browser-pool': 3.18.0(playwright@1.62.1)
+      '@crawlee/browser': 3.18.0(playwright@1.65.2)
+      '@crawlee/browser-pool': 3.18.0(playwright@1.65.2)
       '@crawlee/core': 3.18.0
       '@crawlee/types': 3.18.0
       '@crawlee/utils': 3.18.0
@@ -15079,17 +15079,17 @@ snapshots:
       tslib: 2.8.1
       type-fest: 4.41.0
     optionalDependencies:
-      playwright: 1.62.1
+      playwright: 1.65.2
     transitivePeerDependencies:
       - puppeteer
       - supports-color
 
-  '@crawlee/puppeteer@3.18.0(playwright@1.62.1)':
+  '@crawlee/puppeteer@3.18.0(playwright@1.65.2)':
     dependencies:
       '@apify/datastructures': 2.0.6
       '@apify/log': 2.5.39
-      '@crawlee/browser': 3.18.0(playwright@1.62.1)
-      '@crawlee/browser-pool': 3.18.0(playwright@1.62.1)
+      '@crawlee/browser': 3.18.0(playwright@1.65.2)
+      '@crawlee/browser-pool': 3.18.0(playwright@1.65.2)
       '@crawlee/types': 3.18.0
       '@crawlee/utils': 3.18.0
       cheerio: 1.0.0-rc.12
@@ -15521,7 +15521,7 @@ snapshots:
       axios: 1.20.0
       base64-stream: 1.0.0
       cheerio: 1.2.0
-      crawlee: 3.18.0(@types/node@25.0.8)(playwright@1.62.1)
+      crawlee: 3.18.0(@types/node@25.0.8)(playwright@1.65.2)
       ejs: 3.1.10
       file-type: 21.3.4
       fs-extra: 11.3.3
@@ -15535,7 +15535,7 @@ snapshots:
       mime-types: 2.1.35
       minimatch: 10.2.5
       pdfjs-dist: https://codeload.github.com/veraPDF/pdfjs-dist/tar.gz/3c8cb338446b313df69d3b620e193be22df7212b
-      playwright: 1.62.1
+      playwright: 1.65.2
       prettier: 3.8.3
       print-message: 3.0.1
       safe-regex: 2.1.1
@@ -17373,10 +17373,9 @@ snapshots:
     dependencies:
       playwright: 1.62.1
 
-  '@playwright/test@1.65.1':
+  '@playwright/test@1.65.2':
     dependencies:
-      playwright: 1.65.1
-    optional: true
+      playwright: 1.65.2
 
   '@polka/url@1.0.0-next.29': {}
 
@@ -18030,7 +18029,7 @@ snapshots:
       storybook: 10.6.2(@types/react@19.2.8)(prettier@2.8.8)(react@19.2.3)
     optionalDependencies:
       '@vitest/browser': 4.1.11(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
-      '@vitest/browser-playwright': 4.1.11(playwright@1.62.1)(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
+      '@vitest/browser-playwright': 4.1.11(playwright@1.65.2)(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
       '@vitest/runner': 4.1.11
       vitest: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@25.0.8)(@vitest/browser-playwright@4.1.11)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))
     transitivePeerDependencies:
@@ -18827,11 +18826,11 @@ snapshots:
       vite: 8.3.8(@types/node@25.0.8)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1)
       vue: 3.5.45(typescript@5.9.3)
 
-  '@vitest/browser-playwright@4.1.11(playwright@1.62.1)(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)':
+  '@vitest/browser-playwright@4.1.11(playwright@1.65.2)(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)':
     dependencies:
       '@vitest/browser': 4.1.11(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
       '@vitest/mocker': 4.1.11(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))
-      playwright: 1.62.1
+      playwright: 1.65.2
       tinyrainbow: 3.1.1
       vitest: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@25.0.8)(@vitest/browser-playwright@4.1.11)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))
     transitivePeerDependencies:
@@ -18840,11 +18839,11 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser-playwright@4.1.11(playwright@1.65.1)(vite@7.3.7(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)':
+  '@vitest/browser-playwright@4.1.11(playwright@1.65.2)(vite@7.3.7(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)':
     dependencies:
       '@vitest/browser': 4.1.11(vite@7.3.7(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
       '@vitest/mocker': 4.1.11(vite@7.3.7(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))
-      playwright: 1.65.1
+      playwright: 1.65.2
       tinyrainbow: 3.1.1
       vitest: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@25.0.8)(@vitest/browser-playwright@4.1.11)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@7.3.7(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))
     transitivePeerDependencies:
@@ -19324,7 +19323,7 @@ snapshots:
     dependencies:
       '@web/test-runner-core': 1.0.0
       '@web/test-runner-coverage-v8': 1.0.0
-      playwright: 1.62.1
+      playwright: 1.65.2
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -20668,11 +20667,11 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
-  crawlee@3.18.0(@types/node@25.0.8)(playwright@1.62.1):
+  crawlee@3.18.0(@types/node@25.0.8)(playwright@1.65.2):
     dependencies:
       '@crawlee/basic': 3.18.0
-      '@crawlee/browser': 3.18.0(playwright@1.62.1)
-      '@crawlee/browser-pool': 3.18.0(playwright@1.62.1)
+      '@crawlee/browser': 3.18.0(playwright@1.65.2)
+      '@crawlee/browser-pool': 3.18.0(playwright@1.65.2)
       '@crawlee/cheerio': 3.18.0
       '@crawlee/cli': 3.18.0(@types/node@25.0.8)
       '@crawlee/core': 3.18.0
@@ -20680,13 +20679,13 @@ snapshots:
       '@crawlee/jsdom': 3.18.0
       '@crawlee/linkedom': 3.18.0
       '@crawlee/memory-storage': 3.18.0
-      '@crawlee/playwright': 3.18.0(playwright@1.62.1)
-      '@crawlee/puppeteer': 3.18.0(playwright@1.62.1)
+      '@crawlee/playwright': 3.18.0(playwright@1.65.2)
+      '@crawlee/puppeteer': 3.18.0(playwright@1.65.2)
       '@crawlee/utils': 3.18.0
       import-local: 3.2.0
       tslib: 2.8.1
     optionalDependencies:
-      playwright: 1.62.1
+      playwright: 1.65.2
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -21867,12 +21866,12 @@ snapshots:
       header-generator: 2.1.82
       tslib: 2.8.1
 
-  fingerprint-injector@2.1.82(playwright@1.62.1):
+  fingerprint-injector@2.1.82(playwright@1.65.2):
     dependencies:
       fingerprint-generator: 2.1.82
       tslib: 2.8.1
     optionalDependencies:
-      playwright: 1.62.1
+      playwright: 1.65.2
 
   flagged-respawn@2.0.0: {}
 
@@ -24164,7 +24163,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  next@16.3.8(@babel/core@7.29.6)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(sass@1.97.3):
+  next@16.3.8(@babel/core@7.29.6)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@20.19.43)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(sass@1.97.3):
     dependencies:
       '@next/env': 16.3.8
       '@swc/helpers': 0.5.23
@@ -24184,7 +24183,7 @@ snapshots:
       '@next/swc-win32-arm64-msvc': 16.3.8
       '@next/swc-win32-x64-msvc': 16.3.8
       '@opentelemetry/api': 1.9.1
-      '@playwright/test': 1.65.1
+      '@playwright/test': 1.65.2
       sass: 1.97.3
       sharp: 0.35.5(@types/node@20.19.43)
     transitivePeerDependencies:
@@ -25144,8 +25143,7 @@ snapshots:
 
   playwright-core@1.62.1: {}
 
-  playwright-core@1.65.1:
-    optional: true
+  playwright-core@1.65.2: {}
 
   playwright@1.62.1:
     dependencies:
@@ -25153,10 +25151,9 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.2
 
-  playwright@1.65.1:
+  playwright@1.65.2:
     dependencies:
-      playwright-core: 1.65.1
-    optional: true
+      playwright-core: 1.65.2
 
   plop@4.0.5(@types/node@25.0.8):
     dependencies:
@@ -27609,7 +27606,7 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
       '@types/node': 25.0.8
-      '@vitest/browser-playwright': 4.1.11(playwright@1.62.1)(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
+      '@vitest/browser-playwright': 4.1.11(playwright@1.65.2)(vite@6.4.3(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
       jsdom: 29.1.1(@noble/hashes@1.8.0)
     transitivePeerDependencies:
       - msw
@@ -27639,7 +27636,7 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
       '@types/node': 25.0.8
-      '@vitest/browser-playwright': 4.1.11(playwright@1.65.1)(vite@7.3.7(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
+      '@vitest/browser-playwright': 4.1.11(playwright@1.65.2)(vite@7.3.7(@types/node@25.0.8)(jiti@2.7.0)(less@4.9.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(vitest@4.1.11)
       jsdom: 29.1.1(@noble/hashes@1.8.0)
     transitivePeerDependencies:
       - msw

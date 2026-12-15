@@ -1,0 +1,129 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="../src/index.ts"></script>
+    <link href="../src/themes/day.css" rel="stylesheet" type="text/css" />
+    <link href="../src/css/sgds.css" rel="stylesheet" type="text/css" />
+    <style>
+      body { font-family: system-ui; max-width: 900px; margin: 36px auto; }
+      h2 { margin-top: 32px; }
+      pre { background: #f4f4f4; padding: 12px; border-radius: 6px; font-size: 13px; overflow-x: auto; }
+      .result { padding: 8px 12px; border-radius: 4px; margin: 8px 0; font-family: monospace; font-size: 13px; }
+      .pass { background: #d4edda; color: #155724; }
+      .fail { background: #f8d7da; color: #721c24; }
+      .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+  </head>
+  <body>
+    <h1>Scoped Custom Element Registry - Visual Test</h1>
+
+    <h2>1. Component with scoped dependencies (sgds-alert)</h2>
+    <p>This alert has <code>static dependencies = { "sgds-close-button", "sgds-icon" }</code>.
+       Its shadow root should have a scoped registry.</p>
+    <sgds-alert show dismissible variant="info">
+      I am an alert with a scoped close button and icon inside my shadow DOM.
+    </sgds-alert>
+    <div id="alert-result"></div>
+
+    <h2>2. Component without dependencies (sgds-spinner)</h2>
+    <p>Spinner has no <code>static dependencies</code>. No scoped registry expected.</p>
+    <sgds-spinner></sgds-spinner>
+    <div id="spinner-result"></div>
+
+    <h2>3. Multi-level chain (sgds-file-upload)</h2>
+    <p>File upload depends on sgds-button, sgds-close-button, sgds-icon, sgds-spinner.
+       Each level should scope its own deps.</p>
+    <sgds-file-upload></sgds-file-upload>
+    <div id="fileupload-result"></div>
+
+    <h2>4. Global registry still works</h2>
+    <p>Components should still be in the global <code>customElements</code> registry
+       (registered via their <code>index.ts</code> files).</p>
+    <div id="global-result"></div>
+
+    <h2>5. Shadow DOM inspection</h2>
+    <p>Open DevTools and inspect the alert above. Inside its shadow root,
+       <code>sgds-close-button</code> should be rendered and functional.
+       Check the shadow root's <code>customElementRegistry</code> property:</p>
+    <pre>document.querySelector('sgds-alert').shadowRoot.customElementRegistry</pre>
+    <div id="inspect-result"></div>
+
+    <script type="module">
+      async function runChecks() {
+        // Wait for components to render
+        await new Promise(r => setTimeout(r, 500));
+
+        const alert = document.querySelector('sgds-alert');
+        const spinner = document.querySelector('sgds-spinner');
+        const fileUpload = document.querySelector('sgds-file-upload');
+
+        // Check 1: Alert scoped registry
+        const alertRoot = alert?.shadowRoot;
+        const alertRegistry = alertRoot?.customElementRegistry;
+        const alertHasScoped = alertRegistry && alertRegistry !== window.customElements;
+        const closeBtn = alertRoot?.querySelector('sgds-close-button');
+        document.getElementById('alert-result').innerHTML = `
+          <div class="result ${alertHasScoped ? 'pass' : 'fail'}">
+            Shadow root has scoped registry: <strong>${!!alertHasScoped}</strong>
+          </div>
+          <div class="result ${closeBtn?.shadowRoot ? 'pass' : 'fail'}">
+            Close button rendered and has shadow root: <strong>${!!closeBtn?.shadowRoot}</strong>
+          </div>
+          ${alertHasScoped ? `<div class="result info">
+            Registry has sgds-close-button: <strong>${!!alertRegistry.get('sgds-close-button')}</strong><br>
+            Registry has sgds-icon: <strong>${!!alertRegistry.get('sgds-icon')}</strong>
+          </div>` : ''}
+        `;
+
+        // Check 2: Spinner no scoped registry
+        const spinnerRoot = spinner?.shadowRoot;
+        const spinnerRegistry = spinnerRoot?.customElementRegistry;
+        const spinnerIsGlobal = !spinnerRegistry || spinnerRegistry === window.customElements;
+        document.getElementById('spinner-result').innerHTML = `
+          <div class="result ${spinnerIsGlobal ? 'pass' : 'fail'}">
+            No scoped registry (uses global): <strong>${spinnerIsGlobal}</strong>
+          </div>
+        `;
+
+        // Check 3: File upload multi-level
+        const fuRoot = fileUpload?.shadowRoot;
+        const fuRegistry = fuRoot?.customElementRegistry;
+        const fuHasScoped = fuRegistry && fuRegistry !== window.customElements;
+        const fuButton = fuRoot?.querySelector('sgds-button');
+        document.getElementById('fileupload-result').innerHTML = `
+          <div class="result ${fuHasScoped ? 'pass' : 'fail'}">
+            Shadow root has scoped registry: <strong>${!!fuHasScoped}</strong>
+          </div>
+          <div class="result ${fuButton?.shadowRoot ? 'pass' : 'fail'}">
+            Internal sgds-button rendered: <strong>${!!fuButton?.shadowRoot}</strong>
+          </div>
+          ${fuHasScoped ? `<div class="result info">
+            Registry has sgds-button: <strong>${!!fuRegistry.get('sgds-button')}</strong><br>
+            Registry has sgds-close-button: <strong>${!!fuRegistry.get('sgds-close-button')}</strong><br>
+            Registry has sgds-icon: <strong>${!!fuRegistry.get('sgds-icon')}</strong><br>
+            Registry has sgds-spinner: <strong>${!!fuRegistry.get('sgds-spinner')}</strong>
+          </div>` : ''}
+        `;
+
+        // Check 4: Global registry
+        const globals = ['sgds-alert', 'sgds-button', 'sgds-spinner', 'sgds-icon', 'sgds-file-upload'];
+        document.getElementById('global-result').innerHTML = globals.map(name => {
+          const exists = !!customElements.get(name);
+          return `<div class="result ${exists ? 'pass' : 'fail'}">${name}: <strong>${exists ? 'registered' : 'missing'}</strong></div>`;
+        }).join('');
+
+        // Check 5: Inspection hint
+        const registryObj = alertRoot?.customElementRegistry;
+        document.getElementById('inspect-result').innerHTML = `
+          <div class="result info">
+            typeof: <strong>${typeof registryObj}</strong><br>
+            is CustomElementRegistry: <strong>${registryObj instanceof CustomElementRegistry}</strong><br>
+            is NOT window.customElements: <strong>${registryObj !== window.customElements}</strong>
+          </div>
+        `;
+      }
+
+      runChecks();
+    </script>
+  </body>
+</html>

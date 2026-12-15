@@ -57,17 +57,20 @@ const active = computed(() => {
           <sgds-sidebar-item name="datatable" title="DataTable">
               <router-link to="/datatable"></router-link>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="datepicker" title="Datepicker">
-              <router-link to="/datepicker"></router-link>
-            </sgds-sidebar-item>
-          <sgds-sidebar-item name="descriptionlistgroup" title="DescriptionListGroup">
-              <router-link to="/descriptionlistgroup"></router-link>
+          <sgds-sidebar-item name="drawer" title="Drawer">
+              <router-link to="/drawer"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="divider" title="Divider">
               <router-link to="/divider"></router-link>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="drawer" title="Drawer">
-              <router-link to="/drawer"></router-link>
+          <sgds-sidebar-item name="descriptionlistgroup" title="DescriptionListGroup">
+              <router-link to="/descriptionlistgroup"></router-link>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="datepicker" title="Datepicker">
+              <router-link to="/datepicker"></router-link>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="icon" title="Icon">
+              <router-link to="/icon"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="fileupload" title="FileUpload">
               <router-link to="/fileupload"></router-link>
@@ -87,14 +90,14 @@ const active = computed(() => {
           <sgds-sidebar-item name="iconlist" title="IconList">
               <router-link to="/iconlist"></router-link>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="imagecard" title="ImageCard">
-              <router-link to="/imagecard"></router-link>
-            </sgds-sidebar-item>
           <sgds-sidebar-item name="input" title="Input">
               <router-link to="/input"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="mainnav" title="Mainnav">
               <router-link to="/mainnav"></router-link>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="link" title="Link">
+              <router-link to="/link"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="masthead" title="Masthead">
               <router-link to="/masthead"></router-link>
@@ -117,11 +120,14 @@ const active = computed(() => {
           <sgds-sidebar-item name="pagination" title="Pagination">
               <router-link to="/pagination"></router-link>
             </sgds-sidebar-item>
-          <sgds-sidebar-item name="progressbar" title="ProgressBar">
-              <router-link to="/progressbar"></router-link>
+          <sgds-sidebar-item name="overflowmenu" title="OverflowMenu">
+              <router-link to="/overflowmenu"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="quantitytoggle" title="QuantityToggle">
               <router-link to="/quantitytoggle"></router-link>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="progressbar" title="ProgressBar">
+              <router-link to="/progressbar"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="radiogroup" title="RadioGroup">
               <router-link to="/radiogroup"></router-link>
@@ -152,6 +158,9 @@ const active = computed(() => {
             </sgds-sidebar-item>
           <sgds-sidebar-item name="stepper" title="Stepper">
               <router-link to="/stepper"></router-link>
+            </sgds-sidebar-item>
+          <sgds-sidebar-item name="skeleton" title="Skeleton">
+              <router-link to="/skeleton"></router-link>
             </sgds-sidebar-item>
           <sgds-sidebar-item name="tabgroup" title="TabGroup">
               <router-link to="/tabgroup"></router-link>
