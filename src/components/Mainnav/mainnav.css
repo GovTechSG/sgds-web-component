@@ -15,10 +15,10 @@ nav {
   align-items: stretch;
   justify-content: flex-start;
   gap: var(--sgds-gap-xs);
-  padding: 0px var(--sgds-mainnav-mobile-padding-x);
+  padding: 0px var(--sgds-header-mobile-padding-x);
   width: 100%;
-  max-width: var(--sgds-mainnav-max-width, 1440px);
-  min-height: var(--sgds-mainnav-height, 72px);
+  max-width: var(--sgds-header-max-width, 1440px);
+  min-height: var(--sgds-dimension-72);
   margin: auto;
   font-size: var(--sgds-font-size-label-sm);
 }
@@ -73,12 +73,12 @@ nav > .navbar-body {
 
 nav > .navbar-body .navbar-nav {
   height: 100dvh;
-  max-width: var(--sgds-mainnav-max-width, 1440px);
+  max-width: var(--sgds-header-max-width, 1440px);
   margin: auto;
 }
 
 nav > .navbar-body slot::slotted(:not(sgds-mainnav-item):not(sgds-mainnav-dropdown):not(sgds-mainnav-profile)) {
-  padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x) !important;
+  padding: var(--sgds-padding-sm) var(--sgds-header-mobile-padding-x) !important;
 }
 
 .navbar-collapse {
@@ -177,7 +177,7 @@ nav > .navbar-body slot::slotted(:not(sgds-mainnav-item):not(sgds-mainnav-dropdo
 }
 @media (min-width: 1024px) {
   .navbar {
-    padding: 0px var(--sgds-mainnav-padding-x);
+    padding: 0px var(--sgds-header-padding-x);
   }
 
   .navbar-expand-lg {

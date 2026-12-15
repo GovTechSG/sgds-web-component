@@ -445,10 +445,11 @@
   --sgds-container-max-width-2-xl: var(--sgds-dimension-1312);
   --sgds-container-max-width-3-xl: var(--sgds-dimension-1440);
 
-  /* Masthead and Mainnav Max Width and Padding */
-  --sgds-mainnav-max-width: 1440px;
-  --sgds-mainnav-padding-x: 2rem;
-  --sgds-mainnav-mobile-padding-x: 1.25rem;
+  /* Header Max Width and Padding
+   * Used by header components: Mainnav, Appnav, Masthead, SystemBanner and their sub-components */
+  --sgds-header-max-width: var(--sgds-mainnav-max-width, 1440px);
+  --sgds-header-padding-x: var(--sgds-mainnav-padding-x, 2rem);
+  --sgds-header-mobile-padding-x: var(--sgds-mainnav-mobile-padding-x, 1.25rem);
 
   /* Foundation - Motion Easing  */
   --sgds-motion-easing-enter: cubic-bezier(0.1, 0, 0.5, 0);

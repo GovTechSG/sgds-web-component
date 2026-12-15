@@ -6,7 +6,7 @@
   font-size: var(--sgds-font-size-label-sm);
   line-height: var(--sgds-line-height-2-xs, 20px);
   box-sizing: border-box;
-  padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x);
+  padding: var(--sgds-padding-sm) var(--sgds-header-mobile-padding-x);
   --sgds-link-color-default: var(--sgds-color-default);
   --sgds-link-color-emphasis: var(--sgds-color-default);
   color: var(--sgds-color-default);
@@ -144,7 +144,7 @@
 
 @media screen and (min-width: 1024px) {
   .mainnav-item {
-    padding: var(--sgds-padding-sm) var(--sgds-mainnav-padding-x);
+    padding: var(--sgds-padding-sm) var(--sgds-header-padding-x);
   }
 }
 
