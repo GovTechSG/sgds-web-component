@@ -7,7 +7,7 @@
   line-height: var(--sgds-line-height-2-xs, 20px);
   box-sizing: border-box;
   padding: 0;
-  --mainnav-item-padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x);
+  --mainnav-item-padding: var(--sgds-padding-sm) var(--sgds-header-mobile-padding-x);
   --sgds-link-color-default: var(--sgds-color-default);
   --sgds-link-color-emphasis: var(--sgds-color-default);
   color: var(--sgds-color-default);
@@ -146,7 +146,7 @@
 
 @media screen and (min-width: 1024px) {
   .mainnav-item {
-    --mainnav-item-padding: var(--sgds-padding-sm) var(--sgds-mainnav-padding-x);
+    --mainnav-item-padding: var(--sgds-padding-sm) var(--sgds-header-padding-x);
   }
 }
 

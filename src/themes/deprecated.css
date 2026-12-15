@@ -55,4 +55,9 @@
   /* Deprecated since v3.20.0 - Form Outline Focus */
   --sgds-form-outline-focus: var(--sgds-outline-focus);
   --sgds-form-outline-offset-focus: var(--sgds-outline-offset-focus);
+
+  /* Deprecated since v3.34.0 - Mainnav tokens renamed to Header */
+  --sgds-mainnav-max-width: 1440px;
+  --sgds-mainnav-padding-x: 2rem;
+  --sgds-mainnav-mobile-padding-x: 1.25rem;
 }

@@ -69,14 +69,14 @@
 
 /** to style the mainnav dropdown in mobile */
 .dropdown-item.mainnav-dropdown-link {
-  padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x);
-  max-width: var(--sgds-mainnav-max-width, 1440px);
+  padding: var(--sgds-padding-sm) var(--sgds-header-mobile-padding-x);
+  max-width: var(--sgds-header-max-width, 1440px);
   box-sizing: border-box;
   margin: auto;
 }
 
 @media screen and (min-width: 1024px) {
   .dropdown-item.mainnav-dropdown-link {
-    padding: var(--sgds-padding-sm) var(--sgds-mainnav-padding-x);
+    padding: var(--sgds-padding-sm) var(--sgds-header-padding-x);
   }
 }
