@@ -32,25 +32,6 @@ By default, the SystemBanner content is contained within a max-width container. 
   <Story of={SystemBannerStories.Fluid} />
 </Canvas>
 
-## Message text max width
-
-The message text of each `sgds-system-banner-item` is constrained by the `--sgds-system-banner-max-width` CSS custom property, which defaults to `var(--sgds-dimension-872)`. Set it on `sgds-system-banner` and all of its items follow.
-
-```css
-sgds-system-banner {
-  /* override the max width */
-  --sgds-system-banner-max-width: var(--sgds-dimension-480);
-  /* or remove the constraint */
-  --sgds-system-banner-max-width: none;
-}
-```
-
-**Note:** The max width keeps long messages at a comfortable line length. Overriding it or removing it with `none` is not recommended, as very long lines are harder to read on wide screens.
-
-<Canvas of={SystemBannerStories.MessageTextMaxWidth}>
-  <Story of={SystemBannerStories.MessageTextMaxWidth} />
-</Canvas>
-
 ## No clamp action
 
 The `noClampAction` prop disables the "show more" link functionality when set to `true`. When enabled, long content will be truncated with an ellipsis only, without providing the option to expand the message.

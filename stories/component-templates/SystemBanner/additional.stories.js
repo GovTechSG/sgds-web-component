@@ -67,32 +67,6 @@ export const Fluid = {
   tags: []
 };
 
-const MessageTextMaxWidthTemplate = args => {
-  return html`
-    <style>
-      sgds-system-banner {
-        --sgds-system-banner-max-width: var(--sgds-dimension-480);
-      }
-    </style>
-    <sgds-system-banner show>
-      <sgds-system-banner-item>
-        <sgds-icon slot="icon" name="info-circle-fill" size="md"></sgds-icon>
-        Message text is constrained to 480px by overriding the max width custom property on the system banner.
-        <sgds-link size="sm" tone="fixed-light" slot="action"
-          ><a href="#">Learn more<sgds-icon name="arrow-right"></sgds-icon></a
-        ></sgds-link>
-      </sgds-system-banner-item>
-    </sgds-system-banner>
-  `;
-};
-
-export const MessageTextMaxWidth = {
-  render: MessageTextMaxWidthTemplate.bind({}),
-  name: "Message text max width",
-  args: {},
-  parameters
-};
-
 const BadgeSlotTemplate = args => {
   return html`
     <sgds-system-banner show>
