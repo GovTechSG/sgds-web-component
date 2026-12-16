@@ -15,7 +15,7 @@ button.nav-link {
   align-items: center;
   text-decoration: none;
   color: var(--sgds-color-default);
-  padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x);
+  padding: var(--sgds-padding-sm) var(--sgds-header-mobile-padding-x);
   box-sizing: border-box;
   font-size: var(--sgds-font-size-label-sm);
   line-height: var(--sgds-line-height-2-xs, 20px);
@@ -106,7 +106,7 @@ button.nav-link {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: var(--sgds-mainnav-max-width, 1440px);
+  max-width: var(--sgds-header-max-width, 1440px);
   margin: auto;
   overflow-y: auto;
   height: 100dvh;

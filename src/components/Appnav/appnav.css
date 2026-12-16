@@ -34,9 +34,9 @@ nav {
   align-items: stretch;
   justify-content: flex-start;
   gap: var(--sgds-gap-xs);
-  padding: 0px var(--sgds-mainnav-mobile-padding-x);
+  padding: 0px var(--sgds-header-mobile-padding-x);
   width: 100%;
-  min-height: var(--sgds-mainnav-height, 72px);
+  min-height: var(--sgds-dimension-72);
   margin: auto;
   font-size: var(--sgds-font-size-label-sm);
 }
@@ -93,7 +93,7 @@ nav > .navbar-body .navbar-nav {
 }
 
 nav > .navbar-body slot::slotted(*) {
-  padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x);
+  padding: var(--sgds-padding-sm) var(--sgds-header-mobile-padding-x);
 }
 
 .navbar-collapse {
@@ -188,7 +188,7 @@ nav > .navbar-body slot::slotted(*) {
 
 @media (min-width: 1024px) {
   .navbar {
-    padding: 0px var(--sgds-mainnav-padding-x);
+    padding: 0px var(--sgds-header-padding-x);
   }
 
   .navbar-expand-lg {
@@ -375,7 +375,7 @@ slot[name="start"]::slotted(*) {
   align-items: center;
   width: 100%;
   box-sizing: border-box;
-  padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x);
+  padding: var(--sgds-padding-sm) var(--sgds-header-mobile-padding-x);
   color: var(--sgds-color-default);
   text-decoration: none;
   cursor: pointer;
