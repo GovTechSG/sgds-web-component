@@ -6,7 +6,8 @@
   font-size: var(--sgds-font-size-label-sm);
   line-height: var(--sgds-line-height-2-xs, 20px);
   box-sizing: border-box;
-  padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x);
+  padding: 0;
+  --mainnav-item-padding: var(--sgds-padding-sm) var(--sgds-mainnav-mobile-padding-x);
   --sgds-link-color-default: var(--sgds-color-default);
   --sgds-link-color-emphasis: var(--sgds-color-default);
   color: var(--sgds-color-default);
@@ -15,70 +16,70 @@
 /* Expand variants — border-bottom active indicator + min-height */
 
 :host([expand="always"]) .mainnav-item {
-  border-bottom: var(--sgds-border-width-4) solid transparent;
+  --mainnav-item-border-width: var(--sgds-border-width-4);
   min-height: 100%;
-  padding: 0px var(--sgds-padding-md);
+  --mainnav-item-padding: 0px var(--sgds-padding-md);
 }
 
 @media screen and (min-width: 512px) {
   :host([expand="sm"]) .mainnav-item {
-    border-bottom: var(--sgds-border-width-4) solid transparent;
+    --mainnav-item-border-width: var(--sgds-border-width-4);
     min-height: 100%;
-    padding: 0px var(--sgds-padding-md);
+    --mainnav-item-padding: 0px var(--sgds-padding-md);
   }
 
   :host(:not([disabled])[active][expand="sm"]) .mainnav-item {
-    border-color: var(--sgds-primary-border-color-default);
+    --mainnav-item-border-color: var(--sgds-primary-border-color-default);
   }
 }
 
 @media screen and (min-width: 768px) {
   :host([expand="md"]) .mainnav-item {
-    border-bottom: var(--sgds-border-width-4) solid transparent;
+    --mainnav-item-border-width: var(--sgds-border-width-4);
     min-height: 100%;
-    padding: 0px var(--sgds-padding-md);
+    --mainnav-item-padding: 0px var(--sgds-padding-md);
   }
 
   :host(:not([disabled])[active][expand="md"]) .mainnav-item {
-    border-color: var(--sgds-primary-border-color-default);
+    --mainnav-item-border-color: var(--sgds-primary-border-color-default);
   }
 }
 
 @media screen and (min-width: 1024px) {
   :host([expand="lg"]) .mainnav-item,
   :host(:not([expand])) .mainnav-item {
-    border-bottom: var(--sgds-border-width-4) solid transparent;
+    --mainnav-item-border-width: var(--sgds-border-width-4);
     min-height: 100%;
-    padding: 0px var(--sgds-padding-md);
+    --mainnav-item-padding: 0px var(--sgds-padding-md);
   }
 
   :host(:not([disabled])[active][expand="lg"]) .mainnav-item,
   :host(:not([disabled])[active]:not([expand])) .mainnav-item {
-    border-color: var(--sgds-primary-border-color-default);
+    --mainnav-item-border-color: var(--sgds-primary-border-color-default);
   }
 }
 
 @media screen and (min-width: 1280px) {
   :host([expand="xl"]) .mainnav-item {
-    border-bottom: var(--sgds-border-width-4) solid transparent;
+    --mainnav-item-border-width: var(--sgds-border-width-4);
     min-height: 100%;
-    padding: 0px var(--sgds-padding-md);
+    --mainnav-item-padding: 0px var(--sgds-padding-md);
   }
 
   :host(:not([disabled])[active][expand="xl"]) .mainnav-item {
-    border-color: var(--sgds-primary-border-color-default);
+    --mainnav-item-border-color: var(--sgds-primary-border-color-default);
   }
 }
 
 @media screen and (min-width: 1440px) {
   :host([expand="xxl"]) .mainnav-item {
-    border-bottom: var(--sgds-border-width-4) solid transparent;
+    --mainnav-item-border-width: var(--sgds-border-width-4);
     min-height: 100%;
-    padding: 0px var(--sgds-padding-md);
+    --mainnav-item-padding: 0px var(--sgds-padding-md);
   }
 
   :host(:not([disabled])[active][expand="xxl"]) .mainnav-item {
-    border-color: var(--sgds-primary-border-color-default);
+    --mainnav-item-border-color: var(--sgds-primary-border-color-default);
   }
 }
 
@@ -123,11 +124,12 @@
   color: var(--sgds-primary-color-default);
 }
 
-/* Focus-within — outline on wrapper, anchor inherits color */
+/* Hover — matches mainnav-dropdown .nav-link hover */
 
-.mainnav-item:focus-within {
-  outline: var(--sgds-outline-focus);
-  outline-offset: var(--sgds-outline-offset-focus);
+:host(:not([disabled])) .mainnav-item:hover {
+  --sgds-link-color-default: var(--sgds-primary-color-default);
+  --sgds-link-color-emphasis: var(--sgds-primary-color-default);
+  color: var(--sgds-primary-color-default);
 }
 
 /* Disabled */
@@ -144,7 +146,7 @@
 
 @media screen and (min-width: 1024px) {
   .mainnav-item {
-    padding: var(--sgds-padding-sm) var(--sgds-mainnav-padding-x);
+    --mainnav-item-padding: var(--sgds-padding-sm) var(--sgds-mainnav-padding-x);
   }
 }
 
@@ -154,10 +156,18 @@
   text-decoration: none !important;
   color: inherit !important;
   cursor: pointer;
+  padding: var(--mainnav-item-padding) !important;
+  border-bottom: var(--mainnav-item-border-width, 0) solid var(--mainnav-item-border-color, transparent) !important;
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
 }
 
-/* Focus-visible — suppress anchor outline, wrapper handles it */
+/* Focus-visible — outline only for keyboard focus, not mouse click.
+   The anchor fills the whole item, so it carries the outline. */
 
-::slotted(a:focus-visible) {
-  outline: none;
+::slotted(:focus-visible) {
+  outline: var(--sgds-outline-focus);
+  outline-offset: var(--sgds-outline-offset-focus);
 }
