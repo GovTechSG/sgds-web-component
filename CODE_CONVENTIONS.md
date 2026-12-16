@@ -505,34 +505,18 @@ export class SgdsFileUpload extends SgdsElement {
   }
 }
 ```
-<!-- 
-### Icons
-
-In order to minimise the usage of ScopedElementsMixin dependency we try to use slots as much as possible. 
-
-The general rule of thumb of when to use svg directly in code or sgds-icon
-
-Use sgds-icon when: 
-
-- Icons are prone to be changed, user can customise the type of icon to pass in 
-- In that case, create a slot="icon" for user to pass in 
-
-e.g. 
-
-```html
-<sgds-alert>
-  <sgds-icon slot="icon" ...></sgds-icon>
-</sgds-alert>
-```
-
-Use hard coded svg when:
-
-- Icons are super fixed. Example, accordion's caret, combobox caret,
-- If ever such icons are requested to be customised, should first try to create a slot for user to pass in
-
----
 
 ## Testing
+
+- **Use optional chaining (`?.`), never non-null assertions (`!`).** The linter forbids `!` (`@typescript-eslint/no-non-null-assertion`). Always use `?.` when accessing `shadowRoot`, `querySelector`, `getElementById`, etc. Non-null assertions tell the compiler "this is never null" but provide no runtime safety — if the value *is* null, the test crashes with an unhelpful `TypeError`. Optional chaining short-circuits to `undefined` instead, so the test assertion fails with a clear message (e.g. "expected undefined to have class 'show'") rather than a stack trace.
+
+```typescript
+// Bad — crashes with TypeError if shadowRoot or querySelector returns null
+const button = el.shadowRoot!.querySelector(".my-button")!;
+
+// Good — short-circuits to undefined, assertion gives a clear failure message
+const button = el.shadowRoot?.querySelector(".my-button");
+```
 
 - **Test DOM outcomes, not class internals.** Assert what the user sees — CSS classes, attributes, rendered elements — rather than reading internal `@state()` fields (those prefixed with `_`). Internal state is an implementation detail that can change without affecting the user-facing behaviour.
 
