@@ -82,6 +82,7 @@ describe("sgds-masthead", () => {
           <div
             id="sgds-masthead-content"
             class="container sgds-masthead-content"
+            inert=""
           >
             <div class="content-grid">
               <div class="wrapper">
@@ -170,24 +171,42 @@ describe("sgds-masthead", () => {
     expect(el.shadowRoot?.getElementById("sgds-masthead-content")).to.have.class("show");
   });
 
+  it("collapsed content panel has inert attribute and removes it when expanded", async () => {
+    const el = await fixture<SgdsMasthead>(html`<sgds-masthead></sgds-masthead>`);
+    const content = el.shadowRoot?.getElementById("sgds-masthead-content");
+
+    // collapsed: inert should be present
+    expect(content?.hasAttribute("inert")).to.be.true;
+
+    // expand
+    el.shadowRoot?.getElementById("sgds-masthead-identify")?.click();
+    await elementUpdated(el);
+    expect(content?.hasAttribute("inert")).to.be.false;
+
+    // collapse again
+    el.shadowRoot?.getElementById("sgds-masthead-identify")?.click();
+    await elementUpdated(el);
+    expect(content?.hasAttribute("inert")).to.be.true;
+  });
+
   it("toggles panel with keyboard (Enter)", async () => {
     const el = await fixture<SgdsMasthead>(html`<sgds-masthead></sgds-masthead>`);
-    const button = el.shadowRoot!.querySelector(".sgds-masthead-button")!;
+    const button = el.shadowRoot?.querySelector(".sgds-masthead-button");
 
-    button.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    button?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await el.updateComplete;
     expect(el.toggleVisibility).to.be.true;
 
-    button.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    button?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await el.updateComplete;
     expect(el.toggleVisibility).to.be.false;
   });
 
   it("toggles panel with keyboard (Space)", async () => {
     const el = await fixture<SgdsMasthead>(html`<sgds-masthead></sgds-masthead>`);
-    const button = el.shadowRoot!.querySelector(".sgds-masthead-button")!;
+    const button = el.shadowRoot?.querySelector(".sgds-masthead-button");
 
-    button.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    button?.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
     await el.updateComplete;
     expect(el.toggleVisibility).to.be.true;
   });
