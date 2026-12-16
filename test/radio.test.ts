@@ -19,10 +19,16 @@ describe("<sgds-radio>", () => {
   });
 
   it("input's id should be equal to label's for attribute", async () => {
-    const el = await fixture(html`<sgds-radio></sgds-radio>`);
+    const el = await fixture(html`<sgds-radio>Label</sgds-radio>`);
     const input = el.shadowRoot?.querySelector("input");
     const label = el.shadowRoot?.querySelector("label");
     expect(input?.getAttribute("id")).to.equal(label?.getAttribute("for"));
+  });
+
+  it("does not render a label when nothing is slotted in", async () => {
+    const el = await fixture(html`<sgds-radio></sgds-radio>`);
+    await elementUpdated(el);
+    expect(el.shadowRoot?.querySelector("label")).to.be.null;
   });
 
   it("should be disabled with the disabled attribute & aria-disabled to be true", async () => {

@@ -5,7 +5,9 @@
   width: -moz-available;
 }
 
-.datepicker-input-container .form-control-group {
+.datepicker-input-container .form-control-group,
+.datepicker-input-container .form-control-group.is-invalid:not(.disabled) {
+  /* Joined to the calendar button. The invalid state must not add the right border back, or the input grows by 1px and pushes the button */
   border-right: 0;
 }
 

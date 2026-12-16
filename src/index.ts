@@ -50,4 +50,5 @@ import "./components/Appnav";
 import "./components/OtpInput";
 import "./components/Avatar";
 import "./components/StatusDot";
+import "./components/Tile";
 // COMPONENT IMPORTS

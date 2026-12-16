@@ -95,6 +95,9 @@
 
 .form-control-group.is-invalid:not(.disabled) {
   border: var(--sgds-form-border-width-default) solid var(--sgds-form-danger-border-color-default);
+  /* Draws the extra width of the 2px emphasis border inward. A real wider border would shift the content by 1px, and components override the padding so it can't be compensated here */
+  box-shadow: inset 0 0 0 calc(var(--sgds-form-border-width-emphasis) - var(--sgds-form-border-width-default))
+    var(--sgds-form-danger-border-color-default);
 }
 .form-control-group:not(.disabled).is-invalid:focus-within {
   outline: var(--sgds-border-width-2) solid var(--sgds-form-danger-color-default);

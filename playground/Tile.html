@@ -1,0 +1,417 @@
+<script type="module" src="../src/index.ts"></script>
+<link href="../src/themes/day.css" rel="stylesheet" type="text/css" />
+<link href="../src/themes/night.css" rel="stylesheet" type="text/css" />
+<link href="../src/css/sgds.css" rel="stylesheet" type="text/css" />
+
+<h3>Action tile (variant none)</h3>
+<div style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile id="action-tile">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Action tile</span>
+    Click it, or focus it and press Enter or Space
+  </sgds-tile>
+  <pre id="action-output">Not clicked yet</pre>
+</div>
+
+<h3>Selected state</h3>
+<p>Every variant can be selected. On the action tile, checked only sets the style, so toggle it yourself.</p>
+<div style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile id="selectable-action-tile" checked>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Selected action tile</span>
+    Click to toggle the selected style
+  </sgds-tile>
+  <sgds-tile variant="checkbox" checked>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Selected checkbox</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile variant="radio" checked>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Selected radio</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile variant="switch" checked>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Selected switch</span>
+    Description text
+  </sgds-tile>
+</div>
+<script>
+  const selectableActionTile = document.getElementById("selectable-action-tile");
+  selectableActionTile.addEventListener("sgds-click", () => {
+    selectableActionTile.checked = !selectableActionTile.checked;
+  });
+</script>
+<script>
+  let clicks = 0;
+  document.getElementById("action-tile").addEventListener("sgds-click", () => {
+    document.getElementById("action-output").textContent = "Clicked " + ++clicks + " time(s)";
+  });
+</script>
+
+<h3>Media position: start</h3>
+<div style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Title</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile variant="checkbox">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Checkbox</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile variant="radio">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Radio</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile variant="switch">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Switch</span>
+    Description text
+  </sgds-tile>
+</div>
+
+<h3>Media position: top</h3>
+<div style="display: grid; gap: 16px; max-width: 320px">
+  <sgds-tile mediaPosition="top">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Title</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile mediaPosition="top" variant="checkbox">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Checkbox</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile mediaPosition="top" variant="radio">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Radio</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile mediaPosition="top" variant="switch">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Switch</span>
+    Description text
+  </sgds-tile>
+</div>
+
+<h3>Interactive content inside a tile</h3>
+<p>Clicking the link follows it only. Clicking anywhere else on the tile still toggles or activates it.</p>
+<div style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile variant="checkbox" name="with-link">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Checkbox with a link</span>
+    I agree to the
+    <sgds-link><a href="https://www.tech.gov.sg" target="_blank" rel="noreferrer">terms of use</a></sgds-link>
+  </sgds-tile>
+  <sgds-tile variant="switch">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Switch with a link</span>
+    Read the
+    <sgds-link><a href="https://www.tech.gov.sg" target="_blank" rel="noreferrer">documentation</a></sgds-link>
+  </sgds-tile>
+  <sgds-tile id="action-link-tile">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Action tile with a link</span>
+    Opens a dialog, or
+    <sgds-link><a href="https://www.tech.gov.sg" target="_blank" rel="noreferrer">go to the website</a></sgds-link>
+  </sgds-tile>
+  <pre id="action-link-output">Not activated yet</pre>
+</div>
+<script>
+  let linkTileClicks = 0;
+  document.getElementById("action-link-tile").addEventListener("sgds-click", () => {
+    document.getElementById("action-link-output").textContent = "sgds-click " + ++linkTileClicks + " time(s)";
+  });
+</script>
+
+<h3>Disabled</h3>
+<div style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile disabled>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Disabled</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile variant="checkbox" disabled>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Disabled checkbox</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile variant="radio" disabled checked>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Disabled radio</span>
+    Description text
+  </sgds-tile>
+  <sgds-tile variant="switch" disabled>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Disabled switch</span>
+    Description text
+  </sgds-tile>
+</div>
+
+<h3>Form validation</h3>
+<form id="tile-form" style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile name="terms" variant="checkbox" required hasFeedback>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Accept terms</span>
+    Required checkbox tile
+  </sgds-tile>
+  <sgds-tile name="plan" variant="radio" value="pro" required hasFeedback>
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Pro plan</span>
+    Required radio tile
+  </sgds-tile>
+  <div style="display: flex; gap: 8px">
+    <sgds-button type="submit">Submit</sgds-button>
+    <sgds-button type="reset" variant="outline">Reset</sgds-button>
+  </div>
+</form>
+<pre id="tile-form-output"></pre>
+<script>
+  document.getElementById("tile-form").addEventListener("submit", e => {
+    e.preventDefault();
+    document.getElementById("tile-form-output").textContent = JSON.stringify(
+      Object.fromEntries(new FormData(e.target)),
+      null,
+      2
+    );
+  });
+</script>
+
+<h3>Tile group: single select (radio tiles)</h3>
+<sgds-tile-group
+  variant="radio"
+  label="Choose a plan"
+  hintText="Select one plan"
+  name="plan-demo"
+  value="standard"
+  style="max-width: 480px"
+>
+  <sgds-tile value="basic">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Basic</span>
+    For individuals
+  </sgds-tile>
+  <sgds-tile value="standard">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Standard</span>
+    For small teams
+  </sgds-tile>
+  <sgds-tile value="premium">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Premium</span>
+    For organisations
+  </sgds-tile>
+</sgds-tile-group>
+
+<h3>Tile group: multi select (checkbox tiles)</h3>
+<sgds-tile-group
+  variant="checkbox"
+  label="Choose add-ons"
+  hintText="Select all that apply"
+  name="addons-demo"
+  value="support;backup"
+  style="max-width: 480px"
+>
+  <sgds-tile value="support">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Support</span>
+    Round the clock help
+  </sgds-tile>
+  <sgds-tile value="backup">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Backup</span>
+    Daily backups
+  </sgds-tile>
+  <sgds-tile value="analytics">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Analytics</span>
+    Usage reports
+  </sgds-tile>
+</sgds-tile-group>
+
+<h3>Tile group: validation</h3>
+<form id="tile-group-form" style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile-group
+    variant="radio"
+    label="Choose a plan"
+    name="plan"
+    required
+    hasFeedback
+    invalidFeedback="Please select a plan"
+  >
+    <sgds-tile value="basic">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Basic</span>
+      For individuals
+    </sgds-tile>
+    <sgds-tile value="premium">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Premium</span>
+      For organisations
+    </sgds-tile>
+  </sgds-tile-group>
+  <sgds-tile-group
+    variant="checkbox"
+    label="Choose add-ons"
+    name="addons"
+    required
+    hasFeedback
+    invalidFeedback="Please select at least one add-on"
+  >
+    <sgds-tile value="support">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Support</span>
+      Round the clock help
+    </sgds-tile>
+    <sgds-tile value="backup">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Backup</span>
+      Daily backups
+    </sgds-tile>
+  </sgds-tile-group>
+  <div style="display: flex; gap: 8px">
+    <sgds-button type="submit">Submit</sgds-button>
+    <sgds-button type="reset" variant="outline">Reset</sgds-button>
+  </div>
+</form>
+<pre id="tile-group-form-output"></pre>
+<script>
+  document.getElementById("tile-group-form").addEventListener("submit", e => {
+    e.preventDefault();
+    document.getElementById("tile-group-form-output").textContent = JSON.stringify(
+      Object.fromEntries(new FormData(e.target)),
+      null,
+      2
+    );
+  });
+</script>
+
+<h3>Tile group: custom validation with noValidate</h3>
+<form id="tile-group-custom-form" style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile-group
+    variant="checkbox"
+    id="tile-group-custom"
+    noValidate
+    hasFeedback
+    label="Choose add-ons"
+    hintText="Custom rule: choose exactly 2 add-ons"
+    name="addons"
+  >
+    <sgds-tile value="support">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Support</span>
+      Round the clock help
+    </sgds-tile>
+    <sgds-tile value="backup">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Backup</span>
+      Daily backups
+    </sgds-tile>
+    <sgds-tile value="analytics">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Analytics</span>
+      Usage reports
+    </sgds-tile>
+  </sgds-tile-group>
+  <div style="display: flex; gap: 8px">
+    <sgds-button type="submit">Submit</sgds-button>
+    <sgds-button type="reset" variant="outline">Reset</sgds-button>
+  </div>
+</form>
+<script>
+  const customTileGroup = document.getElementById("tile-group-custom");
+  const customTileForm = document.getElementById("tile-group-custom-form");
+
+  // Returns true when the rule is met. Otherwise marks the group invalid with a message.
+  const validateTileGroup = () => {
+    const count = customTileGroup.value ? customTileGroup.value.split(";").length : 0;
+    const valid = count === 2;
+    customTileGroup.setInvalid(!valid);
+    if (!valid) customTileGroup.invalidFeedback = `Choose exactly 2 add-ons (you chose ${count})`;
+    return valid;
+  };
+
+  customTileGroup.addEventListener("sgds-change", validateTileGroup);
+  customTileForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validateTileGroup()) return;
+    alert("Submitted: " + customTileGroup.value);
+  });
+</script>
+
+<h3>Tile: size</h3>
+<div style="display: grid; gap: 16px; max-width: 480px">
+  <sgds-tile variant="checkbox" size="lg">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Large (default)</span>
+    More padding and space
+  </sgds-tile>
+  <sgds-tile variant="checkbox" size="md">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Medium</span>
+    Less padding and space
+  </sgds-tile>
+</div>
+
+<h3>Tile group: size and orientation</h3>
+<sgds-tile-group
+  variant="checkbox"
+  label="Vertical, size lg"
+  hintText="The default"
+  name="vertical-demo"
+  style="max-width: 480px"
+>
+  <sgds-tile value="a">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Support</span>
+    Round the clock help
+  </sgds-tile>
+  <sgds-tile value="b">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Backup</span>
+    Daily backups
+  </sgds-tile>
+</sgds-tile-group>
+<br />
+<sgds-tile-group
+  variant="radio"
+  label="Horizontal, size md"
+  hintText="The md size"
+  orientation="horizontal"
+  size="md"
+  name="horizontal-demo"
+>
+  <sgds-tile value="a" size="lg">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Basic</span>
+    For individuals
+  </sgds-tile>
+  <sgds-tile value="b">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Standard</span>
+    For small teams
+  </sgds-tile>
+  <sgds-tile value="c">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Premium</span>
+    For organisations
+  </sgds-tile>
+</sgds-tile-group>
+
+<h3>Tile group: disabled</h3>
+<sgds-tile-group variant="radio" label="Choose a plan" disabled value="basic" style="max-width: 480px">
+  <sgds-tile value="basic">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Basic</span>
+    For individuals
+  </sgds-tile>
+  <sgds-tile value="premium">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Premium</span>
+    For organisations
+  </sgds-tile>
+</sgds-tile-group>

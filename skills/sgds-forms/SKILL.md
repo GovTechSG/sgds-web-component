@@ -55,7 +55,7 @@ On most form components (`<sgds-input>`, `<sgds-textarea>`, `<sgds-select>`, `<s
 - When the field is **invalid** (and `hasFeedback` is set), the error message replaces `hintText`.
 - When the error is **resolved**, `hintText` reappears.
 
-`<sgds-checkbox-group>` and `<sgds-radio-group>` behave differently — `hintText` is rendered in the label row above the options and remains visible at all times. The error message appears separately below the options.
+`<sgds-checkbox-group>`, `<sgds-radio-group>` and `<sgds-tile-group>` behave differently — `hintText` is rendered in the label row above the options and remains visible at all times. The error message appears separately below the options.
 
 ## Activating Feedback Display
 
@@ -71,7 +71,7 @@ Constraint validation runs regardless of `hasFeedback`, but the **visible error 
 | `hasFeedback="style"`| Shows invalid border/colour styling only, no text |
 | `hasFeedback="both"` | Shows both invalid styling and text feedback      |
 
-**Boolean** — `<sgds-textarea>`, `<sgds-select>`, `<sgds-combo-box>`, `<sgds-datepicker>`, `<sgds-radio-group>`, `<sgds-checkbox-group>`, `<sgds-file-upload>`:
+**Boolean** — `<sgds-textarea>`, `<sgds-select>`, `<sgds-combo-box>`, `<sgds-datepicker>`, `<sgds-radio-group>`, `<sgds-checkbox-group>`, `<sgds-tile-group>`, `<sgds-tile>`, `<sgds-file-upload>`:
 
 | Value        | Behaviour                                              |
 | ------------ | ------------------------------------------------------ |
@@ -103,6 +103,8 @@ You can also override the displayed message with `invalidFeedback`:
 | `<sgds-radio-group>`           | `required`                                                    |
 | `<sgds-checkbox-group>`        | `required`                                                    |
 | `<sgds-checkbox>` (standalone) | `required`                                                    |
+| `<sgds-tile-group>`            | `required`                                                    |
+| `<sgds-tile>` (checkbox or radio, standalone) | `required`                                     |
 | `<sgds-file-upload>`           | `required` (file size limit WIP)                              |
 
 ## → Read [references/form-example.md](references/form-example.md)
@@ -121,7 +123,7 @@ Disabling SGDS validation for 3rd-party libraries (Zod, etc.): `noValidate` per 
 4. Use `invalidFeedback` to override the browser's native constraint validation message with a custom string.
 5. Constraint validation and form submission blocking are built-in — do not add extra submit event listeners to replicate this behaviour.
 6. Use `new FormData(event.target)` in the submit handler to read values. For file uploads, read `selectedFiles` directly from the `<sgds-file-upload>` element.
-7. When using custom/3rd-party validation, add `noValidate` on the component (or `novalidate` on the form), then call `element.setInvalid(true/false)` and set `element.invalidFeedback` inside the relevant event listener (`sgds-input` for inputs/textareas, `sgds-change-date` for datepicker, `sgds-change` for select/combo-box/radio-group/checkbox-group/quantity-toggle, `sgds-add-files`/`sgds-remove-file` for file-upload).
-8. All form components (`<sgds-input>`, `<sgds-textarea>`, `<sgds-datepicker>`, `<sgds-combo-box>`, `<sgds-select>`, `<sgds-quantity-toggle>`, `<sgds-radio-group>`, `<sgds-checkbox>`, `<sgds-checkbox-group>`, and `<sgds-file-upload>`) fully support custom validation via `noValidate` + `setInvalid`.
+7. When using custom/3rd-party validation, add `noValidate` on the component (or `novalidate` on the form), then call `element.setInvalid(true/false)` and set `element.invalidFeedback` inside the relevant event listener (`sgds-input` for inputs/textareas, `sgds-change-date` for datepicker, `sgds-change` for select/combo-box/radio-group/checkbox-group/tile-group/quantity-toggle, `sgds-add-files`/`sgds-remove-file` for file-upload).
+8. All form components (`<sgds-input>`, `<sgds-textarea>`, `<sgds-datepicker>`, `<sgds-combo-box>`, `<sgds-select>`, `<sgds-quantity-toggle>`, `<sgds-radio-group>`, `<sgds-checkbox>`, `<sgds-checkbox-group>`, `<sgds-tile-group>`, and `<sgds-file-upload>`) fully support custom validation via `noValidate` + `setInvalid`.
 9. The reset button (`type="reset"`) automatically clears all validity states and values — no extra reset logic is needed.
 10. Disabled components are excluded from constraint validation and will never block form submission.
