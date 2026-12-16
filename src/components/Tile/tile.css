@@ -1,0 +1,118 @@
+.tile {
+  display: flex;
+  gap: var(--sgds-gap-sm);
+  padding: var(--sgds-padding-md);
+  border: var(--sgds-border-width-1) solid var(--sgds-border-color-muted);
+  border-radius: var(--sgds-surface-border-radius);
+  background-color: var(--sgds-surface-default);
+  box-sizing: border-box;
+}
+
+.tile-header {
+  display: flex;
+  gap: var(--sgds-gap-sm);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.tile-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgds-gap-2-xs);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tile-control {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  /* sgds-checkbox and sgds-radio add vertical margin / padding around their input, which misaligns it with the tile content */
+  --checkbox-margin-y: var(--sgds-margin-none);
+  --form-check-padding-y: var(--sgds-padding-none);
+}
+
+/* media-position="start": media | info | control */
+.tile.media-start {
+  flex-direction: row;
+  align-items: center;
+}
+
+.tile.media-start .tile-media {
+  flex: 0 0 auto;
+}
+
+/* media-position="top": (media | control) over info */
+.tile.media-top {
+  flex-direction: column;
+}
+
+.tile.media-top .tile-header {
+  width: 100%;
+}
+
+/* hide empty media wrappers so they don't create extra gaps */
+.tile-media:not(.has-media) {
+  display: none;
+}
+
+/* Title typography is fixed: !important prevents consumers from overriding it */
+.tile-title,
+slot[name="title"]::slotted(*) {
+  color: var(--sgds-color-default);
+  font-family: var(--sgds-font-family-subtitle) !important;
+  font-size: var(--sgds-font-size-subtitle-sm) !important;
+  font-weight: var(--sgds-font-weight-semibold) !important;
+  line-height: var(--sgds-line-height-2-xs) !important;
+  margin: var(--sgds-margin-none) !important;
+}
+
+/* Description typography is fixed: !important prevents consumers from overriding it. Set on the slot so bare text nodes inherit it, and on slotted elements */
+slot:not([name]),
+slot:not([name])::slotted(*) {
+  font-family: var(--sgds-font-family-label) !important;
+  font-size: var(--sgds-font-size-label-sm) !important;
+  line-height: var(--sgds-line-height-2-xs) !important;
+  color: var(--sgds-color-subtle) !important;
+}
+
+/* Hover. Only enabled tiles. The border grows by 1px per side, so take it from the padding to avoid shifting the layout */
+:host(:not([disabled])) .tile:hover {
+  border-width: var(--sgds-border-width-2);
+  border-color: var(--sgds-border-color-emphasis);
+  background-color: var(--sgds-surface-raised);
+  padding: calc(var(--sgds-padding-md) - (var(--sgds-border-width-2) - var(--sgds-border-width-1)));
+}
+
+/* The tile is the focusable element, the form element inside is display only */
+.tile:focus-visible {
+  outline: var(--sgds-outline-focus);
+  outline-offset: var(--sgds-outline-offset-focus);
+}
+
+/* Every tile is clickable anywhere, as an action tile or a selection tile */
+:host(:not([disabled])) .tile {
+  cursor: pointer;
+}
+
+.tile.is-invalid {
+  border-width: var(--sgds-border-width-2);
+  border-color: var(--sgds-form-danger-border-color-default);
+  /* the border grows by 1px per side, so take it from the padding to avoid shifting the layout */
+  padding: calc(var(--sgds-padding-md) - (var(--sgds-border-width-2) - var(--sgds-border-width-1)));
+}
+
+:host(:not([disabled])) .tile.is-invalid:hover {
+  border-color: var(--sgds-form-danger-border-color-default);
+}
+
+/* Disabled */
+:host([disabled]) {
+  opacity: var(--sgds-opacity-40);
+  /* the cursor is shown by the host, while the tile inside ignores pointer events so nothing in it is interactive */
+  cursor: not-allowed;
+}
+
+:host([disabled]) .tile {
+  pointer-events: none;
+}
