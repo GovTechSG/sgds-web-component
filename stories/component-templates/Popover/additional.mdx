@@ -1,0 +1,33 @@
+## Placement
+
+Change `placement` of popover relative to its trigger element.
+
+- `placement="top"`: Above the trigger
+- `placement="bottom"`: Below the trigger (default)
+- `placement="left"`: To the left of the trigger
+- `placement="right"`: To the right of the trigger
+
+<Canvas of={PopoverStories.Placement}>
+  <Story of={PopoverStories.Placement} />
+</Canvas>
+
+## Trigger
+
+Change `trigger` to control how the popover is invoked.
+
+- `trigger="click"`: Opens on click (default)
+- `trigger="hover"`: Opens on mouse enter
+- `trigger="focus"`: Opens on focus
+- `trigger="hover focus"`: Opens on hover or focus
+
+<Canvas of={PopoverStories.Trigger}>
+  <Story of={PopoverStories.Trigger} />
+</Canvas>
+
+## With Footer
+
+Use the `footer` slot to add action buttons to the popover.
+
+<Canvas of={PopoverStories.WithFooter}>
+  <Story of={PopoverStories.WithFooter} />
+</Canvas>

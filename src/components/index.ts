@@ -43,6 +43,7 @@ export * from "./Masthead/sgds-masthead";
 export * from "./Modal/sgds-modal";
 export * from "./OverflowMenu/sgds-overflow-menu";
 export * from "./Pagination/sgds-pagination";
+export * from "./Popover/sgds-popover";
 export * from "./ProgressBar/sgds-progress-bar";
 export * from "./QuantityToggle/sgds-quantity-toggle";
 export * from "./Radio/sgds-radio";

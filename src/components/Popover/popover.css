@@ -1,0 +1,86 @@
+:host {
+  display: contents;
+}
+
+.popover-placeholder {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.popover {
+  background-color: var(--sgds-surface-default);
+  border-radius: var(--sgds-overlay-border-radius);
+  max-width: var(--sgds-dimension-400);
+  max-height: var(--sgds-dimension-400);
+  box-shadow: var(--sgds-elevation-surface-3);
+  z-index: var(--sgds-z-index-overlay);
+  position: relative;
+}
+
+.popover sgds-close-button {
+  position: absolute;
+  top: var(--sgds-padding-md);
+  right: var(--sgds-padding-md);
+  z-index: 1;
+}
+
+.popover-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgds-gap-md);
+  padding: var(--sgds-padding-md);
+  overflow-y: auto;
+  max-height: var(--sgds-dimension-400);
+}
+
+.popover-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgds-gap-2-xs);
+}
+
+.popover-header slot[name="title"] {
+  font-size: var(--sgds-font-size-subtitle-sm);
+  font-weight: var(--sgds-font-weight-semibold);
+  line-height: var(--sgds-line-height-2-xs);
+  letter-spacing: var(--sgds-letter-spacing-normal);
+  color: var(--sgds-body-color-default);
+}
+
+.popover-header slot[name="description"] {
+  font-size: var(--sgds-font-size-label-sm);
+  font-weight: var(--sgds-font-weight-regular);
+  line-height: var(--sgds-line-height-2-xs);
+  letter-spacing: var(--sgds-letter-spacing-normal);
+  color: var(--sgds-body-color-subtle);
+}
+
+.popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgds-gap-2-xs);
+  font-size: var(--sgds-font-size-body-sm);
+  font-weight: var(--sgds-font-weight-regular);
+  line-height: var(--sgds-line-height-2-xs);
+  letter-spacing: var(--sgds-letter-spacing-normal);
+  color: var(--sgds-body-color-subtle);
+}
+
+.popover-body ::slotted(*) {
+  font-size: var(--sgds-font-size-body-sm) !important;
+  font-weight: var(--sgds-font-weight-regular) !important;
+  line-height: var(--sgds-line-height-2-xs) !important;
+  letter-spacing: var(--sgds-letter-spacing-normal) !important;
+  margin: var(--sgds-margin-none) !important;
+}
+
+.popover-body[hidden],
+.popover-footer[hidden] {
+  display: none;
+}
+
+.popover-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sgds-gap-2-xs);
+}

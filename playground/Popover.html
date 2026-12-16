@@ -1,0 +1,109 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height" />
+    <script type="module" src="../src/index.ts"></script>
+    <link href="../src/themes/day.css" rel="stylesheet" type="text/css" />
+    <link href="../src/themes/night.css" rel="stylesheet" type="text/css" />
+    <link href="../src/css/sgds.css" rel="stylesheet" type="text/css" />
+    <link href="css/override.css" rel="stylesheet" type="text/css" />
+    <style>
+      .container {
+        max-width: 800px;
+        margin: 36px auto;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+      .popover-row {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div>
+        <h2>Default (click trigger)</h2>
+        <sgds-popover>
+          <sgds-button slot="trigger">Open Popover</sgds-button>
+          <span slot="title">Popover Title</span>
+          <span slot="description">This is a short description of the popover.</span>
+          <p>This is the popover body with <strong>rich HTML</strong> support.</p>
+          <div slot="footer">
+            <sgds-button size="sm" tone="neutral">Action</sgds-button>
+          </div>
+        </sgds-popover>
+      </div>
+
+      <div>
+        <h2>Placements</h2>
+        <div class="popover-row">
+          <sgds-popover placement="top">
+            <sgds-button slot="trigger">Top</sgds-button>
+            <span slot="title">Top Popover</span>
+            <span slot="description">Popover placed on top.</span>
+          </sgds-popover>
+
+          <sgds-popover placement="bottom">
+            <sgds-button slot="trigger">Bottom</sgds-button>
+            <span slot="title">Bottom Popover</span>
+            <span slot="description">Popover placed on bottom.</span>
+          </sgds-popover>
+
+          <sgds-popover placement="left">
+            <sgds-button slot="trigger">Left</sgds-button>
+            <span slot="title">Left Popover</span>
+            <span slot="description">Popover placed on left.</span>
+          </sgds-popover>
+
+          <sgds-popover placement="right">
+            <sgds-button slot="trigger">Right</sgds-button>
+            <span slot="title">Right Popover</span>
+            <span slot="description">Popover placed on right.</span>
+          </sgds-popover>
+        </div>
+      </div>
+
+      <div>
+        <h2>With Footer Actions</h2>
+        <sgds-popover>
+          <sgds-button slot="trigger">With Footer</sgds-button>
+          <span slot="title">Confirm Action</span>
+          <span slot="description">Are you sure you want to proceed with this action?</span>
+          <div slot="footer" style="display: flex; gap: 8px;">
+            <sgds-button size="sm" variant="outline" tone="neutral">Cancel</sgds-button>
+            <sgds-button size="sm" tone="neutral">Confirm</sgds-button>
+          </div>
+        </sgds-popover>
+      </div>
+
+      <div>
+        <h2>Hover Trigger</h2>
+        <sgds-popover trigger="hover">
+          <sgds-button slot="trigger">Hover me</sgds-button>
+          <span slot="title">Hover Popover</span>
+          <span slot="description">This popover opens on hover.</span>
+        </sgds-popover>
+      </div>
+
+      <div>
+        <h2>Scrollable (long body content)</h2>
+        <sgds-popover>
+          <sgds-button slot="trigger">Long Content</sgds-button>
+          <span slot="title">Scrollable Popover</span>
+          <span slot="description">The body below scrolls when it overflows.</span>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+          <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.</p>
+          <div slot="footer">
+            <sgds-button size="sm" tone="neutral">Done</sgds-button>
+          </div>
+        </sgds-popover>
+      </div>
+    </div>
+  </body>
+</html>
