@@ -329,24 +329,39 @@ class Alert extends LitElement {
 
 ### Naming CSS custom variables
 
-1. Follow the naming convention from Bootstrap 5.1 `--componentname-subcomponentname-element-state-properties`.
+#### Internal CSS custom properties
 
-Example with kebab case for properties with 2 or more words
+Internal properties are implementation details not intended for consumers. They do **not** carry the `--sgds-` prefix and follow the Bootstrap 5.1 pattern `--componentname-subcomponentname-element-state-properties`.
 
 ```css
   --sidenav-item-btn-border-left-width;
-```
-
-Example with element state
-
-```css
   --sidenav-item-btn-hover-color;
   --sidenav-item-btn-active-bg;
 ```
 
-2. use of shortform for long words
-- background --> bg
-- button --> btn
+Use shortforms for long words:
+- background → bg
+- button → btn
+
+Internal properties must **not** be documented with `@cssproperty` in JSDoc.
+
+#### Component-specific CSS custom properties (public)
+
+Properties intended for consumer overrides **must** use the `--sgds-<component>-*` prefix. Only these properties should be documented with `@cssproperty` in JSDoc, which generates the CSS Custom Properties table in Storybook.
+
+```css
+:host {
+  --sgds-system-banner-max-width: var(--sgds-dimension-872);
+}
+```
+
+```typescript
+/**
+ * @cssproperty --sgds-system-banner-max-width - Sets the max-width of the message text. Defaults to `var(--sgds-dimension-872)`. Set to `none` to remove the constraint
+ */
+export class SgdsSystemBanner extends SgdsElement {}
+```
+
 ---
 
 ---

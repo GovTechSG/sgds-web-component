@@ -2,7 +2,23 @@
 
 `<sgds-system-banner>` displays one or more `<sgds-system-banner-item>` messages that cycle automatically every 5 seconds. Use it for site-wide announcements, planned maintenance notices, or system status updates. It sits below `<sgds-masthead>` and above `<sgds-mainnav>`.
 
-No CSS styling modifications — custom properties and CSS parts are not exposed on this component.
+## Styling
+
+Set CSS custom properties on `<sgds-system-banner>`; all child `<sgds-system-banner-item>` elements follow.
+
+| Custom property | Default | Purpose |
+|---|---|---|
+| `--sgds-system-banner-max-width` | `var(--sgds-dimension-872)` | Max width of each item's message text. Set to `none` to remove the constraint |
+
+```css
+sgds-system-banner {
+  --sgds-system-banner-max-width: var(--sgds-dimension-640); /* or: none */
+}
+```
+
+The max width keeps long messages at a readable line length. Avoid overriding it or setting `none` unless the user explicitly asks to.
+
+No CSS parts are exposed.
 
 ## Usage Guideline
 
