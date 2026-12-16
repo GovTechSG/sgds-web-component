@@ -1,0 +1,34 @@
+## Variants
+
+A tile has two behaviours, chosen by the `variant` prop.
+
+- **Action** (`none`, default): the tile acts as a button. It is focusable and emits `sgds-click` when clicked, or activated with Enter or Space, so listen to it to run your action. It has no form element and does not take part in forms.
+- **Selection** (`checkbox`, `radio` or `switch`): the tile shows that form element on the right. Clicking anywhere on the tile, or pressing Enter or Space, toggles it. The tile is a form control. It submits its `value` and emits `sgds-change`.
+
+<Canvas of={TileStories.Variants}>
+  <Story of={TileStories.Variants} />
+</Canvas>
+
+## Media position
+
+`mediaPosition` sets the layout of the tile. With `start` (default) the media sits on the left of the information. With `top`, the media sits above the information, and the form element stays on the right of the media.
+
+<Canvas of={TileStories.MediaPosition}>
+  <Story of={TileStories.MediaPosition} />
+</Canvas>
+
+## Disabled
+
+A disabled tile is dimmed, shows a `not-allowed` cursor, is not focusable and emits no `sgds-click`. `disabled` is also passed to the form element inside.
+
+<Canvas of={TileStories.Disabled}>
+  <Story of={TileStories.Disabled} />
+</Canvas>
+
+## Validation
+
+A tile with a form variant is a form control. When checked it submits its `value` (default `"on"`) under its `name`. `required` means the tile must be checked. Add `hasFeedback` to show the invalid style, a 2px red border. The tile has no invalid text.
+
+<Canvas of={TileStories.Validation}>
+  <Story of={TileStories.Validation} />
+</Canvas>
