@@ -2,16 +2,7 @@ import { html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 
 const ExtendedTemplate = args => html`
-  <sgds-footer
-    contactHref="https://form.gov.sg/"
-    feedbackHref="https://form.gov.sg/"
-    faqHref="https://form.gov.sg/"
-    privacyHref="https://www.designsystem.tech.gov.sg/privacy/"
-    termsOfUseHref="https://www.designsystem.tech.gov.sg/terms-of-use/"
-    sitemapHref="#"
-    tone=${ifDefined(args.tone)}
-    layout=${ifDefined(args.layout)}
-  >
+  <sgds-footer tone=${ifDefined(args.tone)} layout=${ifDefined(args.layout)}>
     <h3 slot="title">Name of portal/digital service</h3>
     <span slot="description">Description of portal/digital service</span>
     <sgds-footer-item slot="items">
@@ -50,6 +41,13 @@ const ExtendedTemplate = args => html`
       <sgds-link><a href="#">Forms and Templates</a></sgds-link>
       <sgds-link><a href="#">Guides</a></sgds-link>
     </sgds-footer-item>
+    <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+    <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+    <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
+    <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
+    <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+    <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Privacy Statement</a></sgds-link>
+    <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Terms of Use</a></sgds-link>
     <a slot="social-media" href="https://www.facebook.com">
       <sgds-icon name="facebook"></sgds-icon>
     </a>

@@ -30,27 +30,39 @@ export class SgdsFooter extends SgdsElement {
   @property({ type: String })
   copyrightLiner = "Government of Singapore";
 
-  /**	href link for contacts */
+  /** href link for contacts
+   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   */
   @property({ type: String })
   contactHref = "#";
 
-  /**	href link for feedback */
+  /** href link for feedback
+   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   */
   @property({ type: String })
   feedbackHref = "#";
 
-  /**	href link for faq (optional) */
+  /** href link for faq (optional)
+   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   */
   @property({ type: String })
   faqHref = "";
 
-  /**	href link for sitemap (optional) */
+  /** href link for sitemap (optional)
+   * @deprecated since v3.34.0 — use the `mandatory` slot instead.
+   */
   @property({ type: String })
   sitemapHref = "";
 
-  /**	href link for privacy statement */
+  /** href link for privacy statement
+   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   */
   @property({ type: String })
   privacyHref = "#";
 
-  /**	href link for terms of use */
+  /** href link for terms of use
+   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   */
   @property({ type: String })
   termsOfUseHref = "#";
 
@@ -81,12 +93,28 @@ export class SgdsFooter extends SgdsElement {
     });
   }
 
+  private _handleMandatorySlotChange(e: Event) {
+    this._applyMandatoryLinkProps((e.target as HTMLSlotElement).assignedElements());
+  }
+
+  /** Styles slotted mandatory links like the built-in ones and keeps the parent `<ul>`'s list semantics. */
+  private _applyMandatoryLinkProps(elements: Element[]) {
+    elements.forEach(el => {
+      if (!(el instanceof SgdsLink)) return;
+      el.size = "sm";
+      el.tone = this._linkTone;
+      if (!el.hasAttribute("role")) el.setAttribute("role", "listitem");
+    });
+  }
+
   @watch("tone", { waitUntilFirstUpdate: true })
   _handleToneChange() {
     const itemsSlot = this.shadowRoot?.querySelector('slot[name="items"]') as HTMLSlotElement | null;
     itemsSlot?.assignedElements().forEach(el => {
       (el as SgdsFooterItem).tone = this.tone;
     });
+    const mandatorySlot = this.shadowRoot?.querySelector('slot[name="mandatory"]') as HTMLSlotElement | null;
+    this._applyMandatoryLinkProps(mandatorySlot?.assignedElements() ?? []);
   }
 
   updated() {
@@ -134,47 +162,49 @@ export class SgdsFooter extends SgdsElement {
         >
           <div class="footer-mandatory-links">
             <ul>
-              <li>
-                <sgds-link size="sm" tone=${this._linkTone}
-                  ><a href=${sanitizeHref(this.contactHref) ?? "#"}>Contact</a></sgds-link
-                >
-              </li>
-              <li>
-                <sgds-link size="sm" tone=${this._linkTone}
-                  ><a href=${sanitizeHref(this.feedbackHref) ?? "#"}>Feedback</a></sgds-link
-                >
-              </li>
-              ${this.faqHref
-                ? html`<li>
-                    <sgds-link size="sm" tone=${this._linkTone}
-                      ><a href=${sanitizeHref(this.faqHref) ?? ""}>FAQ</a></sgds-link
-                    >
-                  </li>`
-                : nothing}
-              ${this.sitemapHref
-                ? html`<li>
-                    <sgds-link size="sm" tone=${this._linkTone}
-                      ><a href=${sanitizeHref(this.sitemapHref) ?? ""}>Sitemap</a></sgds-link
-                    >
-                  </li>`
-                : nothing}
-              <li>
-                <sgds-link size="sm" tone=${this._linkTone}>
-                  <a href="https://tech.gov.sg/report_vulnerability" target="_blank" rel="noopener noreferrer">
-                    Report Vulnerability
-                  </a>
-                </sgds-link>
-              </li>
-              <li>
-                <sgds-link size="sm" tone=${this._linkTone}
-                  ><a href=${sanitizeHref(this.privacyHref) ?? "#"}>Privacy Statement</a></sgds-link
-                >
-              </li>
-              <li>
-                <sgds-link size="sm" tone=${this._linkTone}
-                  ><a href=${sanitizeHref(this.termsOfUseHref) ?? "#"}>Terms of Use</a></sgds-link
-                >
-              </li>
+              <slot name="mandatory" @slotchange=${this._handleMandatorySlotChange}>
+                <li>
+                  <sgds-link size="sm" tone=${this._linkTone}
+                    ><a href=${sanitizeHref(this.contactHref) ?? "#"}>Contact</a></sgds-link
+                  >
+                </li>
+                <li>
+                  <sgds-link size="sm" tone=${this._linkTone}
+                    ><a href=${sanitizeHref(this.feedbackHref) ?? "#"}>Feedback</a></sgds-link
+                  >
+                </li>
+                ${this.faqHref
+                  ? html`<li>
+                      <sgds-link size="sm" tone=${this._linkTone}
+                        ><a href=${sanitizeHref(this.faqHref) ?? ""}>FAQ</a></sgds-link
+                      >
+                    </li>`
+                  : nothing}
+                ${this.sitemapHref
+                  ? html`<li>
+                      <sgds-link size="sm" tone=${this._linkTone}
+                        ><a href=${sanitizeHref(this.sitemapHref) ?? ""}>Sitemap</a></sgds-link
+                      >
+                    </li>`
+                  : nothing}
+                <li>
+                  <sgds-link size="sm" tone=${this._linkTone}>
+                    <a href="https://tech.gov.sg/report_vulnerability" target="_blank" rel="noopener noreferrer">
+                      Report Vulnerability
+                    </a>
+                  </sgds-link>
+                </li>
+                <li>
+                  <sgds-link size="sm" tone=${this._linkTone}
+                    ><a href=${sanitizeHref(this.privacyHref) ?? "#"}>Privacy Statement</a></sgds-link
+                  >
+                </li>
+                <li>
+                  <sgds-link size="sm" tone=${this._linkTone}
+                    ><a href=${sanitizeHref(this.termsOfUseHref) ?? "#"}>Terms of Use</a></sgds-link
+                  >
+                </li>
+              </slot>
             </ul>
             <div class="footer-copyrights">© ${new Date().getFullYear()}, ${this.copyrightLiner}</div>
           </div>

@@ -142,7 +142,15 @@ const Template = () => html`
         <div class="sgds-container sgds:py-layout-md sgds:flex sgds:flex-col sgds:flex-1">
           <div class="content-placeholder sgds:border sgds:border-muted sgds:flex-1"></div>
         </div>
-        <sgds-footer tone="neutral"></sgds-footer>
+        <sgds-footer tone="neutral">
+          <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Privacy Statement</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Terms of Use</a></sgds-link>
+        </sgds-footer>
       </div>
     </div>
   </div>

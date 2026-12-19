@@ -4,27 +4,23 @@ import { ifDefined } from "lit/directives/if-defined.js";
 export const Template = args => {
   return html`
     <sgds-footer
-      lastUpdatedDate=${ifDefined(args.lastUpdatedDate)}
-      contactHref=${ifDefined(args.contactHref)}
-      feedbackHref=${ifDefined(args.feedbackHref)}
-      faqHref=${ifDefined(args.faqHref)}
-      privacyHref=${ifDefined(args.privacyHref)}
-      termsOfUseHref=${ifDefined(args.termsOfUseHref)}
-      copyrightLiner=${ifDefined(args.copyrightLiner)}
-      sitemapHref=${ifDefined(args.sitemapHref)}
-      tone=${ifDefined(args.tone)}
+      copyrightLiner=${ifDefined(args.copyrightLiner)} 
+      tone=${ifDefined(args.tone)} 
       layout=${ifDefined(args.layout)}
-    ></sgds-footer>
+      lastUpdatedDate=${ifDefined(args.lastUpdatedDate)}
+    >
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Privacy Statement</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Terms of Use</a></sgds-link>
+    </sgds-footer>
   `;
 };
 
-export const args = {
-  contactHref: "https://form.gov.sg/",
-  feedbackHref: "https://form.gov.sg/",
-  faqHref: "https://form.gov.sg/",
-  privacyHref: "https://www.designsystem.tech.gov.sg/privacy/",
-  termsOfUseHref: "https://www.designsystem.tech.gov.sg/terms-of-use/"
-};
+export const args = {};
 
 export const parameters = {
   layout: "fullscreen"

@@ -100,7 +100,15 @@ const Template = () => html`
             ></aside>
           </div>
         </div>
-        <sgds-footer tone="neutral" layout="sidebar"></sgds-footer>
+        <sgds-footer tone="neutral" layout="sidebar">
+          <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Privacy Statement</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Terms of Use</a></sgds-link>
+        </sgds-footer>
       </div>
     </div>
   </div>
