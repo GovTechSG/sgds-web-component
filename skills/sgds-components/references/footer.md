@@ -1,6 +1,6 @@
 # SGDS Footer Component Skill
 
-`<sgds-footer>` is the standard footer for Singapore Government digital services. It renders a structured footer with a bottom bar of mandatory links (Contact Us, Feedback, Report Vulnerability, Privacy Statement, Terms of Use), passed in through the `mandatory` slot, and supports optional site columns via `<sgds-footer-item>`.
+`<sgds-footer>` is the standard footer for Singapore Government digital services. It renders a structured footer with a bottom bar of mandatory links (Contact, Feedback, Report Vulnerability, Privacy Statement, Terms of Use), passed in through the `mandatory` slot, and supports optional site columns via `<sgds-footer-item>`.
 
 No CSS styling modifications — custom properties and CSS parts are not exposed on this component.
 
@@ -9,7 +9,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 ### When to use
 
 - On every Singapore Government digital service page as the mandatory site footer.
-- When the site requires the standard key links (Contact Us, Feedback, Report Vulnerability, Privacy Statement, Terms of Use).
+- When the site requires the standard key links (Contact, Feedback, Report Vulnerability, Privacy Statement, Terms of Use).
 - When the footer needs to include navigational site columns grouped by topic (e.g. Guides, Resources, About).
 - When a portal description and brand heading above the footer columns is needed.
 
@@ -36,7 +36,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 **`description` slot** — a single short paragraph describing the portal's purpose.
 
-**`mandatory` slot** — one `<sgds-link slot="mandatory"><a href="...">Label</a></sgds-link>` per key link, in this order: Contact Us, Feedback, Report Vulnerability, Privacy Statement, Terms of Use. Add FAQ or Sitemap the same way only when those pages exist. Do not set `size` or `tone` on these links; the footer sets them.
+**`mandatory` slot** — one `<sgds-link slot="mandatory"><a href="...">Label</a></sgds-link>` per key link, in this order: Contact, Feedback, Report Vulnerability, Privacy Statement, Terms of Use. Add FAQ or Sitemap the same way only when those pages exist. Do not set `size` or `tone` on these links; the footer sets them.
 
 **`items` slot** — one `<sgds-footer-item slot="items">` per column. Inside each `<sgds-footer-item>`:
 - `title` slot: the column heading (e.g. `<div slot="title">Guides</div>`)
@@ -50,7 +50,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 ## Advanced Considerations
 
-- **Key links are mandatory**: Contact Us, Feedback, Report Vulnerability, Privacy Statement and Terms of Use must always point to the correct pages. Singapore Government standards require these links on every website footer. Report Vulnerability points to `https://www.tech.gov.sg/report-vulnerability/` and opens in a new tab.
+- **Key links are mandatory**: Contact, Feedback, Report Vulnerability, Privacy Statement and Terms of Use must always point to the correct pages. Singapore Government standards require these links on every website footer. Report Vulnerability points to `https://www.tech.gov.sg/report-vulnerability/` and opens in a new tab.
 - **FAQ and Sitemap are optional**: add them as extra `<sgds-link slot="mandatory">` elements only when the pages exist.
 - **`*Href` props are deprecated (since v3.34.0)**: `contactHref`, `feedbackHref`, `faqHref`, `sitemapHref`, `privacyHref` and `termsOfUseHref` still work but are ignored once the `mandatory` slot has content. Do not use them in new code.
 - ***(default)* slot overrides `items`**: placing content in the *(default)* slot replaces the auto-formatted `items` grid — do not mix both; use `items` slot for standard column layouts.
@@ -83,7 +83,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 ```html
 <!-- Minimal footer with just the mandatory links -->
 <sgds-footer>
-  <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+  <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
   <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
   <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
   <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
@@ -94,7 +94,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 <!-- Neutral tone footer for sidebar layouts -->
 <sgds-footer tone="neutral" layout="sidebar">
-  <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+  <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
   <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
   <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
   <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
@@ -121,7 +121,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
     <sgds-link><a href="/resources/templates" target="_blank">Templates</a></sgds-link>
   </sgds-footer-item>
 
-  <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+  <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
   <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
   <sgds-link slot="mandatory"><a href="/faq">FAQ</a></sgds-link>
   <sgds-link slot="mandatory"><a href="/sitemap">Sitemap</a></sgds-link>
@@ -173,7 +173,7 @@ None.
 ---
 
 **For AI agents**:
-1. Always pass the five key links (Contact Us, Feedback, Report Vulnerability, Privacy Statement, Terms of Use) as `<sgds-link slot="mandatory">` elements with real URLs. Never use the deprecated `*Href` props.
+1. Always pass the five key links (Contact, Feedback, Report Vulnerability, Privacy Statement, Terms of Use) as `<sgds-link slot="mandatory">` elements with real URLs. Never use the deprecated `*Href` props.
 2. Use `<sgds-footer-item slot="items">` for each column; place `<sgds-link>` elements inside for navigation links.
 3. The *(default)* slot replaces the entire `items` layout — use only when custom column styling is required.
 4. `copyrightLiner` defaults to `"Government of Singapore"` — override only for statutory boards with different copyright entities.

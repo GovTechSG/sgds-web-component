@@ -8,7 +8,7 @@ describe("Footer a11y", () => {
       <sgds-footer>
         <h2 slot="title">Portal Name</h2>
         <p slot="description">Brief description of the portal</p>
-        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
         <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
         <sgds-link slot="mandatory"
           ><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link
@@ -25,7 +25,7 @@ describe("Footer a11y", () => {
       <sgds-footer tone="neutral">
         <h2 slot="title">Portal Name</h2>
         <p slot="description">Brief description of the portal</p>
-        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
         <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
         <sgds-link slot="mandatory"
           ><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link

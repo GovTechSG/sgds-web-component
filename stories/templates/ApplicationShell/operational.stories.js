@@ -143,7 +143,7 @@ const Template = () => html`
           <div class="content-placeholder sgds:border sgds:border-muted sgds:flex-1"></div>
         </div>
         <sgds-footer tone="neutral">
-          <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact Us</a></sgds-link>
+          <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
           <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
           <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
           <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
