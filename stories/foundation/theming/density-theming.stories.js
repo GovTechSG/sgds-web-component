@@ -349,7 +349,7 @@ export const Density = {
         </h5>
       `)}
 
-      <sgds-footer contactHref="#" feedbackHref="#" privacyHref="#" termsOfUseHref="#">
+      <sgds-footer>
         <span slot="title">Footer Title</span>
         <span slot="description">A brief description of the site or service.</span>
         <sgds-footer-item slot="items">
@@ -362,6 +362,17 @@ export const Density = {
           <sgds-link><a href="#">Link 3</a></sgds-link>
           <sgds-link><a href="#">Link 4</a></sgds-link>
         </sgds-footer-item>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
+        <sgds-link slot="mandatory"
+          ><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link
+        >
+        <sgds-link slot="mandatory"
+          ><a href="https://www.designsystem.tech.gov.sg/privacy/">Privacy Statement</a></sgds-link
+        >
+        <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Terms of Use</a></sgds-link>
       </sgds-footer>
     `;
   },

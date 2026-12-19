@@ -32,14 +32,42 @@
     </div>
 
     <h3>tone="fixed-dark" (default)</h3>
-    <sgds-footer>
+    <sgds-footer id="slotted-dark">
+      <h3 slot="title">Site title</h3>
+      <span slot="description">Site description</span>
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Privacy Statement</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Terms of Use</a></sgds-link>
+    </sgds-footer>
+    <br/>
+
+    <h3>Deprecated *Href props (backward compatibility) — should look identical to the footer above</h3>
+    <sgds-footer id="legacy-dark">
       <h3 slot="title">Site title</h3>
       <span slot="description">Site description</span>
     </sgds-footer>
     <br/>
 
     <h3>tone="neutral"</h3>
-    <sgds-footer tone="neutral">
+    <sgds-footer id="slotted-neutral" tone="neutral">
+      <h3 slot="title">Site title</h3>
+      <span slot="description">Site description</span>
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Privacy Statement</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Terms of Use</a></sgds-link>
+    </sgds-footer>
+    <br/>
+
+    <h3>tone="neutral" with deprecated *Href props (backward compatibility) — should look identical to the footer above</h3>
+    <sgds-footer id="legacy-neutral" tone="neutral">
       <h3 slot="title">Site title</h3>
       <span slot="description">Site description</span>
     </sgds-footer>
@@ -49,6 +77,11 @@
     <sgds-footer tone="neutral">
       <h3 slot="title">Name of portal/digital service</h3>
       <span slot="description">Description of portal/digital service</span>
+      <sgds-link slot="mandatory"><a href="#">Contact</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="#">Feedback</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="#">Privacy Statement</a></sgds-link>
+      <sgds-link slot="mandatory"><a href="#">Terms of Use</a></sgds-link>
       <sgds-footer-item slot="items">
         <div slot="title">Application Guidelines</div>
         <sgds-link><a href="#">Lorem Ipsum One</a></sgds-link>
@@ -71,9 +104,16 @@
 
     <h3>tone="fixed-dark" (default) with items</h3>
 
-    <sgds-footer contacthref="https://form.gov.sg/" feedbackhref="https://form.gov.sg/" faqhref="https://form.gov.sg/" privacyhref="https://www.designsystem.tech.gov.sg/privacy/" termsofusehref="https://www.designsystem.tech.gov.sg/terms-of-use/">
+    <sgds-footer>
         <h3 slot="title">Name of portal/digital service</h3>
         <span slot="description">Description of portal/digital service</span>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">FAQ</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="#">Sitemap</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Privacy Statement</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://www.designsystem.tech.gov.sg/privacy/">Terms of Use</a></sgds-link>
         <sgds-footer-item slot="items">
           <div slot="title">Application Guidelines</div>
           <sgds-link><a href="/application-guidelines/lorem-ipsum-one/second-level-a/">hello world</a></sgds-link>
