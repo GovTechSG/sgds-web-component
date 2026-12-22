@@ -1,3 +1,23 @@
+## v3.34.0 (2026-12-16)
+
+### Feat
+
+- **SystemBanner**: add --sgds-system-banner-max-width css custom property [skip-cd] [run-chromatic] (#996)
+- **tokens**: deprecate --sgds-mainnav-* in favour of --sgds-header-* [skip-cd] (#999)
+- **SgdsElement**: scoped dependencies to the element via scoped element registry  [skip-cd] (#995)
+- **OtpInput**: add one-time verification code input [skip-cd][run-chromatic] (#912)
+- **Avatar, AvatarGroup**: add sgds-avatar and sgds-avatar-group components (#958)[run-chromatic][skip-cd]
+- **StatusDot**: add new sgds-status-dot component[skip-cd][run-chromatic] (#961)
+
+### Fix
+
+- **Masthead**: add inert to collapsed content for accessibility (#997)[skip-cd]
+- **MainnavItem**: add hover colour and make the full clickable area work [run-chromatic][skip-cd] (#994)
+- **Link**: external link icon alignment [skip-cd][run-chromatic] (#992)
+- **SystemBanner**: replace hardcoded right offset with padding token for small screens [skip-cd][run-chromatic] (#963)
+- **SystemBanner**: layout shift issue fix for the multiple system banner items [skip-cd][run-chromatic] (#960)
+- **ci**: use pull_request_target for PR labeler to support fork PRs [skip-cd] (#962)
+
 ## v3.33.0 (2026-11-30)
 
 ### Feat

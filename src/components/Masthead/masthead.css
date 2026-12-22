@@ -164,7 +164,7 @@ a.trusted-websites-link:hover {
 
 a.trusted-websites-link:focus-visible,
 .sgds-masthead-button:focus-visible {
-  outline: var(--sgds-outline-focus, 2px solid #60aaf4);
+  outline: 2px solid #60aaf4;
 }
 
 @media screen and (min-width: 768px) {
