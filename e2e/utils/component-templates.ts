@@ -358,12 +358,13 @@ const htmlOverrides: Record<string, HtmlOverrideFn> = {
         </sgds-appnav-profile>
       </sgds-appnav>`,
 
-  "sgds-footer": () => `<sgds-footer
-        contact-href="https://form.gov.sg/"
-        feedback-href="https://form.gov.sg/"
-        privacy-href="/privacy"
-        terms-of-use-href="/terms"
-      ></sgds-footer>`,
+  "sgds-footer": () => `<sgds-footer>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Contact</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="/privacy">Privacy Statement</a></sgds-link>
+        <sgds-link slot="mandatory"><a href="/terms">Terms of Use</a></sgds-link>
+      </sgds-footer>`,
 
   "sgds-table": () => `<sgds-table header-background table-border>
         <sgds-table-row>
@@ -569,13 +570,14 @@ const jsxOverrides: Record<string, JsxOverrideFn> = {
   }),
 
   "sgds-footer": () => ({
-    imports: ["SgdsFooter"],
-    jsx: `      <SgdsFooter
-        contactHref="https://form.gov.sg/"
-        feedbackHref="https://form.gov.sg/"
-        privacyHref="/privacy"
-        termsOfUseHref="/terms"
-      ></SgdsFooter>`,
+    imports: ["SgdsFooter", "SgdsLink"],
+    jsx: `      <SgdsFooter>
+        <SgdsLink slot="mandatory"><a href="https://form.gov.sg/">Contact</a></SgdsLink>
+        <SgdsLink slot="mandatory"><a href="https://form.gov.sg/">Feedback</a></SgdsLink>
+        <SgdsLink slot="mandatory"><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></SgdsLink>
+        <SgdsLink slot="mandatory"><a href="/privacy">Privacy Statement</a></SgdsLink>
+        <SgdsLink slot="mandatory"><a href="/terms">Terms of Use</a></SgdsLink>
+      </SgdsFooter>`,
   }),
 
   "sgds-table": () => ({
