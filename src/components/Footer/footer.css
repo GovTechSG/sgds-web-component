@@ -66,11 +66,6 @@ slot:not([name])::slotted(*) {
   gap: var(--sgds-gap-sm);
 }
 
-.footer-mandatory slot[name="mandatory"]::slotted(*) {
-  min-height: var(--sgds-line-height-xs);
-  align-items: flex-end;
-}
-
 .footer-copyrights {
   color: var(--sgds-color-fixed-light);
   font-size: var(--sgds-font-size-label-sm);
