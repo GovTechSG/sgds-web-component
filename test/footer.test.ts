@@ -22,19 +22,15 @@ describe("footer", () => {
             </div>
           </section>
           <section class="footer-bottom sgds-container">
-            <div class="footer-mandatory-links">
-              <ul>
-                <li>
+            <div class="footer-mandatory">
+              <div class="footer-mandatory-list">
+                <slot name="mandatory">
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a href="#">Contact</a>
                   </sgds-link>
-                </li>
-                <li>
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a href="#">Feedback</a>
                   </sgds-link>
-                </li>
-                <li>
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a
                       href="https://tech.gov.sg/report_vulnerability"
@@ -43,18 +39,14 @@ describe("footer", () => {
                       >Report Vulnerability</a
                     >
                   </sgds-link>
-                </li>
-                <li>
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a href="#">Privacy Statement</a>
                   </sgds-link>
-                </li>
-                <li>
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a href="#">Terms of Use</a>
                   </sgds-link>
-                </li>
-              </ul>
+                </slot>
+              </div>
               <div class="footer-copyrights">© ${new Date().getFullYear()}, Government of Singapore</div>
             </div>
           </section>
@@ -85,19 +77,15 @@ describe("footer", () => {
             </div>
           </section>
           <section class="footer-bottom sgds-container">
-            <div class="footer-mandatory-links">
-              <ul>
-                <li>
+            <div class="footer-mandatory">
+              <div class="footer-mandatory-list">
+                <slot name="mandatory">
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a href="#">Contact</a>
                   </sgds-link>
-                </li>
-                <li>
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a href="#">Feedback</a>
                   </sgds-link>
-                </li>
-                <li>
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a
                       href="https://tech.gov.sg/report_vulnerability"
@@ -106,18 +94,14 @@ describe("footer", () => {
                       >Report Vulnerability</a
                     >
                   </sgds-link>
-                </li>
-                <li>
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a href="#">Privacy Statement</a>
                   </sgds-link>
-                </li>
-                <li>
                   <sgds-link size="sm" variant="primary" tone="fixed-light">
                     <a href="#">Terms of Use</a>
                   </sgds-link>
-                </li>
-              </ul>
+                </slot>
+              </div>
               <div class="footer-copyrights">© ${new Date().getFullYear()}, Government of Singapore</div>
             </div>
           </section>
@@ -173,6 +157,88 @@ describe("footer", () => {
   it("faqHref prop forward to Ssitemap href attr", async () => {
     const el = await fixture(html`<sgds-footer faqHref="test"></sgds-footer>`);
     expect(el.shadowRoot?.querySelector("a[href='test']")?.textContent).to.contain("FAQ");
+  });
+});
+
+describe("footer mandatory slot", () => {
+  const mandatoryLinks = html`
+    <sgds-link slot="mandatory"><a href="/contact">Contact Us</a></sgds-link>
+    <sgds-link slot="mandatory"><a href="/feedback">Feedback</a></sgds-link>
+    <sgds-link slot="mandatory"
+      ><a href="https://www.tech.gov.sg/report-vulnerability/" target="_blank">Report Vulnerability</a></sgds-link
+    >
+    <sgds-link slot="mandatory"><a href="/privacy">Privacy Statement</a></sgds-link>
+    <sgds-link slot="mandatory"><a href="/terms">Terms of Use</a></sgds-link>
+  `;
+
+  it("assigns slotted links to the mandatory slot inside the mandatory links list", async () => {
+    const el = await fixture<SgdsFooter>(html`<sgds-footer>${mandatoryLinks}</sgds-footer>`);
+    const slot = el.shadowRoot?.querySelector<HTMLSlotElement>(".footer-mandatory-list > slot[name='mandatory']");
+    expect(slot).to.exist;
+    const assigned = slot?.assignedElements() ?? [];
+    expect(assigned.length).to.equal(5);
+    expect(assigned.map(a => a.textContent?.trim())).to.deep.equal([
+      "Contact Us",
+      "Feedback",
+      "Report Vulnerability",
+      "Privacy Statement",
+      "Terms of Use"
+    ]);
+  });
+
+  it("renders the default links as slot fallback when the mandatory slot is empty", async () => {
+    const el = await fixture<SgdsFooter>(html`<sgds-footer></sgds-footer>`);
+    const slot = el.shadowRoot?.querySelector<HTMLSlotElement>("slot[name='mandatory']");
+    expect(slot?.assignedElements().length).to.equal(0);
+    expect(slot?.querySelectorAll("sgds-link").length).to.equal(5);
+  });
+
+  it("ignores the deprecated href props when the mandatory slot is used", async () => {
+    const el = await fixture<SgdsFooter>(
+      html`<sgds-footer contactHref="/legacy-contact">${mandatoryLinks}</sgds-footer>`
+    );
+    const slot = el.shadowRoot?.querySelector<HTMLSlotElement>("slot[name='mandatory']");
+    const assignedText = slot?.assignedElements().map(a => a.textContent?.trim());
+    expect(assignedText).to.not.include("Contact");
+    expect(el.querySelector("a[href='/legacy-contact']")).to.be.null;
+  });
+
+  it("sets size='sm' and tone='fixed-light' on slotted sgds-link by default", async () => {
+    const el = await fixture<SgdsFooter>(html`<sgds-footer>${mandatoryLinks}</sgds-footer>`);
+    const links = el.querySelectorAll<SgdsLink>("sgds-link[slot='mandatory']");
+    expect(links.length).to.equal(5);
+    links.forEach(link => {
+      expect(link.size).to.equal("sm");
+      expect(link.tone).to.equal("fixed-light");
+    });
+  });
+
+  it("sets tone='neutral' on slotted sgds-link when footer tone is neutral", async () => {
+    const el = await fixture<SgdsFooter>(html`<sgds-footer tone="neutral">${mandatoryLinks}</sgds-footer>`);
+    el.querySelectorAll<SgdsLink>("sgds-link[slot='mandatory']").forEach(link => {
+      expect(link.tone).to.equal("neutral");
+    });
+  });
+
+  it("updates slotted sgds-link tone when footer tone changes", async () => {
+    const el = await fixture<SgdsFooter>(html`<sgds-footer>${mandatoryLinks}</sgds-footer>`);
+    el.tone = "neutral";
+    await el.updateComplete;
+    el.querySelectorAll<SgdsLink>("sgds-link[slot='mandatory']").forEach(link => {
+      expect(link.tone).to.equal("neutral");
+    });
+  });
+
+  it("styles slotted links registered under a different tag name", async () => {
+    if (!customElements.get("renamed-footer-link")) {
+      customElements.define("renamed-footer-link", class extends SgdsLink {});
+    }
+    const el = await fixture<SgdsFooter>(html`<sgds-footer tone="neutral">
+      <renamed-footer-link slot="mandatory"><a href="#">Contact Us</a></renamed-footer-link>
+    </sgds-footer>`);
+    const link = el.querySelector<SgdsLink>("renamed-footer-link");
+    expect(link?.size).to.equal("sm");
+    expect(link?.tone).to.equal("neutral");
   });
 });
 
