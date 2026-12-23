@@ -108,6 +108,12 @@ export class SgdsSelect extends SelectElement {
     if (this.menuList.length === 0) return;
 
     this._setActiveToOption();
+    // Sync the display before awaiting the input, so that validation below runs against the new value
+    if (this.value) {
+      this._updateDisplayValue();
+    } else {
+      this.displayValue = this.menuList.find(({ value }) => value === "")?.label ?? "";
+    }
 
     // when value change, always emit a change event
     this.emit("sgds-change");
@@ -119,7 +125,6 @@ export class SgdsSelect extends SelectElement {
     this._mixinSetFormValue();
     this._mixinValidate(sgdsInput);
 
-    this._updateDisplayValue();
     if (!this._isTouched && this.value === "") return;
     if (this._mixinShouldSkipSgdsValidation()) return;
 

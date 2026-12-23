@@ -508,6 +508,60 @@ describe("select >> when submitting a form", () => {
     const secondOption = el.querySelector<SgdsSelectOption>("sgds-select-option[value='2']");
     expect(secondOption?.active).to.be.true;
   });
+  it("should clear the display value when the value is cleared programmatically", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select value="1">
+      <sgds-select-option value="1">Option 1</sgds-select-option>
+      <sgds-select-option value="2">Option 2</sgds-select-option>
+    </sgds-select>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    await waitUntil(() => input.value === "Option 1");
+
+    el.value = "";
+    await el.updateComplete;
+    await aTimeout(0);
+
+    expect(input.value).to.equal("");
+    expect(el.querySelector("sgds-select-option[active]")).to.be.null;
+  });
+  it("should show the label of an option with an empty value when the value is cleared", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select value="1">
+      <sgds-select-option value="">None</sgds-select-option>
+      <sgds-select-option value="1">Option 1</sgds-select-option>
+    </sgds-select>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    await waitUntil(() => input.value === "Option 1");
+
+    el.value = "";
+    await waitUntil(() => input.value === "None");
+  });
+  it("when required, setting a value programmatically makes it valid", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select required>
+      <sgds-select-option value="1">Option 1</sgds-select-option>
+      <sgds-select-option value="2">Option 2</sgds-select-option>
+    </sgds-select>`);
+    await waitUntil(() => !el.checkValidity());
+
+    el.invalid = false;
+    el.value = "2";
+    await el.updateComplete;
+    await aTimeout(0);
+
+    expect(el.checkValidity()).to.be.true;
+    expect(el.invalid).to.be.false;
+  });
+  it("when required, clearing the value programmatically makes it fail validation", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select required value="1">
+      <sgds-select-option value="1">Option 1</sgds-select-option>
+      <sgds-select-option value="2">Option 2</sgds-select-option>
+    </sgds-select>`);
+    await waitUntil(() => el.checkValidity());
+
+    el.value = "";
+    await el.updateComplete;
+    await aTimeout(0);
+
+    expect(el.checkValidity()).to.be.false;
+  });
 });
 
 describe("noValidate disables native and sgds validation behaviours", () => {
