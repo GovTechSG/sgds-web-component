@@ -283,6 +283,21 @@ describe("<sgds-select>", () => {
       });
       expect(getRootActiveElement(input)).to.equal(input);
     });
+    it(`MODE=${mode}, when menu is closed by clicking another control, focus stays on that control`, async () => {
+      const container = await fixture<HTMLDivElement>(html`<div>${render}<button>Outside</button></div>`);
+      const el = container.querySelector<SgdsSelect>("sgds-select") as SgdsSelect;
+      const outside = container.querySelector("button") as HTMLButtonElement;
+      const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+
+      await simulateUserClick(input);
+      await waitUntil(() => el.menuIsOpen);
+
+      outside.focus();
+      outside.click();
+      await waitUntil(() => !el.menuIsOpen);
+
+      expect(document.activeElement).to.equal(outside);
+    });
   });
 });
 
