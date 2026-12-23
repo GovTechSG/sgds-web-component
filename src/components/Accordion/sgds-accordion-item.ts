@@ -145,6 +145,7 @@ export class SgdsAccordionItem extends SgdsElement {
     return html`
       <div class="accordion-item">
         <button
+          id="header"
           class=${classMap({
             "accordion-btn": true,
             disabled: this.disabled,

@@ -31,6 +31,31 @@ describe("<sgds-accordion>", () => {
 });
 
 describe("<sgds-accordion-item>", () => {
+  it("button and content region should reference each other within each item", async () => {
+    const el = await fixture<SgdsAccordion>(html`
+      <sgds-accordion>
+        <sgds-accordion-item open>
+          <div slot="header">Accordion 1</div>
+          <div slot="content">Content 1</div>
+        </sgds-accordion-item>
+        <sgds-accordion-item open>
+          <div slot="header">Accordion 2</div>
+          <div slot="content">Content 2</div>
+        </sgds-accordion-item>
+      </sgds-accordion>
+    `);
+
+    el.querySelectorAll<SgdsAccordionItem>("sgds-accordion-item").forEach(item => {
+      const button = item.shadowRoot?.querySelector("button.accordion-btn");
+      const region = item.shadowRoot?.querySelector("[role='region']");
+
+      expect(button).to.exist;
+      expect(region).to.exist;
+      expect(item.shadowRoot?.getElementById(button?.getAttribute("aria-controls") ?? "")).to.equal(region);
+      expect(item.shadowRoot?.getElementById(region?.getAttribute("aria-labelledby") ?? "")).to.equal(button);
+    });
+  });
+
   it("should be visible with the open attribute", async () => {
     const el = await fixture<SgdsAccordionItem>(html`
       <sgds-accordion-item open>
