@@ -14,7 +14,3 @@
 .form-check-input[checked].is-invalid {
   background-color: var(--sgds-form-danger-surface-default);
 }
-
-:host([size="md"]) .form-check-input[type="radio"] {
-  background-size: 6px 6px;
-}
