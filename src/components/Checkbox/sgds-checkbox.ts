@@ -234,8 +234,7 @@ export class SgdsCheckbox extends SgdsFormValidatorMixin(FormControlElement) imp
           @keydown=${this._handleKeyDown}
           @invalid=${(e: Event) => this._handleInvalid(e)}
           ?checked=${live(this.checked)}
-          .disabled=${this.disabled}
-          .required=${this.required}
+          ?disabled=${this.disabled}
           @blur=${this._handleBlur}
           @focus=${this._handleFocus}
         />
