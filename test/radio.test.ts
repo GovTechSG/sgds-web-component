@@ -19,10 +19,16 @@ describe("<sgds-radio>", () => {
   });
 
   it("input's id should be equal to label's for attribute", async () => {
-    const el = await fixture(html`<sgds-radio></sgds-radio>`);
+    const el = await fixture(html`<sgds-radio>Label</sgds-radio>`);
     const input = el.shadowRoot?.querySelector("input");
     const label = el.shadowRoot?.querySelector("label");
     expect(input?.getAttribute("id")).to.equal(label?.getAttribute("for"));
+  });
+
+  it("does not render a label when nothing is slotted in", async () => {
+    const el = await fixture(html`<sgds-radio></sgds-radio>`);
+    await elementUpdated(el);
+    expect(el.shadowRoot?.querySelector("label")).to.be.null;
   });
 
   it("should be disabled with the disabled attribute & aria-disabled to be true", async () => {
@@ -36,6 +42,18 @@ describe("<sgds-radio>", () => {
     const el = await fixture(html`<sgds-radio value="3"></sgds-radio>`);
     const radio = el.shadowRoot?.querySelector("input");
     expect(radio).to.have.attribute("value", "3");
+  });
+});
+
+describe("<sgds-radio> control size property", () => {
+  it("--form-check-input-size sets the box size, and the size attribute applies when it is unset", async () => {
+    const el = await fixture<SgdsRadio>(html`<sgds-radio value="a" size="md"></sgds-radio>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    const before = input.getBoundingClientRect().width;
+    el.style.setProperty("--form-check-input-size", "30px");
+    expect(input.getBoundingClientRect().width).to.equal(30);
+    el.style.removeProperty("--form-check-input-size");
+    expect(input.getBoundingClientRect().width).to.equal(before);
   });
 });
 

@@ -1,6 +1,6 @@
 ---
 name: "sgds-components"
-description: "Use when users ask about any SGDS web component (<sgds-*>) — accordion, alert, avatar, avatar-group, badge, breadcrumb, button, card, checkbox, close-button, combo-box, data-table, datepicker, description-list, divider, drawer, dropdown, file-upload, footer, icon, icon-button, icon-card, icon-list, image-card, input, link, mainnav, masthead, modal, overflow-menu, pagination, progress-bar, quantity-toggle, radio, select, sidebar, sidenav, skeleton, spinner, stepper, subnav, switch, system-banner, tab, table, table-of-contents, textarea, thumbnail-card, toast, or tooltip. Complete reference including installation. For framework integration (React, Next.js, Vue, Angular), see sgds-getting-started."
+description: "Use when users ask about any SGDS web component (<sgds-*>) — accordion, alert, avatar, avatar-group, badge, breadcrumb, button, card, checkbox, close-button, combo-box, data-table, datepicker, description-list, divider, drawer, dropdown, file-upload, footer, icon, icon-button, icon-card, icon-list, image-card, input, link, mainnav, masthead, modal, overflow-menu, pagination, progress-bar, quantity-toggle, radio, select, sidebar, sidenav, skeleton, spinner, stepper, subnav, switch, system-banner, tab, table, table-of-contents, textarea, thumbnail-card, tile, tile-group, toast, or tooltip. Complete reference including installation. For framework integration (React, Next.js, Vue, Angular), see sgds-getting-started."
 metadata:
   author: singapore-design-system
   version: "0.0.0"
@@ -105,6 +105,8 @@ When a user reports unexpected component behaviour (wrong event, property not re
 | **Forms** | File Upload | [→ references/file-upload.md](references/file-upload.md) |
 | **Forms** | Quantity Toggle | [→ references/quantity-toggle.md](references/quantity-toggle.md) |
 | **Forms** | OTP Input | [→ references/otp-input.md](references/otp-input.md) |
+| **Forms** | Tile | [→ references/tile.md](references/tile.md) |
+| **Forms** | Tile Group | [→ references/tile.md](references/tile.md) |
 | **Feedback** | Switch | [→ references/switch.md](references/switch.md) |
 | **Workflow** | Stepper | [→ references/stepper.md](references/stepper.md) |
 
@@ -112,7 +114,7 @@ When a user reports unexpected component behaviour (wrong event, property not re
 
 ## Form Input Components
 
-When building forms, use these 10 form input components to capture user data:
+When building forms, use these 11 form input components to capture user data:
 1. `<sgds-input>` — text fields
 2. `<sgds-textarea>` — multi-line text
 3. `<sgds-select>` — dropdown selection
@@ -123,6 +125,7 @@ When building forms, use these 10 form input components to capture user data:
 8. `<sgds-file-upload>` — file picker
 9. `<sgds-quantity-toggle>` — numeric counter
 10. `<sgds-otp-input>` — one-time code
+11. `<sgds-tile>` / `<sgds-tile-group>` — choice among rich options with media, a title and a description (selection tiles)
 
 **DO NOT use in forms (these are feedback/state, not input):**
 - `<sgds-switch>` — This is a **feedback component** (displays toggle state), not a form input. Use `<sgds-checkbox>` or `<sgds-radio-group>` to collect user choice instead.

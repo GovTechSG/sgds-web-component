@@ -1,0 +1,76 @@
+fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgds-form-gap-lg);
+}
+
+:host([size="md"]) fieldset {
+  gap: var(--sgds-form-gap-md);
+}
+
+:host([size="md"]) ::slotted(sgds-tile) {
+  /* the same values as sgds-tile size="md". Set from CSS so the tiles are sized before they are hydrated on the server */
+  --tile-group-padding: var(--sgds-padding-sm);
+  --tile-group-media-gap: var(--sgds-gap-xs);
+  --tile-group-info-gap: var(--sgds-gap-none);
+  --tile-group-title-font-size: var(--sgds-font-size-label-sm);
+  --tile-group-title-line-height: var(--sgds-line-height-2-xs);
+  --tile-group-description-font-size: var(--sgds-font-size-label-xs);
+  --tile-group-description-line-height: var(--sgds-line-height-3-xs);
+  /* The control inside a tile is sized by the size attribute of the inner sgds-radio or sgds-checkbox, which the server renders with the tile's default size.
+     These properties are read by the Radio and Checkbox styles so the control is the right size before it is hydrated. They inherit into the tile. */
+  --form-check-input-size: var(--sgds-form-control-size-2-xs);
+  --checkbox-check-size: var(--sgds-dimension-12, 12px);
+}
+
+:host([orientation="horizontal"]) ::slotted(sgds-tile) {
+  /* the same layout as sgds-tile mediaPosition="top". Set from CSS so the tiles have it before they are hydrated on the server */
+  --tile-group-wrap: wrap;
+  --tile-group-align: flex-start;
+  --tile-group-row-gap: var(--sgds-gap-sm);
+  --tile-group-media-grow: 1;
+  --tile-group-media-margin: 0px;
+  --tile-group-control-order: 1;
+  --tile-group-control-margin: auto;
+  --tile-group-info-order: 2;
+  --tile-group-info-basis: 100%;
+}
+
+:host([orientation="horizontal"][size="md"]) ::slotted(sgds-tile) {
+  --tile-group-row-gap: var(--sgds-gap-xs);
+}
+
+.label-hint-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgds-form-gap-sm);
+}
+
+.tile-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgds-gap-sm);
+}
+
+:host([orientation="horizontal"]) .tile-container {
+  flex-direction: row;
+}
+
+/* in a row the tiles share the width equally */
+:host([orientation="horizontal"]) ::slotted(sgds-tile) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tile-group-validation-input {
+  display: none;
+}
+
+:host([disabled]) .label-hint-container {
+  opacity: var(--sgds-opacity-40);
+  cursor: not-allowed;
+}

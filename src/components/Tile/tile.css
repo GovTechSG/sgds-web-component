@@ -1,0 +1,155 @@
+.tile {
+  /* size="lg" (default). The size="md" values are set below. */
+  /* The --tile-group-* properties are set by sgds-tile-group for size="md", from CSS, so a tile in a group is sized correctly before it is hydrated on the server */
+  --tile-padding: var(--tile-group-padding, var(--sgds-padding-md));
+  --tile-media-gap: var(--tile-group-media-gap, var(--sgds-gap-sm));
+  --tile-info-gap: var(--tile-group-info-gap, var(--sgds-gap-2-xs));
+  --tile-title-font-size: var(--tile-group-title-font-size, var(--sgds-font-size-label-md));
+  --tile-title-line-height: var(--tile-group-title-line-height, var(--sgds-line-height-xs));
+  --tile-description-font-size: var(--tile-group-description-font-size, var(--sgds-font-size-label-sm));
+  --tile-description-line-height: var(--tile-group-description-line-height, var(--sgds-line-height-2-xs));
+  /* Layout. These default to media-position="start" (media | info | control). The --tile-group-* properties are set by sgds-tile-group
+     for orientation="horizontal", from CSS, so a tile in a group has the right layout before it is hydrated on the server. */
+  --tile-wrap: var(--tile-group-wrap, nowrap);
+  --tile-align: var(--tile-group-align, center);
+  --tile-row-gap: var(--tile-group-row-gap, 0px);
+  --tile-media-grow: var(--tile-group-media-grow, 0);
+  --tile-media-margin: var(--tile-group-media-margin, var(--tile-media-gap));
+  --tile-control-order: var(--tile-group-control-order, 0);
+  --tile-control-margin: var(--tile-group-control-margin, var(--tile-media-gap));
+  --tile-info-order: var(--tile-group-info-order, 0);
+  --tile-info-basis: var(--tile-group-info-basis, auto);
+  display: flex;
+  flex-wrap: var(--tile-wrap);
+  align-items: var(--tile-align);
+  column-gap: 0;
+  row-gap: var(--tile-row-gap);
+  padding: var(--tile-padding);
+  border: var(--sgds-border-width-1) solid var(--sgds-border-color-muted);
+  border-radius: var(--sgds-surface-border-radius);
+  background-color: var(--sgds-surface-default);
+  box-sizing: border-box;
+}
+
+:host([size="md"]) .tile {
+  --tile-padding: var(--sgds-padding-sm);
+  --tile-media-gap: var(--sgds-gap-xs);
+  --tile-info-gap: var(--sgds-gap-none);
+  --tile-title-font-size: var(--sgds-font-size-label-sm);
+  --tile-title-line-height: var(--sgds-line-height-2-xs);
+  --tile-description-font-size: var(--sgds-font-size-label-xs);
+  --tile-description-line-height: var(--sgds-line-height-3-xs);
+}
+
+.tile-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tile-info-gap);
+  flex: 1 1 var(--tile-info-basis);
+  order: var(--tile-info-order);
+  min-width: 0;
+}
+
+.tile-control {
+  display: flex;
+  flex: 0 0 auto;
+  order: var(--tile-control-order);
+  margin-inline-start: var(--tile-control-margin);
+  align-items: flex-start;
+  /* sgds-checkbox and sgds-radio add vertical margin / padding around their input, which misaligns it with the tile content */
+  --checkbox-margin-y: var(--sgds-margin-none);
+  --form-check-padding-y: var(--sgds-padding-none);
+}
+
+/* media-position="top": the control moves up next to the media, and the info wraps under them. One DOM serves both layouts,
+   so the layout can also be set from CSS by sgds-tile-group */
+.tile.media-top {
+  --tile-wrap: wrap;
+  --tile-align: flex-start;
+  --tile-row-gap: var(--tile-media-gap);
+  --tile-media-grow: 1;
+  --tile-media-margin: 0px;
+  --tile-control-order: 1;
+  --tile-control-margin: auto;
+  --tile-info-order: 2;
+  --tile-info-basis: 100%;
+}
+
+.tile-media {
+  flex: var(--tile-media-grow) 0 auto;
+}
+
+/* The space after the media is on the media itself, so an empty media slot takes no space and no media detection is needed */
+slot[name="media"]::slotted(*) {
+  margin-inline-end: var(--tile-media-margin);
+}
+
+/* Title typography is fixed: !important prevents consumers from overriding it */
+.tile-title,
+slot[name="title"]::slotted(*) {
+  color: var(--sgds-color-default);
+  font-family: var(--sgds-font-family-subtitle) !important;
+  font-size: var(--tile-title-font-size) !important;
+  font-weight: var(--sgds-font-weight-semibold) !important;
+  line-height: var(--tile-title-line-height) !important;
+  margin: var(--sgds-margin-none) !important;
+}
+
+/* Description typography is fixed: !important prevents consumers from overriding it. Set on the slot so bare text nodes inherit it, and on slotted elements */
+slot:not([name]),
+slot:not([name])::slotted(*) {
+  font-family: var(--sgds-font-family-label) !important;
+  font-size: var(--tile-description-font-size) !important;
+  line-height: var(--tile-description-line-height) !important;
+  color: var(--sgds-color-subtle) !important;
+}
+
+/* Hover. Only enabled tiles. The border grows by 1px per side, so take it from the padding to avoid shifting the layout */
+:host(:not([disabled])) .tile:hover {
+  border-width: var(--sgds-border-width-2);
+  border-color: var(--sgds-border-color-emphasis);
+  background-color: var(--sgds-surface-raised);
+  padding: calc(var(--tile-padding) - (var(--sgds-border-width-2) - var(--sgds-border-width-1)));
+}
+
+/* The tile is the focusable element, the checkbox, radio or switch inside is display only */
+.tile:focus-visible {
+  outline: var(--sgds-outline-focus);
+  outline-offset: var(--sgds-outline-offset-focus);
+}
+
+/* Every tile is clickable anywhere, as an action tile or a selection tile */
+:host(:not([disabled])) .tile {
+  cursor: pointer;
+}
+
+/* Selected, for every variant. For the none variant it is set by the consumer through checked. Invalid takes priority.
+   It comes after the hover rule on purpose, they have equal specificity, so a selected tile keeps the primary colour on hover.
+   The border grows by 1px per side, so take it from the padding to avoid shifting the layout */
+:host([checked]) .tile:not(.is-invalid) {
+  border-width: var(--sgds-border-width-2);
+  border-color: var(--sgds-primary-border-color-default);
+  padding: calc(var(--tile-padding) - (var(--sgds-border-width-2) - var(--sgds-border-width-1)));
+}
+
+.tile.is-invalid {
+  border-width: var(--sgds-border-width-2);
+  border-color: var(--sgds-form-danger-border-color-default);
+  /* the border grows by 1px per side, so take it from the padding to avoid shifting the layout */
+  padding: calc(var(--tile-padding) - (var(--sgds-border-width-2) - var(--sgds-border-width-1)));
+}
+
+:host(:not([disabled])) .tile.is-invalid:hover {
+  border-color: var(--sgds-form-danger-border-color-default);
+}
+
+/* Disabled */
+:host([disabled]) {
+  opacity: var(--sgds-opacity-40);
+  /* the cursor is shown by the host, while the tile inside ignores pointer events so nothing in it is interactive */
+  cursor: not-allowed;
+}
+
+:host([disabled]) .tile {
+  pointer-events: none;
+}

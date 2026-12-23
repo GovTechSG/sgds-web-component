@@ -1,4 +1,4 @@
-import { html } from "lit";
+import { html, nothing } from "lit";
 import { property, query } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { ifDefined } from "lit/directives/if-defined.js";
@@ -6,6 +6,7 @@ import SgdsElement from "../../base/sgds-element";
 import formLabelStyles from "../../styles/form-label.css";
 import formCheckStyles from "../../styles/form-check.css";
 import genId from "../../utils/generateId";
+import { HasSlotController } from "../../utils/slot";
 import { watch } from "../../utils/watch";
 import radioStyles from "./radio.css";
 /**
@@ -38,10 +39,19 @@ export class SgdsRadio extends SgdsElement {
   /** Automatically focuses the radio input when it becomes checked. */
   @property({ type: Boolean, reflect: false }) autofocus = false;
 
+  /** Used only for SSR to indicate the presence of the `default` slot. */
+  @property({ type: Boolean }) hasDefaultSlot = false;
+
   @query("input")
   private input: HTMLInputElement;
 
+  private readonly hasSlotController = new HasSlotController(this, "[default]");
+
   private radioId: string = genId("radio");
+
+  updated() {
+    if (!this.hasDefaultSlot) this.hasDefaultSlot = this.hasSlotController.test("[default]");
+  }
 
   connectedCallback(): void {
     super.connectedCallback();
@@ -105,9 +115,9 @@ export class SgdsRadio extends SgdsElement {
           @click=${this.handleClick}
           aria-label=${ifDefined(this.ariaLabel ?? undefined)}
         />
-        <label for="${ifDefined(this.radioId)}" class="form-check-label">
-          <slot></slot>
-        </label>
+        ${this.hasDefaultSlot
+          ? html`<label for="${ifDefined(this.radioId)}" class="form-check-label"><slot></slot></label>`
+          : nothing}
       </div>
     `;
   }
