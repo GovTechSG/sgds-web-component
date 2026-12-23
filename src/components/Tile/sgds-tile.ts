@@ -315,7 +315,7 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
 
   render() {
     const displayFeedbackStyle = this.hasFeedback;
-    const media = html`<div class="tile-media"><slot name="media"></slot></div>`;
+    const media = html`<div class="tile-media" role="presentation"><slot name="media"></slot></div>`;
     const control = this._isSelectionVariant
       ? html`<div class="tile-control">${this._renderControl(displayFeedbackStyle)}</div>`
       : nothing;
