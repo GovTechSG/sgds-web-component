@@ -1,0 +1,98 @@
+<html>
+  <head>
+    <script type="module" src="/src/index.ts"></script>
+    <link href="/src/themes/day.css" rel="stylesheet" type="text/css" />
+    <link href="/src/css/sgds.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <sgds-tile>
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Apply for a grant</span>
+      Start a new application
+    </sgds-tile>
+
+    <sgds-tile checked>
+      <span slot="title">Apply for a grant</span>
+      Start a new application
+    </sgds-tile>
+
+    <sgds-tile disabled>
+      <span slot="title">Apply for a grant</span>
+      Start a new application
+    </sgds-tile>
+
+    <sgds-tile variant="checkbox" name="addon" value="support">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Support</span>
+      Round the clock help
+    </sgds-tile>
+
+    <sgds-tile variant="checkbox" name="addon" value="support" checked>
+      <span slot="title">Support</span>
+      Round the clock help
+    </sgds-tile>
+
+    <sgds-tile variant="radio" name="plan" value="basic">
+      <span slot="title">Basic</span>
+      For individuals
+    </sgds-tile>
+
+    <sgds-tile variant="switch">
+      <span slot="title">Notifications</span>
+      Email me about updates
+    </sgds-tile>
+
+    <sgds-tile variant="checkbox" mediaPosition="top" value="support">
+      <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+      <span slot="title">Support</span>
+      Round the clock help
+    </sgds-tile>
+
+    <sgds-tile variant="checkbox" value="terms" required hasFeedback invalid>
+      <span slot="title">Accept the terms</span>
+      You must accept to continue
+    </sgds-tile>
+
+    <sgds-tile variant="checkbox" value="support" disabled>
+      <span slot="title">Support</span>
+      Round the clock help
+    </sgds-tile>
+
+    <sgds-tile-group variant="radio" label="Choose a plan">
+      <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+      <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+    </sgds-tile-group>
+
+    <sgds-tile-group variant="radio" label="Choose a plan" hintText="Select one plan" value="basic">
+      <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+      <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+    </sgds-tile-group>
+
+    <sgds-tile-group variant="checkbox" label="Choose add-ons" hintText="Select all that apply" value="support;backup">
+      <sgds-tile value="support"><span slot="title">Support</span>Help at any hour</sgds-tile>
+      <sgds-tile value="backup"><span slot="title">Backup</span>Daily backups</sgds-tile>
+      <sgds-tile value="analytics"><span slot="title">Analytics</span>Usage reports</sgds-tile>
+    </sgds-tile-group>
+
+    <sgds-tile-group variant="radio" label="Choose a plan" required hasFeedback invalid invalidFeedback="Please select a plan">
+      <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+      <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+    </sgds-tile-group>
+
+    <sgds-tile-group variant="checkbox"
+      label="Choose add-ons"
+      required
+      hasFeedback
+      invalid
+      invalidFeedback="Please select at least one add-on"
+    >
+      <sgds-tile value="support"><span slot="title">Support</span>Help at any hour</sgds-tile>
+      <sgds-tile value="backup"><span slot="title">Backup</span>Daily backups</sgds-tile>
+    </sgds-tile-group>
+
+    <sgds-tile-group variant="radio" label="Choose a plan" disabled value="basic">
+      <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+      <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+    </sgds-tile-group>
+  </body>
+</html>

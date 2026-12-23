@@ -6,6 +6,23 @@ import { SgdsCheckbox, SgdsCheckboxGroup } from "../src/components";
 import "./sgds-web-component";
 
 describe("<sgds-checkbox>", () => {
+  it("the native input has no present disabled or required attribute by default, as the server renders it, and follows the props", async () => {
+    const el = await fixture<SgdsCheckbox>(html`<sgds-checkbox>label</sgds-checkbox>`);
+    const input = el.shadowRoot!.querySelector("input")!;
+    expect(input.hasAttribute("disabled")).to.be.false;
+    expect(input.hasAttribute("required")).to.be.false;
+    el.disabled = true;
+    el.required = true;
+    await el.updateComplete;
+    expect(input.disabled).to.be.true;
+    expect(input.required).to.be.true;
+    el.disabled = false;
+    el.required = false;
+    await el.updateComplete;
+    expect(input.disabled).to.be.false;
+    expect(input.required).to.be.false;
+  });
+
   it("can be semantically compare with shadowDom trees (default)", async () => {
     const el = await fixture<SgdsCheckbox>(
       html`<sgds-checkbox name="testname" value="testvalue">label</sgds-checkbox>`
