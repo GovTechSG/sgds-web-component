@@ -12,6 +12,16 @@ describe("<sgds-icon>", () => {
     expect(el.shadowRoot).not.to.be.null;
   });
 
+  it("reserves the size of the icon before the svg is rendered, so the layout does not shift when it loads", async () => {
+    const el = await fixture<SgdsIcon>(
+      html`<sgds-icon name="placeholder" size="xl" style="--sgds-icon-size-xl: 32px"></sgds-icon>`
+    );
+    // measured before the svg has been loaded
+    expect(el.shadowRoot?.querySelector("svg")).to.be.null;
+    const box = el.getBoundingClientRect();
+    expect([box.width, box.height]).to.deep.equal([32, 32]);
+  });
+
   it("should not render icon when name is not passed", async () => {
     const el = await fixture<SgdsIcon>(html`<sgds-icon></sgds-icon>`);
     await el.updateComplete;
