@@ -1,6 +1,6 @@
 # SGDS Tile Component Skill
 
-`<sgds-tile>` is a card-like container that pairs media, a title and a description. It has two behaviours chosen by `variant`: an **action tile** (`none`, the default) that acts as a button, and a **selection tile** (`checkbox`, `radio` or `switch`) that shows that control on the right and toggles `checked`. Checkbox and radio tiles take part in forms. A switch tile does not, like `<sgds-switch>`. `<sgds-tile-group>` groups tiles, sets the `variant`, `size` and media position of every tile, and for `checkbox` and `radio` groups acts as one validated form control with a label, hint text and an error message.
+`<sgds-tile>` is a card-like container that pairs media, a title and a description. It has two behaviours chosen by `variant`: an **action tile** (`none`, the default) that acts as a button, and a **selection tile** (`checkbox`, `radio` or `switch`) that shows that control on the right and toggles `checked`. Checkbox and radio tiles take part in forms. A switch tile does not, like `<sgds-switch>`. `<sgds-tile-group>` groups tiles, sets the `variant`, `size` and `mediaPosition` of every tile, and for `checkbox` and `radio` groups acts as one validated form control with a label, hint text and an error message.
 
 No CSS styling modifications — custom properties and CSS parts are not exposed on these components. The title and description typography is fixed and cannot be overridden by slotted content.
 
@@ -49,7 +49,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 - **Group spacing**: the fieldset gap is `--sgds-form-gap-lg` for `size="lg"` and `--sgds-form-gap-md` for `size="md"`.
 - **Size**: `lg` (default) uses `--sgds-padding-md`, `--sgds-gap-sm` between media and content and `--sgds-gap-2-xs` between title and description. `md` uses `--sgds-padding-sm`, `--sgds-gap-xs` and no gap between title and description. The checkbox or radio inside the tile uses the same size (`lg` or `md`); the switch is always `sm`. The text size follows the size too: `lg` has a title of `--sgds-font-size-label-md` and `--sgds-line-height-xs` and a description of `--sgds-font-size-label-sm` and `--sgds-line-height-2-xs`. `md` has a title of `--sgds-font-size-label-sm` and `--sgds-line-height-2-xs` and a description of `--sgds-font-size-label-xs` and `--sgds-line-height-3-xs`.
 
-- **Server side rendering**: slots can't be detected on the server, so add the `hasMediaSlot` and `hasTitleSlot` attributes to a `<sgds-tile>` that has media or a title, or the media and title are hidden until the browser hydrates the tile. A `<sgds-tile-group>` sets `variant`, `size`, `mediaPosition` and `checked` on its tiles with JavaScript, which does not run on the server. To avoid a flash, also write `variant`, `mediaPosition` (`top` for `orientation="horizontal"`) and `checked` on each tile in server markup. The group's `size="md"` spacing and text size already apply from CSS before hydration.
+- **Server side rendering**: import `Checkbox`, `Radio` and `Switch` as well as `Tile`, because on a server-rendered page the controls inside the tile are not upgraded otherwise and do not show as checked. Nothing extra is needed for the layout. The group's `size` and `orientation` apply to its tiles from CSS before hydration (including the size of the checkbox or radio inside), a tile assumes it has a title until it checks after hydration, and the media takes no space when empty. Only the checkbox, radio or switch is added at hydration, because the group sets the tiles' `variant` with JavaScript. To avoid it appearing late, write the same `variant` on each tile in server markup. This is optional and is the only attribute worth repeating, because the server cannot run the group's JavaScript. On a standalone tile, set `variant`, `size`, `mediaPosition` and `checked` as attributes.
 
 ## Edge Cases
 
@@ -147,8 +147,6 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 | Attribute | Type | Default | Purpose |
 |---|---|---|---|
 | `variant` | `"none" \| "checkbox" \| "radio" \| "switch"` | `"none"` | `none` is an action tile. The others are selection tiles that show that control on the right. Only `checkbox` and `radio` are form controls. |
-| `hasMediaSlot` | boolean | `false` | SSR only. Set when the tile has `media` content, so it shows before hydration. |
-| `hasTitleSlot` | boolean | `false` | SSR only. Set when the tile has `title` content, so it shows before hydration. |
 | `size` | `"lg" \| "md"` | `"lg"` | `lg` has more padding, space between elements and larger text than `md`. Set by the group when in a group. |
 | `mediaPosition` | `"start" \| "top"` | `"start"` | `start` places the media left of the text. `top` places it above the text. Set by the group from `orientation` when in a group. |
 | `checked` | boolean | `false` | Selected state, with a 2px primary border. Checks the control of a selection tile. |

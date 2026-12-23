@@ -1,5 +1,5 @@
 import { html, nothing, PropertyValues } from "lit";
-import { property, query } from "lit/decorators.js";
+import { property, query, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import FormControlElement from "../../base/form-control-element";
@@ -64,11 +64,12 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   @defaultValue("checked")
   defaultChecked = false;
 
-  /** Used only for SSR to indicate the presence of the `media` slot, as the slot can't be detected on the server. */
-  @property({ type: Boolean }) hasMediaSlot = false;
-
-  /** Used only for SSR to indicate the presence of the `title` slot, as the slot can't be detected on the server. */
-  @property({ type: Boolean }) hasTitleSlot = false;
+  /**
+   * @internal Whether the title slot has content. The server can't detect slots, so it starts as true, as a tile nearly always has a title.
+   * It is corrected in updated(), after the first render. Detecting the slot in render() would make the first client render differ from the
+   * server HTML, and Lit does not correct a mismatch while hydrating.
+   */
+  @state() private _hasTitle = true;
 
   /** @internal Set by sgds-tile-group on radio tiles, so that only one tile of the group is a tab stop (roving tabindex). */
   @property({ type: Boolean, attribute: false }) tabbable = true;
@@ -87,7 +88,7 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   @query(".tile") private _tile: HTMLElement;
 
   /** @internal */
-  private readonly hasSlotController = new HasSlotController(this, "media", "title");
+  private readonly hasSlotController = new HasSlotController(this, "title");
 
   /** Whether the tile is a selection tile, which renders a control and toggles `checked` */
   private get _isSelectionVariant() {
@@ -142,8 +143,17 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   }
 
   protected updated(changed: PropertyValues<this>) {
+    // detect the slots after the first render, which is a change from the server HTML, so Lit updates the DOM
+    const hasTitle = this.hasSlotController.test("title");
+    if (hasTitle !== this._hasTitle) this._hasTitle = hasTitle;
     // the hidden input is rendered by now, so validity reflects the latest state
     if (!this.input) return;
+    // The attributes are what the server renders. After the user interacted with the input, its checkedness no longer follows the attribute, so also set the properties.
+    // Property bindings can't be used in the template, as the server renders them as present attributes, such as disabled="false".
+    const input = this.input as HTMLInputElement;
+    input.checked = this.checked;
+    input.disabled = this.disabled;
+    input.required = this.required && this._isFormVariant;
     if (changed.has("checked") || changed.has("variant") || changed.has("value")) this._mixinSetFormValue();
     if (changed.has("checked") || changed.has("variant") || changed.has("required") || changed.has("disabled")) {
       if (!this._mixinShouldSkipSgdsValidation()) this._mixinValidate(this.input);
@@ -305,17 +315,12 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
 
   render() {
     const displayFeedbackStyle = this.hasFeedback;
-    // on the server the slots can't be detected, so the SSR props are used. In the browser the slots are detected, including when hydrating
-    const hasMedia = this.hasMediaSlot || this.hasSlotController.test("media");
-    const hasTitle = this.hasTitleSlot || this.hasSlotController.test("title");
-    const media = html`<div class=${classMap({ "tile-media": true, "has-media": hasMedia })}>
-      <slot name="media"></slot>
-    </div>`;
+    const media = html`<div class="tile-media"><slot name="media"></slot></div>`;
     const control = this._isSelectionVariant
       ? html`<div class="tile-control">${this._renderControl(displayFeedbackStyle)}</div>`
       : nothing;
     const info = html`<div class="tile-info">
-      <h6 class="tile-title" ?hidden=${!hasTitle}><slot name="title"></slot></h6>
+      <h6 class="tile-title" ?hidden=${!this._hasTitle}><slot name="title"></slot></h6>
       <slot></slot>
     </div>`;
 
@@ -339,19 +344,16 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
         @focus=${this._handleFocus}
         @blur=${this._handleBlur}
       >
-        ${this.mediaPosition === "top"
-          ? html`<div class="tile-header">${media}${control}</div>
-              ${info}`
-          : html`${media}${info}${control}`}
+        ${media}${info}${control}
       </div>
       <input
         type="checkbox"
         hidden
         aria-hidden="true"
         tabindex="-1"
-        .checked=${this.checked}
-        .disabled=${this.disabled}
-        .required=${this.required && this._isFormVariant}
+        ?checked=${this.checked}
+        ?disabled=${this.disabled}
+        ?required=${this.required && this._isFormVariant}
       />
     `;
   }

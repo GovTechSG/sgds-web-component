@@ -1,6 +1,6 @@
 import { html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
-import { expect, fixture, oneEvent } from "@open-wc/testing";
+import { expect, fixture, oneEvent, waitUntil } from "@open-wc/testing";
 import { sendKeys } from "@web/test-runner-commands";
 import { SgdsTile } from "../src/components";
 import "../src/index";
@@ -22,21 +22,43 @@ describe("<sgds-tile>", () => {
   });
 
   it("start layout is a single row of media, info, control", async () => {
-    const el = await fixture<SgdsTile>(html`<sgds-tile variant="switch"></sgds-tile>`);
-    const tile = el.shadowRoot!.querySelector(".tile")!;
+    const el = await fixture<SgdsTile>(html`
+      <sgds-tile variant="switch" style="display: block; width: 400px">
+        <div slot="media" style="width: 40px; height: 40px"></div>
+        <span slot="title">T</span>
+        Description
+      </sgds-tile>
+    `);
+    const root = el.shadowRoot!;
+    const tile = root.querySelector(".tile")!;
     expect(tile.classList.contains("media-start")).to.be.true;
-    expect(tile.querySelector(".tile-header")).to.be.null;
-    expect(getComputedStyle(tile).flexDirection).to.equal("row");
+    expect(getComputedStyle(tile).flexWrap).to.equal("nowrap");
+    const media = el.querySelector("[slot=media]")!.getBoundingClientRect();
+    const info = root.querySelector(".tile-info")!.getBoundingClientRect();
+    const control = root.querySelector(".tile-control")!.getBoundingClientRect();
+    expect(media.right).to.be.at.most(info.left);
+    expect(info.right).to.be.at.most(control.left);
   });
 
-  it("top layout puts media and control in a header above the info", async () => {
-    const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox" mediaPosition="top"></sgds-tile>`);
-    const tile = el.shadowRoot!.querySelector(".tile")!;
-    expect(getComputedStyle(tile).flexDirection).to.equal("column");
-    const header = tile.querySelector(".tile-header")!;
-    expect(header.querySelector(".tile-media")).to.exist;
-    expect(header.querySelector("sgds-checkbox")).to.exist;
-    expect(tile.querySelector(":scope > .tile-info")).to.exist;
+  it("top layout puts the media and control in one row above the info", async () => {
+    const el = await fixture<SgdsTile>(html`
+      <sgds-tile variant="checkbox" mediaPosition="top" style="display: block; width: 400px">
+        <div slot="media" style="width: 40px; height: 40px"></div>
+        <span slot="title">T</span>
+        Description
+      </sgds-tile>
+    `);
+    const root = el.shadowRoot!;
+    const tile = root.querySelector(".tile")!;
+    expect(getComputedStyle(tile).flexWrap).to.equal("wrap");
+    const media = el.querySelector("[slot=media]")!.getBoundingClientRect();
+    const info = root.querySelector(".tile-info")!.getBoundingClientRect();
+    const control = root.querySelector(".tile-control")!.getBoundingClientRect();
+    expect(control.top).to.equal(media.top);
+    expect(control.left).to.be.greaterThan(media.right);
+    expect(info.top).to.be.at.least(media.bottom);
+    // the control is at the end of the row
+    expect(Math.abs(root.querySelector(".tile")!.getBoundingClientRect().right - control.right)).to.be.lessThan(20);
   });
 
   it("forwards checked and disabled to the control", async () => {
@@ -159,17 +181,44 @@ describe("<sgds-tile>", () => {
     });
   });
 
-  describe("SSR props", () => {
-    it("hasMediaSlot and hasTitleSlot show the media and title without slotted content, as on the server", async () => {
-      const el = await fixture<SgdsTile>(html`<sgds-tile hasMediaSlot hasTitleSlot></sgds-tile>`);
-      expect(el.shadowRoot!.querySelector(".tile-media")!.classList.contains("has-media")).to.be.true;
-      expect(el.shadowRoot!.querySelector(".tile-title")!.hasAttribute("hidden")).to.be.false;
+  describe("SSR", () => {
+    it("shows the title when there is one, and hides the title wrapper when there is none", async () => {
+      const withTitle = await fixture<SgdsTile>(html`<sgds-tile><span slot="title">T</span></sgds-tile>`);
+      expect(withTitle.shadowRoot!.querySelector(".tile-title")!.hasAttribute("hidden")).to.be.false;
+      const without = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
+      expect(without.shadowRoot!.querySelector(".tile-title")!.hasAttribute("hidden")).to.be.true;
     });
 
-    it("without the props and without content, the media and title stay hidden", async () => {
+    it("the title shows again when it is added later", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
-      expect(el.shadowRoot!.querySelector(".tile-media")!.classList.contains("has-media")).to.be.false;
-      expect(el.shadowRoot!.querySelector(".tile-title")!.hasAttribute("hidden")).to.be.true;
+      const span = document.createElement("span");
+      span.slot = "title";
+      span.textContent = "T";
+      el.appendChild(span);
+      await waitUntil(() => !el.shadowRoot!.querySelector(".tile-title")!.hasAttribute("hidden"));
+    });
+
+    it("the hidden input has no present disabled, required or checked attribute when the tile has none of them, as the server would render", async () => {
+      const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"></sgds-tile>`);
+      const input = el.shadowRoot!.querySelector("input")!;
+      ["disabled", "required", "checked"].forEach(name => expect(input.hasAttribute(name), name).to.be.false);
+    });
+
+    it("the hidden input follows the properties, also after the user interacted with the tile", async () => {
+      const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox" required></sgds-tile>`);
+      const input = el.shadowRoot!.querySelector("input")!;
+      (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
+      await el.updateComplete;
+      expect(input.checked).to.be.true;
+      el.checked = false;
+      await el.updateComplete;
+      expect(input.checked).to.be.false;
+      el.disabled = true;
+      await el.updateComplete;
+      expect(input.disabled).to.be.true;
+      el.disabled = false;
+      await el.updateComplete;
+      expect(input.disabled).to.be.false;
     });
   });
 
@@ -178,15 +227,18 @@ describe("<sgds-tile>", () => {
     const measure = async (size?: string) => {
       const wrap = await fixture<HTMLElement>(html`<div>
         ${themeLinks.map(href => html`<link rel="stylesheet" href=${href} />`)}
-        <sgds-tile variant="checkbox" size=${ifDefined(size)}><span slot="title">T</span>Description</sgds-tile>
+        <sgds-tile variant="checkbox" size=${ifDefined(size)}
+          ><div slot="media" style="width: 10px; height: 10px"></div>
+          <span slot="title">T</span>Description</sgds-tile
+        >
       </div>`);
       // the theme tokens must be loaded before measuring, a fixed wait is not enough when the whole suite runs
-      await Promise.all(
-        Array.from(wrap.querySelectorAll("link")).map(
-          link =>
-            new Promise(resolve => (link.sheet ? resolve(null) : link.addEventListener("load", () => resolve(null))))
-        )
-      );
+      await waitUntil(() => {
+        const cs = getComputedStyle(wrap);
+        return ["--sgds-gap-2-xs", "--sgds-padding-sm", "--sgds-font-size-label-xs", "--sgds-line-height-3-xs"].every(
+          name => cs.getPropertyValue(name).trim() !== ""
+        );
+      });
       const tile = wrap.querySelector("sgds-tile") as SgdsTile;
       await tile.updateComplete;
       const root = tile.shadowRoot!;
@@ -209,16 +261,16 @@ describe("<sgds-tile>", () => {
     });
 
     it("lg uses padding-md, gap-sm between media and content, gap-2-xs between title and description", async () => {
-      const { cs, token } = await measure();
+      const { tile, cs, token } = await measure();
       expect(cs(".tile").paddingTop).to.equal(token("--sgds-padding-md"));
-      expect(cs(".tile").columnGap).to.equal(token("--sgds-gap-sm"));
+      expect(getComputedStyle(tile.querySelector("[slot=media]")!).marginInlineEnd).to.equal(token("--sgds-gap-sm"));
       expect(cs(".tile-info").rowGap).to.equal(token("--sgds-gap-2-xs"));
     });
 
     it("md uses padding-sm, gap-xs between media and content, no gap between title and description", async () => {
-      const { cs, token } = await measure("md");
+      const { tile, cs, token } = await measure("md");
       expect(cs(".tile").paddingTop).to.equal(token("--sgds-padding-sm"));
-      expect(cs(".tile").columnGap).to.equal(token("--sgds-gap-xs"));
+      expect(getComputedStyle(tile.querySelector("[slot=media]")!).marginInlineEnd).to.equal(token("--sgds-gap-xs"));
       expect(cs(".tile-info").rowGap).to.equal(token("--sgds-gap-none"));
     });
 
@@ -275,6 +327,24 @@ describe("<sgds-tile>", () => {
         expect(control().size).to.equal("md");
         expect(control().getAttribute("size")).to.equal("md");
       });
+    });
+
+    it("top layout puts the control at the end of the row and the info under it when there is no media", async () => {
+      const wrap = await fixture<HTMLElement>(html`<div>
+        ${themeLinks.map(href => html`<link rel="stylesheet" href=${href} />`)}
+        <sgds-tile variant="checkbox" mediaPosition="top" style="display: block; width: 400px"
+          ><span slot="title">T</span>Description</sgds-tile
+        >
+      </div>`);
+      await waitUntil(() => getComputedStyle(wrap).getPropertyValue("--sgds-padding-md").trim() !== "");
+      const tile = wrap.querySelector("sgds-tile") as SgdsTile;
+      await tile.updateComplete;
+      const root = tile.shadowRoot!;
+      const outer = root.querySelector(".tile")!.getBoundingClientRect();
+      const control = root.querySelector(".tile-control")!.getBoundingClientRect();
+      const info = root.querySelector(".tile-info")!.getBoundingClientRect();
+      expect(info.top).to.be.at.least(control.bottom);
+      expect(Math.abs(outer.right - control.right)).to.be.lessThan(20);
     });
 
     it("md keeps the padding compensation when selected", async () => {
