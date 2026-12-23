@@ -144,6 +144,22 @@ describe("<sgds-tile-group>", () => {
       expect(await build("lg")).to.equal("");
     });
 
+    it("size md sets the control size from CSS, and size lg sets none", async () => {
+      const read = async (size: string) => {
+        const el = await fixture<SgdsTileGroup>(html`
+          <sgds-tile-group size=${size} style="--sgds-form-control-size-2-xs: 16px; --sgds-dimension-12: 12px">
+            <sgds-tile value="a"></sgds-tile>
+          </sgds-tile-group>
+        `);
+        await settle(el);
+        const style = getComputedStyle(tilesOf(el)[0]);
+        return ["--form-check-input-size", "--checkbox-check-size"].map(n => style.getPropertyValue(n).trim());
+      };
+      const md = await read("md");
+      md.forEach(v => expect(v).to.not.equal(""));
+      expect(await read("lg")).to.deep.equal(["", ""]);
+    });
+
     it("size md is applied to every tile", async () => {
       const el = await group({ size: "md" });
       tilesOf(el).forEach(t => expect(t.size).to.equal("md"));
@@ -187,6 +203,15 @@ describe("<sgds-tile-group>", () => {
       await settle(el);
       expect(tile.size).to.equal("md");
       expect(tile.mediaPosition).to.equal("top");
+    });
+
+    it("horizontal also sets the tile layout from CSS, so a tile in the group has it before it is hydrated", async () => {
+      const read = async (orientation: string) => {
+        const el = await group({ orientation });
+        return getComputedStyle(tilesOf(el)[0]).getPropertyValue("--tile-group-wrap").trim();
+      };
+      expect(await read("horizontal")).to.equal("wrap");
+      expect(await read("vertical")).to.equal("");
     });
 
     it("horizontal lays the tiles out in a row", async () => {

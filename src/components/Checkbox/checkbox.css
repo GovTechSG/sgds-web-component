@@ -1,6 +1,7 @@
 .form-check-input[type="checkbox"] {
   border-radius: var(--sgds-form-border-radius-subtle);
-  background-size: var(--sgds-dimension-16) var(--sgds-dimension-16);
+  background-size: var(--checkbox-check-size, var(--sgds-dimension-16))
+    var(--checkbox-check-size, var(--sgds-dimension-16));
 }
 
 .form-check-input[checked] {
@@ -37,5 +38,6 @@
 }
 
 :host([size="md"]) .form-check-input[type="checkbox"] {
-  background-size: var(--sgds-dimension-12, 12px) var(--sgds-dimension-12, 12px);
+  background-size: var(--checkbox-check-size, var(--sgds-dimension-12, 12px))
+    var(--checkbox-check-size, var(--sgds-dimension-12, 12px));
 }

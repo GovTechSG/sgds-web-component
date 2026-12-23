@@ -45,6 +45,18 @@ describe("<sgds-radio>", () => {
   });
 });
 
+describe("<sgds-radio> control size property", () => {
+  it("--form-check-input-size sets the box size, and the size attribute applies when it is unset", async () => {
+    const el = await fixture<SgdsRadio>(html`<sgds-radio value="a" size="md"></sgds-radio>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    const before = input.getBoundingClientRect().width;
+    el.style.setProperty("--form-check-input-size", "30px");
+    expect(input.getBoundingClientRect().width).to.equal(30);
+    el.style.removeProperty("--form-check-input-size");
+    expect(input.getBoundingClientRect().width).to.equal(before);
+  });
+});
+
 describe("<sgds-radio-group>", () => {
   it("is defined", () => {
     const el = document.createElement("sgds-radio-group");

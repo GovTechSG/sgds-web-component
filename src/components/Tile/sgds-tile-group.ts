@@ -18,7 +18,7 @@ export type { ISgdsTileGroupChangeEventDetail };
  * The `variant` of the group is applied to every tile, so the variants are never mixed. A `radio` group is single select, a `checkbox` group is multi select.
  * A `switch` group is multi select but is not a form control, and a `none` group holds action tiles. `size` and `orientation` are applied to every tile too.
  *
- * @slot default - Pass in `sgds-tile`. The group sets the variant, size and media position of each tile. Every tile needs a `value`, except in a `none` group.
+ * @slot default - Pass in `sgds-tile`. The group sets the `variant`, `size` and `mediaPosition` of each tile. Every tile needs a `value`, except in a `none` group.
  * @slot invalidIcon - The slot for invalid icon
  *
  * @event sgds-change - Emitted when the user changes the value of the tile group, by selecting or deselecting a tile.
@@ -137,7 +137,7 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
     this._updateInvalid();
   }
 
-  /** Sets the variant, size and media position of the tiles from the group. The tile ignores changes to them by the user. */
+  /** Sets the `variant`, `size` and `mediaPosition` of the tiles from the group. The tile ignores changes to them by the user. */
   @watch("variant", { waitUntilFirstUpdate: true })
   @watch("size", { waitUntilFirstUpdate: true })
   @watch("orientation", { waitUntilFirstUpdate: true })

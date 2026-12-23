@@ -7,7 +7,9 @@ A tile is a card that pairs media, a title and a description. Pick the tile for 
 - **Choose several options** → a [tile group](#choose-several) with `variant="checkbox"`.
 - **Turn settings on or off** → a [tile group](#switch-tiles) with `variant="switch"`, or a single `sgds-tile` with `variant="switch"`.
 
-For selection, always use `sgds-tile-group`. It sets the `variant`, `size` and media position of every tile, so a group never mixes variants, and it adds the label, hint text, validation and error message. A `variant`, `size` or `mediaPosition` set on a tile inside a group is overridden.
+For selection, always use `sgds-tile-group`. It sets the `variant`, `size` and `mediaPosition` of every tile, so a group never mixes variants, and it adds the label, hint text, validation and error message. A `variant`, `size` or `mediaPosition` set on a tile inside a group is overridden.
+
+> **SSR apps (Next.js, Nuxt, Angular SSR, etc.):** the checkbox, radio or switch of each tile in a group appears at hydration. To avoid it appearing late, write the same `variant` on each tile in the server markup. See [Server side rendering](#server-side-rendering).
 
 ## Action tile
 
@@ -92,3 +94,25 @@ Set `noValidate` on the group to turn off its built-in validation, then apply yo
 <Canvas of={TileStories.GroupDisabled}>
   <Story of={TileStories.GroupDisabled} />
 </Canvas>
+
+## Server side rendering
+
+On a server-rendered page, import the components that the tile draws inside itself, as well as the tile: `Checkbox`, `Radio` and `Switch`. Without them the control is drawn but never becomes interactive, so it does not show as checked when the tile is. This is the same reason an `sgds-icon` in the media slot needs its own import.
+
+```js
+import "@govtechsg/sgds-web-component/components/Tile/index.js";
+import "@govtechsg/sgds-web-component/components/Checkbox/index.js";
+import "@govtechsg/sgds-web-component/components/Radio/index.js";
+import "@govtechsg/sgds-web-component/components/Switch/index.js";
+```
+
+A tile group sets its tiles' `variant`, `size` and `mediaPosition` with JavaScript, which does not run on the server. So tiles in a group are laid out and sized correctly from CSS before hydration, and nothing extra is needed for that. The checkbox, radio or switch of each tile is added at hydration, so it appears a moment after the page loads.
+
+To avoid that, write the same `variant` on each tile in the server markup. It is optional, and it is the only attribute worth repeating.
+
+```html
+<sgds-tile-group variant="radio" name="plan" size="md">
+  <sgds-tile variant="radio" value="basic"><span slot="title">Basic</span></sgds-tile>
+  <sgds-tile variant="radio" value="pro"><span slot="title">Pro</span></sgds-tile>
+</sgds-tile-group>
+```

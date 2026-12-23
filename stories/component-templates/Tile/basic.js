@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 
-/** The default story is a tile group. The group sets the variant, size and media position of its tiles. */
+/** The default story is a tile group. The group sets the `variant`, `size` and `mediaPosition` of its tiles. */
 export const Template = ({
   variant,
   label,
