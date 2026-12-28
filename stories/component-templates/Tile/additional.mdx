@@ -109,7 +109,7 @@ Set `noValidate` on the group to turn off its built-in validation, then apply yo
 
 ## Server side rendering
 
-On a server-rendered page, import the components that the tile draws inside itself, as well as the tile: `Checkbox`, `Radio` and `Switch`. Without them the control is drawn but never becomes interactive, so it does not show as checked when the tile is. This is the same reason an `sgds-icon` in the media slot needs its own import.
+On a server-rendered page, import the components that the tile draws inside itself, as well as the tile: `Checkbox`, `Radio` and `Switch`. Without them the control is drawn but never becomes interactive, so it does not show as checked when the tile is. An `sgds-icon` you put in the `media` slot is your own markup, so import `Icon` as well, on any page.
 
 ```js
 import "@govtechsg/sgds-web-component/components/Tile/index.js";
