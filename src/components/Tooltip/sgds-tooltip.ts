@@ -91,11 +91,12 @@ export class SgdsTooltip extends SgdsElement {
   }
 
   private async updateFloatingPosition() {
-    if (!this._myTooltip.value || !this._tooltipBubble.value) return;
+    const bubble = this._tooltipBubble.value;
+    if (!this._myTooltip.value || !bubble) return;
 
     const { x, y, placement, strategy, middlewareData } = await computePosition(
       this._tooltipTargetElements[0],
-      this._tooltipBubble.value,
+      bubble,
       {
         strategy: "fixed" as Strategy,
         placement: this.placement,
@@ -103,9 +104,13 @@ export class SgdsTooltip extends SgdsElement {
       }
     );
 
-    this._tooltipBubble.value.setAttribute("data-placement", placement);
+    // The bubble is removed while the position is being computed when the tooltip is
+    // hidden in the meantime, so check it again before writing to it.
+    if (!this._tooltipBubble.value) return;
 
-    Object.assign(this._tooltipBubble.value.style, {
+    bubble.setAttribute("data-placement", placement);
+
+    Object.assign(bubble.style, {
       position: strategy,
       left: `${x}px`,
       top: `${y}px`
@@ -113,9 +118,9 @@ export class SgdsTooltip extends SgdsElement {
 
     const { referenceHidden, escaped } = middlewareData.hide || {};
     if (referenceHidden || escaped) {
-      this._tooltipBubble.value.style.visibility = "hidden";
+      bubble.style.visibility = "hidden";
     } else {
-      this._tooltipBubble.value.style.visibility = "visible";
+      bubble.style.visibility = "visible";
     }
   }
 

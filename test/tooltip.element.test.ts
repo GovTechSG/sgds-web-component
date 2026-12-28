@@ -37,6 +37,33 @@ describe("sgds-tooltip", () => {
     expect(tooltip).to.have.text("hello");
   });
 
+  it("does not raise an unhandled rejection when hidden while the position is being computed", async () => {
+    const el = await fixture<SgdsTooltip>(
+      html`<sgds-tooltip content="hello"><sgds-button>Hover me</sgds-button></sgds-tooltip>`
+    );
+
+    const rejections: unknown[] = [];
+    const onRejection = (event: PromiseRejectionEvent) => {
+      rejections.push(event.reason);
+      event.preventDefault();
+    };
+    window.addEventListener("unhandledrejection", onRejection);
+
+    try {
+      const shown = el.show();
+      await el.updateComplete;
+      el.hide();
+      await el.updateComplete;
+      await shown;
+      await nextFrame();
+      await nextFrame();
+    } finally {
+      window.removeEventListener("unhandledrejection", onRejection);
+    }
+
+    expect(rejections).to.deep.equal([]);
+  });
+
   it("when trigger=click, clicking outside of the element will trigger it to close", async () => {
     const el = await fixture<SgdsTooltip>(
       html`<sgds-tooltip trigger="click" content="hello"><sgds-button>Hover me</sgds-button></sgds-tooltip>`
