@@ -341,7 +341,7 @@ describe("<sgds-tile-group>", () => {
       expect(new FormData(form).has("n")).to.be.false;
       expect(tilesOf(el).map(t => t.checked)).to.deep.equal([true, false]);
       let clicks = 0;
-      el.addEventListener("sgds-click", () => clicks++);
+      el.addEventListener("click", () => clicks++);
       innerTile(tilesOf(el)[1]).click();
       expect(clicks).to.equal(1);
     });
@@ -527,10 +527,10 @@ describe("<sgds-tile-group>", () => {
   describe("keyboard", () => {
     it("a radio group has a single tab stop, the selected tile, or the first tile when none is selected", async () => {
       const el = await radioGroup();
-      expect(tilesOf(el).map(t => innerTile(t).getAttribute("tabindex"))).to.deep.equal(["0", "-1", "-1"]);
+      expect(tilesOf(el).map(t => innerTile(t).tabIndex)).to.deep.equal([0, -1, -1]);
       tilesOf(el)[2].click();
       await settle(el);
-      expect(tilesOf(el).map(t => innerTile(t).getAttribute("tabindex"))).to.deep.equal(["-1", "-1", "0"]);
+      expect(tilesOf(el).map(t => innerTile(t).tabIndex)).to.deep.equal([-1, -1, 0]);
     });
 
     it("Tab enters a radio group once and Shift+Tab leaves it backwards, on the selected tile", async () => {
@@ -562,7 +562,7 @@ describe("<sgds-tile-group>", () => {
         </sgds-tile-group>
       `);
       await settle(el);
-      expect(tilesOf(el).map(t => innerTile(t).getAttribute("tabindex"))).to.deep.equal(["0", "0"]);
+      expect(tilesOf(el).map(t => innerTile(t).tabIndex)).to.deep.equal([0, 0]);
     });
 
     it("arrow keys move the selection through a radio group and wrap around", async () => {

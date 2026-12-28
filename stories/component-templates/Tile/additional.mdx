@@ -2,7 +2,7 @@
 
 A tile is a card that pairs media, a title and a description. Pick the tile for the job, and use one kind of tile at a time. The variants are not meant to be mixed.
 
-- **Run an action or navigate** → an [action tile](#action-tile), one tile or several, each reacting to `sgds-click`.
+- **Run an action or navigate** → an [action tile](#action-tile), one tile or several, each reacting to `click`.
 - **Choose one of several options** → a [tile group](#choose-one) with `variant="radio"`.
 - **Choose several options** → a [tile group](#choose-several) with `variant="checkbox"`.
 - **Turn settings on or off** → a [tile group](#switch-tiles) with `variant="switch"`, or a single `sgds-tile` with `variant="switch"`.
@@ -13,9 +13,9 @@ For selection, always use `sgds-tile-group`. It sets the `variant`, `size` and `
 
 ## Action tile
 
-An action tile (`variant="none"`, the default) acts as a button. It is focusable and emits `sgds-click` when clicked, or activated with Enter or Space, so listen to it to run your action. It shows no checkbox, radio or switch, and does not take part in forms.
+An action tile (`variant="none"`, the default) is a native `<button>`. It is focusable and emits a `click` event when clicked, or activated with Enter or Space, so listen to `click` to run your action. `tile.click()` clicks it from code. It shows no checkbox, radio or switch, and does not take part in forms.
 
-`checked` on an action tile only draws the selected style, a 2px primary border, and is announced as a pressed button (`aria-pressed`). The tile never changes it by itself, so set it yourself, for example from `sgds-click`. A disabled tile is dimmed, shows a `not-allowed` cursor, is not focusable and emits no `sgds-click`.
+`checked` on an action tile only draws the selected style, a 2px primary border, and is announced as a pressed button (`aria-pressed`). The tile never changes it by itself, so set it yourself, for example from `click`. A disabled tile is dimmed, shows a `not-allowed` cursor, is not focusable and emits no `click`.
 
 <Canvas of={TileStories.ActionTile}>
   <Story of={TileStories.ActionTile} />

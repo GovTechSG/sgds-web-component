@@ -361,8 +361,10 @@ describe("<sgds-tile>", () => {
       it(`${variant} tile is a focusable ${variant} with aria-checked, and the inner control is inert`, async () => {
         const el = await fixture<SgdsTile>(html`<sgds-tile variant=${variant}><span slot="title">T</span></sgds-tile>`);
         const tile = el.shadowRoot!.querySelector(".tile")!;
+        // a native button, so it is a tab stop without a tabindex
+        expect(tile.localName).to.equal("button");
         expect(tile.getAttribute("role")).to.equal(variant);
-        expect(tile.getAttribute("tabindex")).to.equal("0");
+        expect((tile as HTMLElement).tabIndex).to.equal(0);
         expect(tile.getAttribute("aria-checked")).to.equal("false");
         const control = el.shadowRoot!.querySelector(`sgds-${variant}`)!;
         expect(control.hasAttribute("inert")).to.be.true;
@@ -373,19 +375,29 @@ describe("<sgds-tile>", () => {
       });
     });
 
-    it("variant none is a focusable button without aria-checked", async () => {
+    it("variant none is a native button without a role or aria-checked", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
-      const tile = el.shadowRoot!.querySelector(".tile")!;
-      expect(tile.getAttribute("role")).to.equal("button");
-      expect(tile.getAttribute("tabindex")).to.equal("0");
+      const tile = el.shadowRoot!.querySelector(".tile") as HTMLButtonElement;
+      expect(tile.localName).to.equal("button");
+      expect(tile.type).to.equal("button");
+      expect(tile.hasAttribute("role")).to.be.false;
+      expect(tile.tabIndex).to.equal(0);
       expect(tile.hasAttribute("aria-checked")).to.be.false;
     });
 
-    it("a disabled tile is not focusable and is aria-disabled", async () => {
+    it("ariaLabel sets the aria-label of the button, and there is none by default", async () => {
+      const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
+      const tile = el.shadowRoot!.querySelector(".tile") as HTMLButtonElement;
+      expect(tile.hasAttribute("aria-label")).to.be.false;
+      el.ariaLabel = "Apply for a grant";
+      await el.updateComplete;
+      expect(tile.getAttribute("aria-label")).to.equal("Apply for a grant");
+    });
+
+    it("a disabled tile is a disabled native button, so it is not focusable", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox" disabled></sgds-tile>`);
-      const tile = el.shadowRoot!.querySelector(".tile")!;
-      expect(tile.hasAttribute("tabindex")).to.be.false;
-      expect(tile.getAttribute("aria-disabled")).to.equal("true");
+      const tile = el.shadowRoot!.querySelector(".tile") as HTMLButtonElement;
+      expect(tile.disabled).to.be.true;
     });
 
     it("focus() focuses the tile", async () => {
@@ -466,15 +478,6 @@ describe("<sgds-tile>", () => {
       expect(el.checked).to.be.false;
     });
 
-    it("does not toggle when a slotted link is clicked", async () => {
-      const el = await fixture<SgdsTile>(
-        html`<sgds-tile variant="checkbox"><a href="#x" id="lnk">link</a></sgds-tile>`
-      );
-      (el.querySelector("#lnk") as HTMLElement).click();
-      await el.updateComplete;
-      expect(el.checked).to.be.false;
-    });
-
     it("does not toggle when disabled", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox" disabled></sgds-tile>`);
       (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
@@ -491,31 +494,23 @@ describe("<sgds-tile>", () => {
   });
 
   describe("action tile (variant none)", () => {
-    it("emits sgds-click when the tile is clicked", async () => {
+    it("emits a native click when the tile is clicked", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile><span slot="title">T</span>D</sgds-tile>`);
       let count = 0;
-      el.addEventListener("sgds-click", () => count++);
+      el.addEventListener("click", () => count++);
       (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
       expect(count).to.equal(1);
     });
 
     ["Enter", "Space"].forEach(key => {
-      it(`${key} emits a single sgds-click`, async () => {
+      it(`${key} emits a single native click`, async () => {
         const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
         let count = 0;
-        el.addEventListener("sgds-click", () => count++);
+        el.addEventListener("click", () => count++);
         el.focus();
         await sendKeys({ press: key });
         expect(count).to.equal(1);
       });
-    });
-
-    it("does not emit sgds-click when a slotted link is clicked", async () => {
-      const el = await fixture<SgdsTile>(html`<sgds-tile><a href="#x" id="lnk">link</a></sgds-tile>`);
-      let count = 0;
-      el.addEventListener("sgds-click", () => count++);
-      (el.querySelector("#lnk") as HTMLElement).click();
-      expect(count).to.equal(0);
     });
 
     it("does not emit sgds-change", async () => {
@@ -526,23 +521,12 @@ describe("<sgds-tile>", () => {
       expect(count).to.equal(0);
     });
 
-    it("selection tiles do not emit sgds-click", async () => {
-      const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"></sgds-tile>`);
-      let count = 0;
-      el.addEventListener("sgds-click", () => count++);
-      (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
-      expect(count).to.equal(0);
-    });
-
-    it("emits neither sgds-click nor a native click when disabled", async () => {
+    it("emits no click when disabled", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile disabled></sgds-tile>`);
-      let sgdsClicks = 0;
       let clicks = 0;
-      el.addEventListener("sgds-click", () => sgdsClicks++);
       el.addEventListener("click", () => clicks++);
       el.click();
       (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
-      expect(sgdsClicks).to.equal(0);
       expect(clicks).to.equal(0);
     });
 
@@ -556,24 +540,6 @@ describe("<sgds-tile>", () => {
   });
 
   describe("clicks from content inside the tile", () => {
-    const interactive: Record<string, string> = {
-      link: `<a href="#x" id="c">link</a>`,
-      button: `<button id="c">button</button>`,
-      input: `<input id="c" />`,
-      summary: `<details><summary id="c">summary</summary>x</details>`,
-      contenteditable: `<div contenteditable="true" id="c">edit</div>`,
-      "tabindex 0": `<div tabindex="0" id="c">focusable</div>`
-    };
-    Object.entries(interactive).forEach(([name, markup]) => {
-      it(`does not toggle when a slotted ${name} is clicked`, async () => {
-        const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"></sgds-tile>`);
-        el.insertAdjacentHTML("beforeend", markup);
-        (el.querySelector("#c") as HTMLElement).click();
-        await el.updateComplete;
-        expect(el.checked).to.be.false;
-      });
-    });
-
     it("toggles when non-interactive slotted content is clicked", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"><p id="c">text</p></sgds-tile>`);
       (el.querySelector("#c") as HTMLElement).click();
@@ -595,13 +561,13 @@ describe("<sgds-tile>", () => {
       expect(el.checked).to.be.true;
     });
 
-    it("an action tile inside a link still emits sgds-click", async () => {
+    it("an action tile inside a link still emits a click", async () => {
       const wrap = await fixture<HTMLElement>(
         html`<a href="#x" @click=${(e: Event) => e.preventDefault()}><sgds-tile></sgds-tile></a>`
       );
       const el = wrap.querySelector("sgds-tile") as SgdsTile;
       let count = 0;
-      el.addEventListener("sgds-click", () => count++);
+      el.addEventListener("click", () => count++);
       (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
       expect(count).to.equal(1);
     });
@@ -652,14 +618,6 @@ describe("<sgds-tile>", () => {
       });
     });
 
-    it("emits sgds-click once on an action tile", async () => {
-      const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
-      let count = 0;
-      el.addEventListener("sgds-click", () => count++);
-      el.click();
-      expect(count).to.equal(1);
-    });
-
     it("emits a single native click on the host", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
       let count = 0;
@@ -680,18 +638,26 @@ describe("<sgds-tile>", () => {
     });
   });
 
-  describe("title heading", () => {
-    it("wraps the title slot in an h6", async () => {
+  describe("title", () => {
+    it("wraps the title slot in a span, as a button may only hold phrasing content", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile><span slot="title">Title</span></sgds-tile>`);
-      const heading = el.shadowRoot!.querySelector("h6.tile-title") as HTMLElement;
-      expect(heading).to.exist;
-      expect(heading.hidden).to.be.false;
-      expect(heading.querySelector("slot[name='title']")).to.exist;
+      const title = el.shadowRoot!.querySelector(".tile-title") as HTMLElement;
+      expect(title.localName).to.equal("span");
+      expect(title.hidden).to.be.false;
+      expect(title.querySelector("slot[name='title']")).to.exist;
     });
 
-    it("hides the heading when there is no title so no empty heading is exposed", async () => {
+    it("hides the title wrapper when there is no title", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile>Description only</sgds-tile>`);
-      expect((el.shadowRoot!.querySelector("h6.tile-title") as HTMLElement).hidden).to.be.true;
+      expect((el.shadowRoot!.querySelector(".tile-title") as HTMLElement).hidden).to.be.true;
+    });
+
+    it("renders no block elements inside the button", async () => {
+      const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"><span slot="title">T</span>D</sgds-tile>`);
+      const blocks = el.shadowRoot!.querySelectorAll(
+        ".tile div, .tile h1, .tile h2, .tile h3, .tile h4, .tile h5, .tile h6, .tile p"
+      );
+      expect(blocks.length).to.equal(0);
     });
   });
 
