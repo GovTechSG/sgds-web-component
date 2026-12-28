@@ -35,7 +35,7 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   };
 
   /** The value of the tile group. A radio tile group holds the value of the selected tile. A checkbox tile group consolidates the values of its checked tiles into a single string with semi-colon delimiter. */
-  @property({ reflect: true }) value = "";
+  @property({ type: String, reflect: true }) value = "";
 
   /** Feedback text for error state when validated */
   @property({ type: String, reflect: true }) invalidFeedback = "";
