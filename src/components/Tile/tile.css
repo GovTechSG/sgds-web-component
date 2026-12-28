@@ -130,7 +130,7 @@ slot:not([name])::slotted(*) {
   cursor: pointer;
 }
 
-/* Selected, for every variant. For the none variant it is set by the consumer through checked. Invalid takes priority.
+/* Selected, for every variant. For the button variant it is set by the consumer through checked. Invalid takes priority.
    It comes after the hover rule on purpose, they have equal specificity, so a selected tile keeps the primary colour on hover.
    The border grows by 1px per side, so take it from the padding to avoid shifting the layout */
 :host([checked]) .tile:not(.is-invalid) {
