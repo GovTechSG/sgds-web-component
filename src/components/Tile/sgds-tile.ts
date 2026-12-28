@@ -44,7 +44,7 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   /** The size of the tile. `lg` (default) has more padding, space between the elements, larger text and a larger checkbox or radio than `md`. Set by `sgds-tile-group` when the tile is in a group, and can't be changed there. */
   @property({ type: String, reflect: true }) size: "lg" | "md" = "lg";
 
-  /** Draws the tile in its selected state, with a primary 2px border. For `checkbox`, `radio` and `switch` it also checks the control on the right. For `button` it only sets the style, and the consumer decides when, for example from `click`. A selected `button` tile is announced as a pressed button. */
+  /** Draws the tile in its selected state. For `checkbox`, `radio` and `switch` it also checks the control on the right. For `button` it only sets the style, and the consumer decides when, for example from `click`. A selected `button` tile is announced as a pressed button. */
   @property({ type: Boolean, reflect: true }) checked = false;
 
   /** Value submitted in FormData when a checkbox or radio tile is checked. Not used by `button` and `switch` tiles. Defaults to `"on"` when not set, matching native checkbox behaviour. When unchecked, the key is absent from FormData. */

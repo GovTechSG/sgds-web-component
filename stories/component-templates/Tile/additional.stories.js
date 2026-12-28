@@ -27,7 +27,7 @@ export const ActionTile = {
   tags: []
 };
 
-const ActionTileLayoutTemplate = () => html`
+const ActionTileMediaPositionTemplate = () => html`
   <div style="display: grid; gap: 16px; max-width: 480px">
     <sgds-tile
       >${media}<span slot="title">Media at start (default)</span>Media on the left of the information</sgds-tile
@@ -35,13 +35,27 @@ const ActionTileLayoutTemplate = () => html`
     <sgds-tile mediaPosition="top">
       ${media}<span slot="title">Media at top</span>Media above the information
     </sgds-tile>
-    <sgds-tile size="md">${media}<span slot="title">Size md</span>Less padding, space and smaller text</sgds-tile>
   </div>
 `;
 
-export const ActionTileLayout = {
-  render: ActionTileLayoutTemplate.bind({}),
-  name: "Action tile: media position and size",
+export const ActionTileMediaPosition = {
+  render: ActionTileMediaPositionTemplate.bind({}),
+  name: "Action tile: media position",
+  args: {},
+  parameters: {},
+  tags: []
+};
+
+const ActionTileSizeTemplate = () => html`
+  <div style="display: grid; gap: 16px; max-width: 480px">
+    <sgds-tile>${media}<span slot="title">Size lg (default)</span>More padding and larger text</sgds-tile>
+    <sgds-tile size="md">${media}<span slot="title">Size md</span>Less padding and smaller text</sgds-tile>
+  </div>
+`;
+
+export const ActionTileSize = {
+  render: ActionTileSizeTemplate.bind({}),
+  name: "Action tile: size",
   args: {},
   parameters: {},
   tags: []
@@ -212,13 +226,13 @@ export const GroupNoValidate = {
   tags: []
 };
 
-const GroupLayoutTemplate = () => html`
+const GroupOrientationTemplate = () => html`
   <div style="display: grid; gap: 24px">
-    <sgds-tile-group variant="checkbox" label="Vertical, size lg" hintText="The default" name="vertical">
+    <sgds-tile-group variant="checkbox" label="Vertical" hintText="The default" name="vertical">
       <sgds-tile value="a">${media}<span slot="title">Support</span>Round the clock help</sgds-tile>
       <sgds-tile value="b">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
     </sgds-tile-group>
-    <sgds-tile-group variant="radio" label="Horizontal, size md" orientation="horizontal" size="md" name="horizontal">
+    <sgds-tile-group variant="radio" label="Horizontal" orientation="horizontal" name="horizontal">
       <sgds-tile value="a">${media}<span slot="title">Basic</span>For individuals</sgds-tile>
       <sgds-tile value="b">${media}<span slot="title">Standard</span>For small teams</sgds-tile>
       <sgds-tile value="c">${media}<span slot="title">Premium</span>For organisations</sgds-tile>
@@ -226,9 +240,30 @@ const GroupLayoutTemplate = () => html`
   </div>
 `;
 
-export const GroupLayout = {
-  render: GroupLayoutTemplate.bind({}),
-  name: "Tile group: size and orientation",
+export const GroupOrientation = {
+  render: GroupOrientationTemplate.bind({}),
+  name: "Tile group: orientation",
+  args: {},
+  parameters: {},
+  tags: []
+};
+
+const GroupSizeTemplate = () => html`
+  <div style="display: grid; gap: 24px; max-width: 480px">
+    <sgds-tile-group variant="checkbox" label="Size lg" hintText="The default" name="size-lg">
+      <sgds-tile value="a">${media}<span slot="title">Support</span>Round the clock help</sgds-tile>
+      <sgds-tile value="b">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
+    </sgds-tile-group>
+    <sgds-tile-group variant="checkbox" label="Size md" size="md" name="size-md">
+      <sgds-tile value="a">${media}<span slot="title">Support</span>Round the clock help</sgds-tile>
+      <sgds-tile value="b">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
+    </sgds-tile-group>
+  </div>
+`;
+
+export const GroupSize = {
+  render: GroupSizeTemplate.bind({}),
+  name: "Tile group: size",
   args: {},
   parameters: {},
   tags: []
