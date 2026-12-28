@@ -137,11 +137,19 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
     this._updateInvalid();
   }
 
+  /** Applies the layout once per update, however many of these change together. The first one is applied on slotchange. */
+  willUpdate(changedProperties: PropertyValueMap<this>) {
+    super.willUpdate(changedProperties);
+    if (
+      this.hasUpdated &&
+      (changedProperties.has("variant") || changedProperties.has("size") || changedProperties.has("orientation"))
+    ) {
+      this._applyLayout();
+    }
+  }
+
   /** Sets the `variant`, `size` and `mediaPosition` of the tiles from the group. The tile ignores changes to them by the user. */
-  @watch("variant", { waitUntilFirstUpdate: true })
-  @watch("size", { waitUntilFirstUpdate: true })
-  @watch("orientation", { waitUntilFirstUpdate: true })
-  _applyLayout() {
+  private _applyLayout() {
     const mediaPosition = this.orientation === "horizontal" ? "top" : "start";
     this._tiles.forEach(tile => (tile.groupLayout = { variant: this.variant, size: this.size, mediaPosition }));
   }

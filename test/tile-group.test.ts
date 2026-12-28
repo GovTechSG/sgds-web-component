@@ -92,6 +92,19 @@ describe("<sgds-tile-group>", () => {
       return el;
     };
 
+    it("applies the layout to the tiles once when variant, size and orientation change together", async () => {
+      const el = await group();
+      const applyLayout = sinon.spy(el as unknown as { _applyLayout: () => void }, "_applyLayout");
+      el.variant = "radio";
+      el.size = "md";
+      el.orientation = "horizontal";
+      await el.updateComplete;
+      expect(applyLayout.callCount).to.equal(1);
+      tilesOf(el).forEach(t => {
+        expect([t.variant, t.size, t.mediaPosition]).to.deep.equal(["radio", "md", "top"]);
+      });
+    });
+
     it("defaults to size lg and orientation vertical, with the tile media at the start", async () => {
       const el = await group();
       expect(el.size).to.equal("lg");
