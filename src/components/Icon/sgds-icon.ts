@@ -1,4 +1,4 @@
-import { nothing } from "lit";
+import { html, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import type { TemplateResult } from "lit";
 import { iconRegistry } from "./icon-registry";
@@ -28,7 +28,7 @@ export class SgdsIcon extends SgdsElement {
 
   willUpdate(changedProperties: Map<string, unknown>) {
     // Skip during first update (SSR hydration) — icon loads in firstUpdated instead.
-    // This ensures server and client both render `nothing` on first paint.
+    // This ensures server and client both render the same placeholder on first paint.
     if (!this.hasUpdated) return;
     if (changedProperties.has("name")) {
       this._loadIcon(this.name);
@@ -83,7 +83,13 @@ export class SgdsIcon extends SgdsElement {
   }
 
   render() {
-    return this._icon ?? nothing;
+    if (this._icon) return this._icon;
+    // The svg is loaded on the client after the first render, so it is not in the server HTML.
+    // The registry is available on the server too, so a registered name gets a placeholder that holds the icon's box until the svg replaces it.
+    // An unknown name gets nothing from the first render, so nothing appears and then disappears.
+    return this.name && Object.prototype.hasOwnProperty.call(iconRegistry, this.name)
+      ? html`<span class="icon-placeholder" aria-hidden="true"></span>`
+      : nothing;
   }
 }
 
