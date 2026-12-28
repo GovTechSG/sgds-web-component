@@ -2,7 +2,7 @@
 
 A tile is a card that pairs media, a title and a description. Pick the tile for the job, and use one kind of tile at a time. The variants are not meant to be mixed.
 
-- **Run an action or navigate** → an [action tile](#action-tile), one tile or several, each reacting to `sgds-click`.
+- **Run an action or navigate** → an [action tile](#action-tile), one tile or several, each reacting to `click`.
 - **Choose one of several options** → a [tile group](#choose-one) with `variant="radio"`.
 - **Choose several options** → a [tile group](#choose-several) with `variant="checkbox"`.
 - **Turn settings on or off** → a [tile group](#switch-tiles) with `variant="switch"`, or a single `sgds-tile` with `variant="switch"`.
@@ -13,24 +13,28 @@ For selection, always use `sgds-tile-group`. It sets the `variant`, `size` and `
 
 ## Action tile
 
-An action tile (`variant="none"`, the default) acts as a button. It is focusable and emits `sgds-click` when clicked, or activated with Enter or Space, so listen to it to run your action. It shows no checkbox, radio or switch, and does not take part in forms.
+An action tile (`variant="button"`, the default) is a native `<button>`. It is focusable and emits a `click` event when clicked, or activated with Enter or Space, so listen to `click` to run your action. `tile.click()` clicks it from code. It shows no checkbox, radio or switch, and does not take part in forms.
 
-`checked` on an action tile only draws the selected style, a 2px primary border, and is announced as a pressed button (`aria-pressed`). The tile never changes it by itself, so set it yourself, for example from `sgds-click`. A disabled tile is dimmed, shows a `not-allowed` cursor, is not focusable and emits no `sgds-click`.
+`checked` on an action tile only draws the selected style and is announced as a pressed button. The tile never changes it by itself, so set it yourself, for example from `click`. A disabled tile is not focusable and emits no `click`.
 
 <Canvas of={TileStories.ActionTile}>
   <Story of={TileStories.ActionTile} />
 </Canvas>
 
-### Media position and size
+### Media position
 
-A standalone tile has full control of `mediaPosition` and `size`. With `mediaPosition="start"` (default) the media sits on the left of the information. With `top`, the media sits above the information, and a checkbox, radio or switch stays on the right of the media.
+A standalone tile has full control of `mediaPosition`. With `mediaPosition="start"` (default) the media sits on the left of the information. With `top`, the media sits above the information, and a checkbox, radio or switch stays on the right of the media.
 
-`size` sets the density. `lg` (default) uses `--sgds-padding-md` for the padding, `--sgds-gap-sm` between the media and the content and `--sgds-gap-2-xs` between the title and the description. `md` uses `--sgds-padding-sm`, `--sgds-gap-xs` and no gap between the title and the description.
+<Canvas of={TileStories.ActionTileMediaPosition}>
+  <Story of={TileStories.ActionTileMediaPosition} />
+</Canvas>
 
-The checkbox or radio inside the tile uses the same size, while the switch is always `sm`. The text size follows the size as well. With `lg` the title uses `--sgds-font-size-label-md` and `--sgds-line-height-xs`, and the description uses `--sgds-font-size-label-sm` and `--sgds-line-height-2-xs`. With `md` the title uses `--sgds-font-size-label-sm` and `--sgds-line-height-2-xs`, and the description uses `--sgds-font-size-label-xs` and `--sgds-line-height-3-xs`. The typography stays locked, so slotted content can't override it.
+### Size
 
-<Canvas of={TileStories.ActionTileLayout}>
-  <Story of={TileStories.ActionTileLayout} />
+A standalone tile has full control of `size`. It is `lg` (default) or `md`. `md` is more compact: less padding and spacing, and smaller text. The checkbox or radio inside the tile follows the size.
+
+<Canvas of={TileStories.ActionTileSize}>
+  <Story of={TileStories.ActionTileSize} />
 </Canvas>
 
 ## Choose one
@@ -63,17 +67,25 @@ A `sgds-tile-group` with `variant="switch"` lists several settings. It tracks th
 
 ## Layout
 
-`size` on the group sets the size of every tile, and also the gap of the group: `--sgds-form-gap-lg` for `lg` and `--sgds-form-gap-md` for `md`. `orientation` sets the layout: `vertical` (default) stacks the tiles with the media of each at its start, and `horizontal` puts the tiles in a row with the media of each on top. The group owns these settings, so `variant`, `size` and `mediaPosition` on a tile in a group are overridden.
+`orientation` sets the layout of the group: `vertical` (default) stacks the tiles with the media of each at its start, and `horizontal` puts the tiles in a row with the media of each on top. The group sets the `mediaPosition` of its tiles from it, so a `mediaPosition` set on a tile in a group is overridden.
 
-<Canvas of={TileStories.GroupLayout}>
-  <Story of={TileStories.GroupLayout} />
+<Canvas of={TileStories.GroupOrientation}>
+  <Story of={TileStories.GroupOrientation} />
+</Canvas>
+
+## Group size
+
+`size` on the group is `lg` (default) or `md`. It sets the size of every tile and the spacing between them, so a `size` set on a tile in a group is overridden.
+
+<Canvas of={TileStories.GroupSize}>
+  <Story of={TileStories.GroupSize} />
 </Canvas>
 
 ## Validation
 
 `required` on a radio or checkbox group means a radio group needs a selected tile and a checkbox group needs at least one checked tile. The group is validated when focus leaves it, when the form is submitted and when the user changes the selection.
 
-Add `hasFeedback` to show the invalid style, a 2px red border, on the tiles and the error message below them. The message is `invalidFeedback`, or the browser's message when it is not set. The group submits its `value` under its own `name`, and its tiles submit nothing. It emits `sgds-change` with `{ value }` when the user changes the selection, and the `sgds-change` of each tile is stopped at the group.
+Add `hasFeedback` to show the invalid style on the tiles and the error message below them. The message is `invalidFeedback`, or the browser's message when it is not set. The group submits its `value` under its own `name`, and its tiles submit nothing. It emits `sgds-change` with `{ value }` when the user changes the selection, and the `sgds-change` of each tile is stopped at the group.
 
 <Canvas of={TileStories.GroupValidation}>
   <Story of={TileStories.GroupValidation} />

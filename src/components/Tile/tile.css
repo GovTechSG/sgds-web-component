@@ -19,6 +19,13 @@
   --tile-control-margin: var(--tile-group-control-margin, var(--tile-media-gap));
   --tile-info-order: var(--tile-group-info-order, 0);
   --tile-info-basis: var(--tile-group-info-basis, auto);
+  /* The tile is a native button. Reset what the browser gives a button, and fill the width as a block would */
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
   display: flex;
   flex-wrap: var(--tile-wrap);
   align-items: var(--tile-align);
@@ -123,7 +130,7 @@ slot:not([name])::slotted(*) {
   cursor: pointer;
 }
 
-/* Selected, for every variant. For the none variant it is set by the consumer through checked. Invalid takes priority.
+/* Selected, for every variant. For the button variant it is set by the consumer through checked. Invalid takes priority.
    It comes after the hover rule on purpose, they have equal specificity, so a selected tile keeps the primary colour on hover.
    The border grows by 1px per side, so take it from the padding to avoid shifting the layout */
 :host([checked]) .tile:not(.is-invalid) {

@@ -13,13 +13,12 @@ import SgdsSwitch from "../Switch/sgds-switch";
 import tileStyle from "./tile.css";
 
 /**
- * @summary Tile is a card-like container that pairs media and text. It has two behaviours. As an action tile (`variant="none"`) it acts as a button and emits `sgds-click`. As a selection tile (`variant="checkbox"`, `"radio"` or `"switch"`) it shows a checkbox, radio or switch on the right and emits `sgds-change`. Checkbox and radio tiles are form controls that take part in form submission and validation. A switch tile is not a form control, like `sgds-switch`: it only toggles and emits `sgds-change`.
+ * @summary Tile is a card-like container that pairs media and text. It has two behaviours. As an action tile (`variant="button"`) it is a native button, so listen to `click`. As a selection tile (`variant="checkbox"`, `"radio"` or `"switch"`) it shows a checkbox, radio or switch on the right and emits `sgds-change`. Checkbox and radio tiles are form controls that take part in form submission and validation. A switch tile is not a form control, like `sgds-switch`: it only toggles and emits `sgds-change`.
  *
  * @slot media - The media of the tile, e.g. an icon, image or avatar.
  * @slot title - The title of the tile.
  * @slot default - The description of the tile.
  *
- * @event sgds-click - Emitted when an enabled action tile (`variant="none"`) is clicked, or activated with Enter or Space. Not emitted while the tile is disabled.
  * @event sgds-change - Emitted when the user changes the checked state of a selection tile (`checkbox`, `radio` or `switch`).
  * @event sgds-focus - Emitted when the tile is in focus.
  * @event sgds-blur - Emitted when the tile is not in focus.
@@ -36,8 +35,8 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
     "sgds-switch": SgdsSwitch
   };
 
-  /** The behaviour of the tile. In a `sgds-tile-group` the group sets it and it can't be changed on the tile. `none` is an action tile that acts as a button, shows no checkbox, radio or switch and does not take part in forms. `checkbox`, `radio` and `switch` are selection tiles that render that control on the right. Only `checkbox` and `radio` take part in forms; `switch` does not submit a value or validate. */
-  @property({ type: String, reflect: true }) variant: "none" | "checkbox" | "radio" | "switch" = "none";
+  /** The behaviour of the tile. In a `sgds-tile-group` the group sets it and it can't be changed on the tile. `button` is an action tile that acts as a button, shows no checkbox, radio or switch and does not take part in forms. `checkbox`, `radio` and `switch` are selection tiles that render that control on the right. Only `checkbox` and `radio` take part in forms; `switch` does not submit a value or validate. */
+  @property({ type: String, reflect: true }) variant: "button" | "checkbox" | "radio" | "switch" = "button";
 
   /** The layout of the tile. `start` places the media on the left of the info; `top` places the media above the info. Set by `sgds-tile-group` from its `orientation` when the tile is in a group, and can't be changed there. */
   @property({ type: String, reflect: true }) mediaPosition: "start" | "top" = "start";
@@ -45,13 +44,13 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   /** The size of the tile. `lg` (default) has more padding, space between the elements, larger text and a larger checkbox or radio than `md`. Set by `sgds-tile-group` when the tile is in a group, and can't be changed there. */
   @property({ type: String, reflect: true }) size: "lg" | "md" = "lg";
 
-  /** Draws the tile in its selected state, with a primary 2px border. For `checkbox`, `radio` and `switch` it also checks the control on the right. For `none` it only sets the style, and the consumer decides when, for example from `sgds-click`. A selected `none` tile is announced as a pressed button. */
+  /** Draws the tile in its selected state. For `checkbox`, `radio` and `switch` it also checks the control on the right. For `button` it only sets the style, and the consumer decides when, for example from `click`. A selected `button` tile is announced as a pressed button. */
   @property({ type: Boolean, reflect: true }) checked = false;
 
-  /** Value submitted in FormData when a checkbox or radio tile is checked. Not used by `none` and `switch` tiles. Defaults to `"on"` when not set, matching native checkbox behaviour. When unchecked, the key is absent from FormData. */
+  /** Value submitted in FormData when a checkbox or radio tile is checked. Not used by `button` and `switch` tiles. Defaults to `"on"` when not set, matching native checkbox behaviour. When unchecked, the key is absent from FormData. */
   @property({ type: String, reflect: true }) value: string;
 
-  /** Makes a checkbox or radio tile a required field, i.e. it must be checked. Has no effect on `none` and `switch` tiles. */
+  /** Makes a checkbox or radio tile a required field, i.e. it must be checked. Has no effect on `button` and `switch` tiles. */
   @property({ type: Boolean, reflect: true }) required = false;
 
   /** Disables native and sgds validation for the tile. */
@@ -59,6 +58,9 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
 
   /** Allows the invalid style to be visible on the tile. The tile has no invalid text feedback */
   @property({ type: Boolean, reflect: true }) hasFeedback = false;
+
+  /** The accessible label of the tile. By default the tile is named by its title and description. Set it to name the tile differently, for example when it only has media. */
+  @property({ type: String }) ariaLabel: string;
 
   /** @internal Gets or sets the default value used to reset this element. The initial value corresponds to the one originally specified in the HTML that created this element. */
   @defaultValue("checked")
@@ -79,20 +81,20 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
 
   /** @internal Set by sgds-tile-group. While set, it decides `variant`, `size` and `mediaPosition`, and the user can't change them on the tile. */
   @property({ attribute: false }) groupLayout?: {
-    variant: "none" | "checkbox" | "radio" | "switch";
+    variant: "button" | "checkbox" | "radio" | "switch";
     size: "lg" | "md";
     mediaPosition: "start" | "top";
   };
 
-  /** @internal The focusable, interactive element of the tile */
-  @query(".tile") private _tile: HTMLElement;
+  /** @internal The focusable, interactive element of the tile, a native button */
+  @query(".tile") private _tile: HTMLButtonElement;
 
   /** @internal */
   private readonly hasSlotController = new HasSlotController(this, "title");
 
   /** Whether the tile is a selection tile, which renders a control and toggles `checked` */
   private get _isSelectionVariant() {
-    return this.variant !== "none";
+    return this.variant !== "button";
   }
 
   /** Whether the tile is a form control, taking part in form submission and validation. A switch is a toggle only, like `sgds-switch`. */
@@ -160,21 +162,6 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
     }
   }
 
-  /**
-   * Whether a click came from interactive content inside the tile, such as a slotted link or button, which must keep its own behaviour.
-   * Uses `tabIndex >= 0`, which the browser sets for natively focusable elements and for anything given a tabindex, so no list of tags is needed. Editable content reports -1, so it is checked separately.
-   * Only nodes between the target and the tile are checked. The path continues into the tile's ancestors, which are not the tile's content.
-   */
-  private _isFromInteractiveContent(e: Event) {
-    const path = e.composedPath();
-    const insideTile = path.slice(0, path.indexOf(this._tile));
-    return insideTile.some(
-      node =>
-        (node instanceof HTMLElement || node instanceof SVGElement) &&
-        (node.tabIndex >= 0 || (node instanceof HTMLElement && node.isContentEditable))
-    );
-  }
-
   /** Sets the checked state as the user would. A radio can be checked but not unchecked by the user. */
   private _toggle() {
     const next = this.variant === "radio" ? true : !this.checked;
@@ -189,20 +176,10 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
     });
   }
 
-  private _handleTileClick(e: MouseEvent) {
-    if (this.disabled || this._isFromInteractiveContent(e)) return;
-    this._isSelectionVariant ? this._toggle() : this.emit("sgds-click");
-  }
-
-  private _handleTileKeyDown(e: KeyboardEvent) {
-    if (this.disabled || e.target !== this._tile) return;
-    const hasModifier = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
-    if (hasModifier) return;
-    // Space and Enter activate every variant. Enter matches sgds-checkbox and sgds-switch, which also toggle on it.
-    if (e.key === " " || e.key === "Enter") {
-      e.preventDefault();
-      this._isSelectionVariant ? this._toggle() : this.emit("sgds-click");
-    }
+  /** A selection tile toggles. An action tile has nothing to do, as the native click of its button is the event. */
+  private _handleTileClick() {
+    if (this.disabled || !this._isSelectionVariant) return;
+    this._toggle();
   }
 
   /** @internal A disabled tile must not emit a native click to its consumers, even though its host still shows the not-allowed cursor */
@@ -234,7 +211,7 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
     this.emit("sgds-blur");
   }
 
-  /** Simulates a user click on the tile. A selection tile toggles and an action tile emits `sgds-click`. Does nothing when disabled. */
+  /** Simulates a user click on the tile, as the native button does. A selection tile toggles. Does nothing when disabled. */
   public click() {
     this._tile?.click();
   }
@@ -277,7 +254,7 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
 
   /**
    * The inner controls only display the tile's state. They are inert and hidden from assistive technology,
-   * as the tile itself is the interactive element (role, focus, click and keyboard).
+   * as the tile itself, a native button, is the interactive element (role, focus, click and keyboard).
    */
   private _renderControl(displayFeedbackStyle: boolean) {
     switch (this.variant) {
@@ -315,37 +292,39 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
 
   render() {
     const displayFeedbackStyle = this.hasFeedback;
-    const media = html`<div class="tile-media" role="presentation"><slot name="media"></slot></div>`;
+    // The tile is a button, which may only contain phrasing content, so the structure uses spans
+    const media = html`<span class="tile-media" role="presentation"><slot name="media"></slot></span>`;
     const control = this._isSelectionVariant
-      ? html`<div class="tile-control">${this._renderControl(displayFeedbackStyle)}</div>`
+      ? html`<span class="tile-control">${this._renderControl(displayFeedbackStyle)}</span>`
       : nothing;
-    const info = html`<div class="tile-info">
-      <h6 class="tile-title" ?hidden=${!this._hasTitle}><slot name="title"></slot></h6>
+    const info = html`<span class="tile-info">
+      <span class="tile-title" role="presentation" ?hidden=${!this._hasTitle}><slot name="title"></slot></span>
       <slot></slot>
-    </div>`;
+    </span>`;
 
     return html`
-      <div
+      <button
+        type="button"
         class=${classMap({
           tile: true,
           "media-top": this.mediaPosition === "top",
           "media-start": this.mediaPosition !== "top",
           "is-invalid": displayFeedbackStyle && this.invalid
         })}
-        role=${this._isSelectionVariant ? this.variant : "button"}
-        tabindex=${ifDefined(this.disabled ? undefined : this.tabbable ? "0" : "-1")}
+        role=${ifDefined(this._isSelectionVariant ? this.variant : undefined)}
+        tabindex=${ifDefined(this.tabbable ? undefined : "-1")}
+        aria-label=${ifDefined(this.ariaLabel)}
+        ?disabled=${this.disabled}
         aria-checked=${ifDefined(this._isSelectionVariant ? String(this.checked) : undefined)}
         aria-pressed=${ifDefined(!this._isSelectionVariant && this.checked ? "true" : undefined)}
-        aria-disabled=${ifDefined(this.disabled ? "true" : undefined)}
         aria-required=${ifDefined(this._isFormVariant && this.required ? "true" : undefined)}
         aria-invalid=${ifDefined(this._isFormVariant && this.invalid ? "true" : undefined)}
         @click=${this._handleTileClick}
-        @keydown=${this._handleTileKeyDown}
         @focus=${this._handleFocus}
         @blur=${this._handleBlur}
       >
         ${media}${info}${control}
-      </div>
+      </button>
       <input
         type="checkbox"
         hidden

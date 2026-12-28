@@ -3,12 +3,12 @@
 <link href="../src/themes/night.css" rel="stylesheet" type="text/css" />
 <link href="../src/css/sgds.css" rel="stylesheet" type="text/css" />
 
-<h3>Action tile (variant none)</h3>
+<h3>Action tile (variant button)</h3>
 <div style="display: grid; gap: 16px; max-width: 480px">
   <sgds-tile id="action-tile">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Action tile</span>
-    Click it, or focus it and press Enter or Space
+    A native button. Click it, or focus it and press Enter or Space
   </sgds-tile>
   <pre id="action-output">Not clicked yet</pre>
 </div>
@@ -39,13 +39,13 @@
 </div>
 <script>
   const selectableActionTile = document.getElementById("selectable-action-tile");
-  selectableActionTile.addEventListener("sgds-click", () => {
+  selectableActionTile.addEventListener("click", () => {
     selectableActionTile.checked = !selectableActionTile.checked;
   });
 </script>
 <script>
   let clicks = 0;
-  document.getElementById("action-tile").addEventListener("sgds-click", () => {
+  document.getElementById("action-tile").addEventListener("click", () => {
     document.getElementById("action-output").textContent = "Clicked " + ++clicks + " time(s)";
   });
 </script>
@@ -97,36 +97,6 @@
     Description text
   </sgds-tile>
 </div>
-
-<h3>Interactive content inside a tile</h3>
-<p>Clicking the link follows it only. Clicking anywhere else on the tile still toggles or activates it.</p>
-<div style="display: grid; gap: 16px; max-width: 480px">
-  <sgds-tile variant="checkbox" name="with-link">
-    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
-    <span slot="title">Checkbox with a link</span>
-    I agree to the
-    <sgds-link><a href="https://www.tech.gov.sg" target="_blank" rel="noreferrer">terms of use</a></sgds-link>
-  </sgds-tile>
-  <sgds-tile variant="switch">
-    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
-    <span slot="title">Switch with a link</span>
-    Read the
-    <sgds-link><a href="https://www.tech.gov.sg" target="_blank" rel="noreferrer">documentation</a></sgds-link>
-  </sgds-tile>
-  <sgds-tile id="action-link-tile">
-    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
-    <span slot="title">Action tile with a link</span>
-    Opens a dialog, or
-    <sgds-link><a href="https://www.tech.gov.sg" target="_blank" rel="noreferrer">go to the website</a></sgds-link>
-  </sgds-tile>
-  <pre id="action-link-output">Not activated yet</pre>
-</div>
-<script>
-  let linkTileClicks = 0;
-  document.getElementById("action-link-tile").addEventListener("sgds-click", () => {
-    document.getElementById("action-link-output").textContent = "sgds-click " + ++linkTileClicks + " time(s)";
-  });
-</script>
 
 <h3>Disabled</h3>
 <div style="display: grid; gap: 16px; max-width: 480px">

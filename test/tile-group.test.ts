@@ -236,7 +236,7 @@ describe("<sgds-tile-group>", () => {
       tilesOf(el).forEach(t => expect(t.variant).to.equal("checkbox"));
     });
 
-    ["none", "checkbox", "radio", "switch"].forEach(variant => {
+    ["button", "checkbox", "radio", "switch"].forEach(variant => {
       it(`applies variant ${variant} to every tile and the user can't change it on a tile`, async () => {
         const el = await fixture<SgdsTileGroup>(html`
           <sgds-tile-group variant=${variant}>
@@ -247,7 +247,7 @@ describe("<sgds-tile-group>", () => {
         await settle(el);
         tilesOf(el).forEach(t => expect(t.variant).to.equal(variant));
         const tile = tilesOf(el)[0];
-        tile.variant = variant === "none" ? "radio" : "none";
+        tile.variant = variant === "button" ? "radio" : "button";
         await tile.updateComplete;
         expect(tile.variant).to.equal(variant);
       });
@@ -275,9 +275,9 @@ describe("<sgds-tile-group>", () => {
       document.body.appendChild(tile);
       tile.size = "lg";
       tile.mediaPosition = "start";
-      tile.variant = "none";
+      tile.variant = "button";
       await tile.updateComplete;
-      expect([tile.variant, tile.size, tile.mediaPosition]).to.deep.equal(["none", "lg", "start"]);
+      expect([tile.variant, tile.size, tile.mediaPosition]).to.deep.equal(["button", "lg", "start"]);
       tile.remove();
     });
 
@@ -325,10 +325,10 @@ describe("<sgds-tile-group>", () => {
       expect(el.value).to.equal("b");
     });
 
-    it("a none group holds action tiles: no value, no validation, tiles keep their checked style", async () => {
+    it("a button group holds action tiles: no value, no validation, tiles keep their checked style", async () => {
       const form = await fixture<HTMLFormElement>(html`
         <form>
-          <sgds-tile-group variant="none" name="n" required>
+          <sgds-tile-group variant="button" name="n" required>
             <sgds-tile checked></sgds-tile>
             <sgds-tile></sgds-tile>
           </sgds-tile-group>
@@ -341,7 +341,7 @@ describe("<sgds-tile-group>", () => {
       expect(new FormData(form).has("n")).to.be.false;
       expect(tilesOf(el).map(t => t.checked)).to.deep.equal([true, false]);
       let clicks = 0;
-      el.addEventListener("sgds-click", () => clicks++);
+      el.addEventListener("click", () => clicks++);
       innerTile(tilesOf(el)[1]).click();
       expect(clicks).to.equal(1);
     });
@@ -527,10 +527,10 @@ describe("<sgds-tile-group>", () => {
   describe("keyboard", () => {
     it("a radio group has a single tab stop, the selected tile, or the first tile when none is selected", async () => {
       const el = await radioGroup();
-      expect(tilesOf(el).map(t => innerTile(t).getAttribute("tabindex"))).to.deep.equal(["0", "-1", "-1"]);
+      expect(tilesOf(el).map(t => innerTile(t).tabIndex)).to.deep.equal([0, -1, -1]);
       tilesOf(el)[2].click();
       await settle(el);
-      expect(tilesOf(el).map(t => innerTile(t).getAttribute("tabindex"))).to.deep.equal(["-1", "-1", "0"]);
+      expect(tilesOf(el).map(t => innerTile(t).tabIndex)).to.deep.equal([-1, -1, 0]);
     });
 
     it("Tab enters a radio group once and Shift+Tab leaves it backwards, on the selected tile", async () => {
@@ -562,7 +562,7 @@ describe("<sgds-tile-group>", () => {
         </sgds-tile-group>
       `);
       await settle(el);
-      expect(tilesOf(el).map(t => innerTile(t).getAttribute("tabindex"))).to.deep.equal(["0", "0"]);
+      expect(tilesOf(el).map(t => innerTile(t).tabIndex)).to.deep.equal([0, 0]);
     });
 
     it("arrow keys move the selection through a radio group and wrap around", async () => {

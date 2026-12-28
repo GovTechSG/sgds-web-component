@@ -16,9 +16,9 @@ export type { ISgdsTileGroupChangeEventDetail };
 /**
  * @summary TileGroup groups `sgds-tile` so they function as a single form control, with a label, hint text, validation and an error message.
  * The `variant` of the group is applied to every tile, so the variants are never mixed. A `radio` group is single select, a `checkbox` group is multi select.
- * A `switch` group is multi select but is not a form control, and a `none` group holds action tiles. `size` and `orientation` are applied to every tile too.
+ * A `switch` group is multi select but is not a form control, and a `button` group holds action tiles. `size` and `orientation` are applied to every tile too.
  *
- * @slot default - Pass in `sgds-tile`. The group sets the `variant`, `size` and `mediaPosition` of each tile. Every tile needs a `value`, except in a `none` group.
+ * @slot default - Pass in `sgds-tile`. The group sets the `variant`, `size` and `mediaPosition` of each tile. Every tile needs a `value`, except in a `button` group.
  * @slot invalidIcon - The slot for invalid icon
  *
  * @event sgds-change - Emitted when the user changes the value of the tile group, by selecting or deselecting a tile.
@@ -49,8 +49,8 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   /** Disables native and sgds validation for the tile group. */
   @property({ type: Boolean, reflect: true }) noValidate = false;
 
-  /** The variant of every tile in the group, so the tiles of a group are never mixed. It can't be changed on a tile. `radio` is single select. `checkbox` is multi select. `switch` is multi select too, but like `sgds-switch` it is not a form control: the group submits nothing and has no validation. `none` groups action tiles that emit `sgds-click`, and the group has no value. */
-  @property({ type: String, reflect: true }) variant: "none" | "checkbox" | "radio" | "switch" = "checkbox";
+  /** The variant of every tile in the group, so the tiles of a group are never mixed. It can't be changed on a tile. `radio` is single select. `checkbox` is multi select. `switch` is multi select too, but like `sgds-switch` it is not a form control: the group submits nothing and has no validation. `button` groups action tiles, which are native buttons that emit `click`, and the group has no value. */
+  @property({ type: String, reflect: true }) variant: "button" | "checkbox" | "radio" | "switch" = "checkbox";
 
   /** The size of the tiles in the group. It is applied to every tile and can't be changed on a tile. */
   @property({ type: String, reflect: true }) size: "lg" | "md" = "lg";
@@ -85,7 +85,7 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
 
   /** Whether the group tracks a value. Action tiles have no selection. */
   private get _hasSelection() {
-    return this.variant !== "none";
+    return this.variant !== "button";
   }
 
   private get _selectedValues(): string[] {
@@ -150,7 +150,7 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   _handleVariantChange() {
     // a radio group holds a single value, a switch or checkbox group keeps all of them
     if (this.variant === "radio" && this.value.includes(";")) this.value = this.value.split(";")[0];
-    if (this.variant === "none") this.value = "";
+    if (this.variant === "button") this.value = "";
     this._syncTiles();
     this._mixinSetFormValue();
     this.updateComplete.then(() => {
