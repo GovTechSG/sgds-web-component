@@ -13,7 +13,7 @@ import SgdsSwitch from "../Switch/sgds-switch";
 import tileStyle from "./tile.css";
 
 /**
- * @summary Tile is a card-like container that pairs media and text. It has two behaviours. As an action tile (`variant="none"`) it is a native button, so listen to `click`. As a selection tile (`variant="checkbox"`, `"radio"` or `"switch"`) it shows a checkbox, radio or switch on the right and emits `sgds-change`. Checkbox and radio tiles are form controls that take part in form submission and validation. A switch tile is not a form control, like `sgds-switch`: it only toggles and emits `sgds-change`.
+ * @summary Tile is a card-like container that pairs media and text. It has two behaviours. As an action tile (`variant="button"`) it is a native button, so listen to `click`. As a selection tile (`variant="checkbox"`, `"radio"` or `"switch"`) it shows a checkbox, radio or switch on the right and emits `sgds-change`. Checkbox and radio tiles are form controls that take part in form submission and validation. A switch tile is not a form control, like `sgds-switch`: it only toggles and emits `sgds-change`.
  *
  * @slot media - The media of the tile, e.g. an icon, image or avatar.
  * @slot title - The title of the tile.
@@ -35,8 +35,8 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
     "sgds-switch": SgdsSwitch
   };
 
-  /** The behaviour of the tile. In a `sgds-tile-group` the group sets it and it can't be changed on the tile. `none` is an action tile that acts as a button, shows no checkbox, radio or switch and does not take part in forms. `checkbox`, `radio` and `switch` are selection tiles that render that control on the right. Only `checkbox` and `radio` take part in forms; `switch` does not submit a value or validate. */
-  @property({ type: String, reflect: true }) variant: "none" | "checkbox" | "radio" | "switch" = "none";
+  /** The behaviour of the tile. In a `sgds-tile-group` the group sets it and it can't be changed on the tile. `button` is an action tile that acts as a button, shows no checkbox, radio or switch and does not take part in forms. `checkbox`, `radio` and `switch` are selection tiles that render that control on the right. Only `checkbox` and `radio` take part in forms; `switch` does not submit a value or validate. */
+  @property({ type: String, reflect: true }) variant: "button" | "checkbox" | "radio" | "switch" = "button";
 
   /** The layout of the tile. `start` places the media on the left of the info; `top` places the media above the info. Set by `sgds-tile-group` from its `orientation` when the tile is in a group, and can't be changed there. */
   @property({ type: String, reflect: true }) mediaPosition: "start" | "top" = "start";
@@ -44,13 +44,13 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   /** The size of the tile. `lg` (default) has more padding, space between the elements, larger text and a larger checkbox or radio than `md`. Set by `sgds-tile-group` when the tile is in a group, and can't be changed there. */
   @property({ type: String, reflect: true }) size: "lg" | "md" = "lg";
 
-  /** Draws the tile in its selected state, with a primary 2px border. For `checkbox`, `radio` and `switch` it also checks the control on the right. For `none` it only sets the style, and the consumer decides when, for example from `click`. A selected `none` tile is announced as a pressed button. */
+  /** Draws the tile in its selected state, with a primary 2px border. For `checkbox`, `radio` and `switch` it also checks the control on the right. For `button` it only sets the style, and the consumer decides when, for example from `click`. A selected `button` tile is announced as a pressed button. */
   @property({ type: Boolean, reflect: true }) checked = false;
 
-  /** Value submitted in FormData when a checkbox or radio tile is checked. Not used by `none` and `switch` tiles. Defaults to `"on"` when not set, matching native checkbox behaviour. When unchecked, the key is absent from FormData. */
+  /** Value submitted in FormData when a checkbox or radio tile is checked. Not used by `button` and `switch` tiles. Defaults to `"on"` when not set, matching native checkbox behaviour. When unchecked, the key is absent from FormData. */
   @property({ type: String, reflect: true }) value: string;
 
-  /** Makes a checkbox or radio tile a required field, i.e. it must be checked. Has no effect on `none` and `switch` tiles. */
+  /** Makes a checkbox or radio tile a required field, i.e. it must be checked. Has no effect on `button` and `switch` tiles. */
   @property({ type: Boolean, reflect: true }) required = false;
 
   /** Disables native and sgds validation for the tile. */
@@ -81,7 +81,7 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
 
   /** @internal Set by sgds-tile-group. While set, it decides `variant`, `size` and `mediaPosition`, and the user can't change them on the tile. */
   @property({ attribute: false }) groupLayout?: {
-    variant: "none" | "checkbox" | "radio" | "switch";
+    variant: "button" | "checkbox" | "radio" | "switch";
     size: "lg" | "md";
     mediaPosition: "start" | "top";
   };
@@ -94,7 +94,7 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
 
   /** Whether the tile is a selection tile, which renders a control and toggles `checked` */
   private get _isSelectionVariant() {
-    return this.variant !== "none";
+    return this.variant !== "button";
   }
 
   /** Whether the tile is a form control, taking part in form submission and validation. A switch is a toggle only, like `sgds-switch`. */

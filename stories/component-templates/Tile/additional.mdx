@@ -13,7 +13,7 @@ For selection, always use `sgds-tile-group`. It sets the `variant`, `size` and `
 
 ## Action tile
 
-An action tile (`variant="none"`, the default) is a native `<button>`. It is focusable and emits a `click` event when clicked, or activated with Enter or Space, so listen to `click` to run your action. `tile.click()` clicks it from code. It shows no checkbox, radio or switch, and does not take part in forms.
+An action tile (`variant="button"`, the default) is a native `<button>`. It is focusable and emits a `click` event when clicked, or activated with Enter or Space, so listen to `click` to run your action. `tile.click()` clicks it from code. It shows no checkbox, radio or switch, and does not take part in forms.
 
 `checked` on an action tile only draws the selected style, a 2px primary border, and is announced as a pressed button (`aria-pressed`). The tile never changes it by itself, so set it yourself, for example from `click`. A disabled tile is dimmed, shows a `not-allowed` cursor, is not focusable and emits no `click`.
 

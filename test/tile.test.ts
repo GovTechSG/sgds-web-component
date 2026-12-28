@@ -6,10 +6,10 @@ import { SgdsTile } from "../src/components";
 import "../src/index";
 
 describe("<sgds-tile>", () => {
-  it("is defined and defaults to variant none, media-position start", async () => {
+  it("is defined and defaults to variant button, media-position start", async () => {
     const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
     expect(el).to.be.instanceOf(SgdsTile);
-    expect(el.variant).to.equal("none");
+    expect(el.variant).to.equal("button");
     expect(el.mediaPosition).to.equal("start");
     expect(el.shadowRoot?.querySelector(".tile-control")).to.be.null;
   });
@@ -90,7 +90,7 @@ describe("<sgds-tile>", () => {
       expect(new FormData(form).get("t")).to.equal("yes");
     });
 
-    it("variant none never submits", async () => {
+    it("variant button never submits", async () => {
       const form = await fixture<HTMLFormElement>(html`<form><sgds-tile name="t" checked></sgds-tile></form>`);
       expect(new FormData(form).has("t")).to.be.false;
     });
@@ -134,7 +134,7 @@ describe("<sgds-tile>", () => {
       expect((await oneEvent(cb, "sgds-change")).detail).to.deep.equal({ checked: true, value: "x" });
     });
 
-    it("required variant none is always valid", async () => {
+    it("required variant button is always valid", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile required></sgds-tile>`);
       expect(el.checkValidity()).to.be.true;
     });
@@ -375,7 +375,7 @@ describe("<sgds-tile>", () => {
       });
     });
 
-    it("variant none is a native button without a role or aria-checked", async () => {
+    it("variant button is a native button without a role or aria-checked", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
       const tile = el.shadowRoot!.querySelector(".tile") as HTMLButtonElement;
       expect(tile.localName).to.equal("button");
@@ -485,7 +485,7 @@ describe("<sgds-tile>", () => {
       expect(el.checked).to.be.false;
     });
 
-    it("variant none is never checked by a click", async () => {
+    it("variant button is never checked by a click", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
       (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
       await el.updateComplete;
@@ -493,7 +493,7 @@ describe("<sgds-tile>", () => {
     });
   });
 
-  describe("action tile (variant none)", () => {
+  describe("action tile (variant button)", () => {
     it("emits a native click when the tile is clicked", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile><span slot="title">T</span>D</sgds-tile>`);
       let count = 0;
@@ -574,7 +574,7 @@ describe("<sgds-tile>", () => {
   });
 
   describe("focus events", () => {
-    ["none", "checkbox", "radio", "switch"].forEach(variant => {
+    ["button", "checkbox", "radio", "switch"].forEach(variant => {
       it(`${variant} tile emits sgds-focus and sgds-blur`, async () => {
         const el = await fixture<SgdsTile>(html`<sgds-tile variant=${variant}></sgds-tile>`);
         const events: string[] = [];
@@ -750,7 +750,7 @@ describe("<sgds-tile>", () => {
   });
 
   describe("aria-pressed on a selected action tile", () => {
-    it("is set to true only when a none tile is checked", async () => {
+    it("is set to true only when a button tile is checked", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
       const tile = el.shadowRoot!.querySelector(".tile")!;
       expect(tile.hasAttribute("aria-pressed")).to.be.false;

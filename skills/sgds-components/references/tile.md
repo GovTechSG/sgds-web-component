@@ -1,6 +1,6 @@
 # SGDS Tile Component Skill
 
-`<sgds-tile>` is a card-like container that pairs media, a title and a description. It has two behaviours chosen by `variant`: an **action tile** (`none`, the default) that is a native `<button>`, and a **selection tile** (`checkbox`, `radio` or `switch`) that shows that control on the right and toggles `checked`. Checkbox and radio tiles take part in forms. A switch tile does not, like `<sgds-switch>`. `<sgds-tile-group>` groups tiles, sets the `variant`, `size` and `mediaPosition` of every tile, and for `checkbox` and `radio` groups acts as one validated form control with a label, hint text and an error message.
+`<sgds-tile>` is a card-like container that pairs media, a title and a description. It has two behaviours chosen by `variant`: an **action tile** (`button`, the default) that is a native `<button>`, and a **selection tile** (`checkbox`, `radio` or `switch`) that shows that control on the right and toggles `checked`. Checkbox and radio tiles take part in forms. A switch tile does not, like `<sgds-switch>`. `<sgds-tile-group>` groups tiles, sets the `variant`, `size` and `mediaPosition` of every tile, and for `checkbox` and `radio` groups acts as one validated form control with a label, hint text and an error message.
 
 No CSS styling modifications — custom properties and CSS parts are not exposed on these components. The title and description typography is fixed and cannot be overridden by slotted content.
 
@@ -31,7 +31,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 - **Checkbox and radio tiles** are form controls with `required` validation. They submit `value` (default `"on"`) under `name` only while checked.
 - **Switch tile** is not a form control, like `<sgds-switch>`: it has no `name`, never submits a value, has no validation, and ignores `required`, `noValidate`, `hasFeedback` and `value`. Listen to `sgds-change` and read `checked`, and mirror it to a hidden input if the form needs it.
 - The `title` slot is wrapped in a `<span>`, not a heading, because a button may only hold phrasing content. A button's children are presentational, so a heading would not be exposed anyway.
-- In `<sgds-tile-group>`, the group's `variant` decides the mode. `radio` is single select (value is one string, arrow keys move and select, Tab and Shift+Tab enter and leave the group on one tile, as native radios do). `checkbox` is multi select (value is the checked values joined with `;`). `switch` is multi select too, but not a form control: the group tracks `value` and emits `sgds-change`, and submits nothing, has no validation and ignores `required`. `none` holds action tiles: no `value`, no validation, the tiles are native buttons that emit `click` and keep their own `checked` style.
+- In `<sgds-tile-group>`, the group's `variant` decides the mode. `radio` is single select (value is one string, arrow keys move and select, Tab and Shift+Tab enter and leave the group on one tile, as native radios do). `checkbox` is multi select (value is the checked values joined with `;`). `switch` is multi select too, but not a form control: the group tracks `value` and emits `sgds-change`, and submits nothing, has no validation and ignores `required`. `button` holds action tiles: no `value`, no validation, the tiles are native buttons that emit `click` and keep their own `checked` style.
 - In `<sgds-tile-group>`, `hintText` is rendered in the label row above the tiles and is always visible. The error message appears separately below the tiles.
 - A group validates when focus leaves it, on form submit and when the user changes the selection.
 
@@ -55,7 +55,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 - **Radio tiles outside a group** do not exclude each other. Wrap them in `<sgds-tile-group>`.
 - **A tile inside a link or a focusable container still works.**
-- **`checked` on a `none` or `switch` tile** never submits a form value.
+- **`checked` on a `button` or `switch` tile** never submits a form value.
 - **Tile with no title**: the heading is hidden, so no empty heading is announced.
 - **Required group, nothing selected, focus leaves**: the group becomes invalid. Moving focus between its own tiles does not.
 
@@ -146,15 +146,15 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 | Attribute | Type | Default | Purpose |
 |---|---|---|---|
-| `variant` | `"none" \| "checkbox" \| "radio" \| "switch"` | `"none"` | `none` is an action tile. The others are selection tiles that show that control on the right. Only `checkbox` and `radio` are form controls. |
+| `variant` | `"button" \| "checkbox" \| "radio" \| "switch"` | `"button"` | `button` is an action tile. The others are selection tiles that show that control on the right. Only `checkbox` and `radio` are form controls. |
 | `size` | `"lg" \| "md"` | `"lg"` | `lg` has more padding, space between elements and larger text than `md`. Set by the group when in a group. |
 | `mediaPosition` | `"start" \| "top"` | `"start"` | `start` places the media left of the text. `top` places it above the text. Set by the group from `orientation` when in a group. |
 | `checked` | boolean | `false` | Selected state, with a 2px primary border. Checks the control of a selection tile. |
 | `disabled` | boolean | `false` | Dims the tile, blocks pointer and keyboard use, and emits no events. |
-| `name` | string | — | Form field name of a checkbox or radio tile. Not used by `none` and `switch`. |
+| `name` | string | — | Form field name of a checkbox or radio tile. Not used by `button` and `switch`. |
 | `value` | string | — | Value a checkbox or radio tile submits while checked. Defaults to `"on"` outside a group. Required inside a group. Not used by `switch`. |
-| `required` | boolean | `false` | A checkbox or radio tile must be checked. Not allowed inside a group. No effect on `none` and `switch`. |
-| `noValidate` | boolean | `false` | Disables native and SGDS validation. No effect on `none` and `switch`. |
+| `required` | boolean | `false` | A checkbox or radio tile must be checked. Not allowed inside a group. No effect on `button` and `switch`. |
+| `noValidate` | boolean | `false` | Disables native and SGDS validation. No effect on `button` and `switch`. |
 | `hasFeedback` | boolean | `false` | Shows the invalid style (2px red border) on a checkbox or radio tile. The tile has no error text. |
 | `ariaLabel` | string | — | The accessible label of the tile's button. By default the tile is named by its title and description. Set it to name the tile differently, for example when it only has media. |
 
@@ -162,14 +162,14 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 | Attribute | Type | Default | Purpose |
 |---|---|---|---|
-| `variant` | `"none" \| "checkbox" \| "radio" \| "switch"` | `"checkbox"` | Variant of every tile in the group. Tiles can't override it. Only `checkbox` and `radio` make the group a form control. |
+| `variant` | `"button" \| "checkbox" \| "radio" \| "switch"` | `"checkbox"` | Variant of every tile in the group. Tiles can't override it. Only `checkbox` and `radio` make the group a form control. |
 | `label` | string | `""` | Group label, rendered above the tiles |
 | `size` | `"lg" \| "md"` | `"lg"` | Size of every tile in the group. Tiles can't override it. |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | `vertical` stacks the tiles with the media at the start. `horizontal` puts the tiles in a row with the media on top. Tiles can't override it. |
 | `hintText` | string | `""` | Hint text, rendered below the label and always visible |
 | `name` | string | — | Form field name. The group submits its `value` under this name. |
-| `value` | string | `""` | Radio group: the selected tile's value. Checkbox and switch group: checked values joined with `;`. Not used by a `none` group. |
-| `required` | boolean | `false` | Radio group needs a selection. Checkbox group needs at least one. No effect on `switch` and `none` groups. |
+| `value` | string | `""` | Radio group: the selected tile's value. Checkbox and switch group: checked values joined with `;`. Not used by a `button` group. |
+| `required` | boolean | `false` | Radio group needs a selection. Checkbox group needs at least one. No effect on `switch` and `button` groups. |
 | `noValidate` | boolean | `false` | Disables native and SGDS validation |
 | `hasFeedback` | boolean | `false` | Shows the error message below the tiles and the invalid style on the tiles |
 | `invalidFeedback` | string | `""` | Error message. Falls back to the browser's message when empty. |
@@ -211,7 +211,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 **For AI agents**:
 1. A tile with no `variant` is an action tile and a native button: listen to `click`. There is no `sgds-click` event. A selection tile (`checkbox`, `radio`, `switch`) toggles: listen to `sgds-change`. Only `checkbox` and `radio` tiles are form controls. A `switch` tile is not, so it submits nothing and has no validation.
 2. For a choice among several tiles, use `<sgds-tile-group>`. `required`, `hasFeedback`, `invalidFeedback`, `label` and `hintText` belong on the group. Never put `required` on a tile inside a group. Set `size` and `orientation` on the group, because a tile in a group ignores its own `size` and `mediaPosition`.
-3. Inside a group, set `variant` on the `<sgds-tile-group>` and not on the tiles, and give every tile a `value` (except in a `none` group). A group's tiles always share one variant.
+3. Inside a group, set `variant` on the `<sgds-tile-group>` and not on the tiles, and give every tile a `value` (except in a `button` group). A group's tiles always share one variant.
 4. `<sgds-tile-group>` `value` is one string for a radio group and a semicolon-separated string for checkbox and switch groups. On `sgds-change`, read `event.detail.value`.
 5. Do not place links, buttons, inputs or any focusable element inside a tile. It breaks accessibility (`nested-interactive`).
 6. `hasFeedback` is a boolean on both tile components. The tile only shows a red border. The error message exists only on `<sgds-tile-group>`.
