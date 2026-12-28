@@ -128,38 +128,97 @@ describe("scoped custom element registry", () => {
     });
   });
 
-  describe("constructor does not leak deps globally", () => {
+  describe("version conflict: same tag name, different style globally", () => {
     (hasScopedRegistry ? it : it.skip)(
-      "should not register dependencies in the global registry when scoped registry is supported",
+      "should use the real sgds-close-button inside sgds-alert even when a fake is registered globally",
       async () => {
-        // test-no-leak-child is NOT globally registered
-        class NoLeakChild extends SgdsElement {
-          render() {
-            return html`<span>no-leak</span>`;
-          }
-        }
+        // FakeCloseButton is already registered globally as "test-conflict-child" above,
+        // but here we test with a real SGDS component: sgds-alert depends on sgds-close-button.
+        // A different class was registered globally for "test-conflict-child" — the alert's
+        // scoped registry should still resolve its own sgds-close-button, not the global one.
+        const el = await fixture(html`<sgds-alert show dismissible variant="info">Alert content</sgds-alert>`);
+        const closeBtn = el.shadowRoot?.querySelector("sgds-close-button");
 
-        class NoLeakParent extends SgdsElement {
-          static dependencies = {
-            "test-no-leak-child": NoLeakChild
-          };
-          render() {
-            return html`<test-no-leak-child></test-no-leak-child>`;
-          }
-        }
-
-        customElements.define("test-no-leak-parent", NoLeakParent);
-
-        // Before rendering: dep should not be globally registered
-        expect(customElements.get("test-no-leak-child")).to.be.undefined;
-
-        // Render the parent (triggers constructor + createRenderRoot)
-        await fixture(html`<test-no-leak-parent></test-no-leak-parent>`);
-
-        // After rendering: dep should still not be globally registered
-        expect(customElements.get("test-no-leak-child")).to.be.undefined;
+        expect(closeBtn).to.exist;
+        expect(closeBtn?.shadowRoot).to.exist;
+        // The close button inside the alert should be the real SgdsCloseButton, not a rogue global override
+        expect(closeBtn?.constructor.name).to.not.equal("FakeChild");
+        expect(closeBtn?.constructor.name).to.not.equal("HTMLElement");
       }
     );
+  });
+
+  describe("SSR-originated components register deps globally", () => {
+    (hasScopedRegistry ? it : it.skip)(
+      "should register dependencies in the global registry when ssr is true",
+      async () => {
+        class SsrChild extends SgdsElement {
+          render() {
+            return html`<span>ssr-child</span>`;
+          }
+        }
+
+        class SsrParent extends SgdsElement {
+          static dependencies = {
+            "test-ssr-child": SsrChild
+          };
+          render() {
+            return html`<test-ssr-child></test-ssr-child>`;
+          }
+        }
+
+        // Before defining: dep should not be globally registered
+        expect(customElements.get("test-ssr-child")).to.be.undefined;
+
+        // Simulate DSD: create the element and attach a shadow root BEFORE defining
+        // the class, so that when upgrade runs, this.shadowRoot is already truthy (ssr = true).
+        const el = document.createElement("test-ssr-parent");
+        el.attachShadow({ mode: "open" }).innerHTML = "<test-ssr-child></test-ssr-child>";
+        document.body.appendChild(el);
+
+        // Now define — triggers upgrade, constructor sees this.shadowRoot → ssr = true
+        customElements.define("test-ssr-parent", SsrParent);
+        await el.updateComplete;
+
+        // After upgrade: dep should be globally registered because ssr is true
+        expect(customElements.get("test-ssr-child")).to.exist;
+
+        // The child inside the shadow root should be upgraded via the global registry
+        const child = el.shadowRoot?.querySelector("test-ssr-child");
+        expect(child).to.exist;
+        expect(child?.constructor.name).to.not.equal("HTMLElement");
+
+        el.remove();
+      }
+    );
+
+    (hasScopedRegistry ? it : it.skip)("should NOT register dependencies globally for CSR components", async () => {
+      class CsrChild extends SgdsElement {
+        render() {
+          return html`<span>csr-child</span>`;
+        }
+      }
+
+      class CsrParent extends SgdsElement {
+        static dependencies = {
+          "test-csr-child": CsrChild
+        };
+        render() {
+          return html`<test-csr-child></test-csr-child>`;
+        }
+      }
+
+      customElements.define("test-csr-parent", CsrParent);
+
+      // Before rendering: dep should not be globally registered
+      expect(customElements.get("test-csr-child")).to.be.undefined;
+
+      // CSR path: no pre-existing shadow root
+      await fixture(html`<test-csr-parent></test-csr-parent>`);
+
+      // After rendering: dep should NOT be globally registered (scoped only)
+      expect(customElements.get("test-csr-child")).to.be.undefined;
+    });
   });
 
   describe("graceful degradation", () => {

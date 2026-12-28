@@ -1,6 +1,34 @@
 <html>
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module">
+      // Register a FAKE sgds-close-button globally BEFORE the real SGDS library loads.
+      // It renders as a big red square — clearly wrong if it leaks into sgds-alert.
+      class FakeCloseButton extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" }).innerHTML = `
+            <style>
+              :host { display: inline-block; width: 40px; height: 40px; background: red; border-radius: 4px; cursor: pointer; }
+            </style>
+            <span style="color:white;font-size:24px;display:flex;align-items:center;justify-content:center;height:100%;">✘</span>
+          `;
+        }
+      }
+      customElements.define("sgds-close-button", FakeCloseButton);
+
+      // A rogue component that uses the fake close button in its own shadow DOM
+      class MyRogueComponent extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" }).innerHTML = `
+            <p>I am a rogue component. My close button uses the <strong>global (fake)</strong> registry:</p>
+            <sgds-close-button></sgds-close-button>
+          `;
+        }
+      }
+      customElements.define("my-rogue-component", MyRogueComponent);
+    </script>
     <script type="module" src="../src/index.ts"></script>
     <link href="../src/themes/day.css" rel="stylesheet" type="text/css" />
     <link href="../src/css/sgds.css" rel="stylesheet" type="text/css" />
@@ -41,7 +69,16 @@
        (registered via their <code>index.ts</code> files).</p>
     <div id="global-result"></div>
 
-    <h2>5. Shadow DOM inspection</h2>
+    <h2>5. Version conflict test — fake sgds-close-button globally</h2>
+    <p>A custom element registers <code>sgds-close-button</code> globally with a totally different style
+       (big red square). The alert's scoped registry should still use the real close button inside its shadow DOM.</p>
+    <my-rogue-component></my-rogue-component>
+    <sgds-alert show dismissible variant="warning">
+      Does my close button still look correct despite the global override?
+    </sgds-alert>
+    <div id="conflict-result"></div>
+
+    <h2>6. Shadow DOM inspection</h2>
     <p>Open DevTools and inspect the alert above. Inside its shadow root,
        <code>sgds-close-button</code> should be rendered and functional.
        Check the shadow root's <code>customElementRegistry</code> property:</p>
@@ -112,7 +149,30 @@
           return `<div class="result ${exists ? 'pass' : 'fail'}">${name}: <strong>${exists ? 'registered' : 'missing'}</strong></div>`;
         }).join('');
 
-        // Check 5: Inspection hint
+        // Check 5: Version conflict — fake vs real close button
+        const conflictAlert = document.querySelectorAll('sgds-alert')[1]; // second alert
+        const conflictRoot = conflictAlert?.shadowRoot;
+        const conflictCloseBtn = conflictRoot?.querySelector('sgds-close-button');
+        const rogueEl = document.querySelector('my-rogue-component');
+        const rogueCloseBtn = rogueEl?.shadowRoot?.querySelector('sgds-close-button');
+
+        // The alert's close button should NOT be the FakeCloseButton (red square)
+        const alertBtnIsReal = conflictCloseBtn?.constructor?.name !== 'FakeCloseButton';
+        // The rogue component's close button SHOULD be the FakeCloseButton
+        const rogueBtnIsFake = rogueCloseBtn?.constructor?.name === 'FakeCloseButton';
+
+        document.getElementById('conflict-result').innerHTML = `
+          <div class="result ${alertBtnIsReal ? 'pass' : 'fail'}">
+            Alert's close button is the REAL SgdsCloseButton (not red square): <strong>${alertBtnIsReal}</strong>
+            (constructor: ${conflictCloseBtn?.constructor?.name})
+          </div>
+          <div class="result ${rogueBtnIsFake ? 'pass' : 'fail'}">
+            Rogue component's close button is the FAKE (red square): <strong>${rogueBtnIsFake}</strong>
+            (constructor: ${rogueCloseBtn?.constructor?.name})
+          </div>
+        `;
+
+        // Check 6: Inspection hint (first alert)
         const registryObj = alertRoot?.customElementRegistry;
         document.getElementById('inspect-result').innerHTML = `
           <div class="result info">

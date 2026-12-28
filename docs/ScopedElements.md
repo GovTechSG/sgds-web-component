@@ -1,69 +1,46 @@
-# Scoped Elements
+# Scoped Custom Element Registries
 
-As a global registry, the [CustomElementRegistry](https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry) cannot have multiple version of the same custom element. This is the limitation of the CustomElementRegistry. [Scoped Custom Element Registries](https://github.com/w3c/webcomponents/issues/716) is a proposal that will solve the problem. Since this functionality will not be available (especially not cross browser) anytime soon, we have adopted [OpenWC's Scoped Elements](https://open-wc.org/docs/development/scoped-elements/).
+## Overview
 
-Whenever a sgds web component uses composition (meaning it uses another sgds component inside), we
-apply ScopedElementsMixin to make sure it uses the right version of this internal component.
+The global [CustomElementRegistry](https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry) only allows one class per tag name. If two libraries register different versions of the same tag, the second `define()` call throws. [Scoped Custom Element Registries](https://github.com/WICG/webcomponents/blob/gh-pages/proposals/Scoped-Custom-Element-Registries.md) solve this by letting each shadow root own a private registry.
 
-```jsx
-export class SgdsDropdown extends ScopedElementsMixin(DropdownListElement) {
-  static get scopedElements() {
-    return {
-      "sgds-button": SgdsButton
-    };
-  }
+SGDS web components use the native Scoped Custom Element Registry API (shipped in Chrome 133+ and available in all major browsers). Whenever a component uses another SGDS component internally (composition), it declares the dependency via `static dependencies` and the base class handles scoped resolution automatically.
+
+```ts
+export class SgdsDropdown extends SgdsElement {
+  static dependencies = {
+    "sgds-button": SgdsButton
+  };
 
   render() {
-    return html`
-      <div>
-        <sgds-button>
-          ${this.togglerText}
-        </sgds-button>
-        <ul class="dropdown-menu" role="menu" part="menu">
-          <slot id="default" @click=${this.handleSelectSlot}></slot>
-        </ul>
-      </div>
-    `;
+    return html`<sgds-button>${this.togglerText}</sgds-button>`;
   }
-
+}
 ```
 
-## Scoped Custom Element Registry Polyfill
+## How it works
 
-### When to load the polyfill
+### CSR (client-side rendering)
 
-Loading the polyfill is only required for components that uses the ScopeElementsMixin as shown in the code snippet above.
-As a rule of thumb, start by not loading the polyfill. If you encounter an error like so, it means you need to load the polyfill.
+When the browser supports scoped registries, `SgdsElement` passes a scoped `CustomElementRegistry` to `attachShadow()` via the `shadowRootOptions` getter. Lit's template rendering uses `document.importNode()` with the scoped registry, so all sub-components inside the shadow DOM resolve the version they were built with.
 
-> `Uncaught DOMException: Failed to execute 'define' on 'CustomElementRegistry': the name "sgds-<component-name>" has already been used with this registry at`
+When scoped registries are not supported, the base class falls back to registering dependencies in the global registry — the same behaviour as before the native API existed.
 
-> Not loading the polyfill by default will also allow sites to opt out of it altogether. This means until the browser ships scoped registries, the developer can choose to fall back to the global registry, by not loading the polyfill. This will save bandwidth & complexity since it doesn't need to be loaded by the client in that case. [Source](https://open-wc.org/blog/scoped-elements-without-polyfill/)
+### SSR with Declarative Shadow DOM (DSD)
 
-### How to load the polyfill
+> [!WARNING]
+> Scoped registries are **not fully supported** for SSR-originated components that use Declarative Shadow DOM.
 
-#### Local installation
+The root cause: DSD shadow roots are created by the HTML parser before any JavaScript runs. The spec provides `registry.initialize(shadowRoot)` to retroactively associate a scoped registry with an existing shadow root, but it does **not upgrade elements that were already parsed** into the shadow root. Those elements remain as plain `HTMLElement` and cannot be upgraded by the scoped registry. The global registry also cannot upgrade them once `initialize()` has switched the shadow root away from it.
 
-```js
+See [lit/lit#5451](https://github.com/lit/lit/issues/5451) for the upstream discussion.
 
-npm install @webcomponents/scoped-custom-element-registry@0.0.9
+#### Current behaviour
 
-```
+For SSR-originated components (`this.ssr === true`), `SgdsElement` skips scoped registry setup and registers dependencies globally instead. This ensures DSD-parsed sub-components are upgraded by the global registry and are functional on first load. The trade-off is that SSR-originated components do not benefit from scoped version isolation until the browser or spec addresses this gap.
 
-```js
-// Polyfill has to be loaded at the top of the application before the web components
-import "@webcomponents/scoped-custom-element-registry";
-import "@govtechsg/sgds-web-component";
-```
-
-#### CDN usage
-
-Load the polyfill CDN before the web component CDN
-
-```js
-
-// load scoped custom element registry polyfill first
-<script src="https://cdn.jsdelivr.net/npm/@webcomponents/scoped-custom-element-registry@0.0.9"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@<version>"></script>
-
-```
+| Path | Registry used for sub-components | Version isolation |
+|------|----------------------------------|-------------------|
+| CSR (with scoped registry support) | Scoped (via `attachShadow`) | Yes |
+| SSR / DSD | Global (via constructor) | No |
+| Older browsers with no scoped registry support | Global (via constructor) | No |

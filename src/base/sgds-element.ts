@@ -82,22 +82,6 @@ export default class SgdsElement extends LitElement {
   createRenderRoot() {
     const ctor = this.constructor as typeof SgdsElement;
 
-    // SSR path: shadow root already exists from DSD, associate scoped registry via initialize()
-    // Must read _scopedRegistry before super call for SSR, trigger getter to ensure it's created
-    if (this.shadowRoot && hasScopedRegistry && Object.keys(ctor.dependencies).length > 0) {
-      // Access shadowRootOptions to ensure the scoped registry is created before we read it
-      const { customElementRegistry: registry } = ctor.shadowRootOptions as ShadowRootInit & {
-        customElementRegistry?: CustomElementRegistry;
-      };
-      if (registry) {
-        try {
-          registry.initialize(this.shadowRoot);
-        } catch {
-          /* graceful fallback if initialize() fails */
-        }
-      }
-    }
-
     // super.createRenderRoot() calls attachShadow(shadowRootOptions),
     // which triggers the getter that creates _scopedRegistry
     const root = super.createRenderRoot();
@@ -123,8 +107,8 @@ export default class SgdsElement extends LitElement {
   constructor() {
     super();
     const ctor = this.constructor as typeof SgdsElement;
-    // Only register deps globally when scoped registry is not available (graceful degradation)
-    if (!hasScopedRegistry) {
+    // Register deps globally when scoped registry is unavailable or SSR-originated.
+    if (!hasScopedRegistry || this.ssr) {
       Object.entries(ctor.dependencies).forEach(([name, component]) => {
         ctor.define(name, component);
       });
