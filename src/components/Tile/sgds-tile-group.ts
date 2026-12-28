@@ -71,7 +71,7 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   private _hasInitialisedValue = false;
 
   @queryAssignedElements()
-  private _slottedElements!: Array<Element>;
+  private _slottedElements: Array<Element>;
 
   /** The slotted tiles, other slotted elements are ignored. */
   private get _tiles(): SgdsTile[] {
