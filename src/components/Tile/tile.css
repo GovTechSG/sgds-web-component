@@ -19,6 +19,13 @@
   --tile-control-margin: var(--tile-group-control-margin, var(--tile-media-gap));
   --tile-info-order: var(--tile-group-info-order, 0);
   --tile-info-basis: var(--tile-group-info-basis, auto);
+  /* The tile is a native button. Reset what the browser gives a button, and fill the width as a block would */
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
   display: flex;
   flex-wrap: var(--tile-wrap);
   align-items: var(--tile-align);

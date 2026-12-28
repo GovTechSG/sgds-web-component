@@ -5,17 +5,17 @@ const media = html`<sgds-icon slot="media" name="placeholder" size="xl"></sgds-i
 const ActionTileTemplate = () => html`
   <div style="display: grid; gap: 16px; max-width: 480px">
     <sgds-tile
-      @sgds-click=${e => {
+      @click=${e => {
         // the tile never changes `checked` by itself on an action tile, the consumer decides
         e.target.checked = !e.target.checked;
       }}
     >
-      ${media}<span slot="title">Click to select</span>Toggles the selected style from sgds-click
+      ${media}<span slot="title">Click to select</span>Toggles the selected style from click
     </sgds-tile>
-    <sgds-tile @sgds-click=${() => alert("sgds-click")}>
-      ${media}<span slot="title">Run an action</span>Shows an alert from sgds-click
+    <sgds-tile @click=${() => alert("click")}>
+      ${media}<span slot="title">Run an action</span>Shows an alert from click
     </sgds-tile>
-    <sgds-tile disabled>${media}<span slot="title">Disabled</span>Emits no sgds-click</sgds-tile>
+    <sgds-tile disabled>${media}<span slot="title">Disabled</span>Emits no click</sgds-tile>
   </div>
 `;
 

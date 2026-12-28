@@ -49,7 +49,7 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   /** Disables native and sgds validation for the tile group. */
   @property({ type: Boolean, reflect: true }) noValidate = false;
 
-  /** The variant of every tile in the group, so the tiles of a group are never mixed. It can't be changed on a tile. `radio` is single select. `checkbox` is multi select. `switch` is multi select too, but like `sgds-switch` it is not a form control: the group submits nothing and has no validation. `none` groups action tiles that emit `sgds-click`, and the group has no value. */
+  /** The variant of every tile in the group, so the tiles of a group are never mixed. It can't be changed on a tile. `radio` is single select. `checkbox` is multi select. `switch` is multi select too, but like `sgds-switch` it is not a form control: the group submits nothing and has no validation. `none` groups action tiles, which are native buttons that emit `click`, and the group has no value. */
   @property({ type: String, reflect: true }) variant: "none" | "checkbox" | "radio" | "switch" = "checkbox";
 
   /** The size of the tiles in the group. It is applied to every tile and can't be changed on a tile. */

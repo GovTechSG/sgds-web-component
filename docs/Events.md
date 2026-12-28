@@ -56,7 +56,7 @@ Use custom events when:
 | `sgds-checkbox` | — | `sgds-change`, `sgds-check`, `sgds-uncheck`, `sgds-focus`, `sgds-blur` |
 | `sgds-radio` | — | `sgds-focus`, `sgds-blur` |
 | `sgds-switch` | — | `sgds-change` |
-| `sgds-tile` | — | `sgds-click` (action tile), `sgds-change` (selection tile, including switch), `sgds-focus`, `sgds-blur` |
+| `sgds-tile` | `click` (action tile) | `sgds-change` (selection tile, including switch), `sgds-focus`, `sgds-blur` |
 | `sgds-tile-group` | — | `sgds-change` |
 | `sgds-input` | — | `sgds-input`, `sgds-change`, `sgds-focus`, `sgds-blur` |
 | `sgds-textarea` | — | `sgds-input`, `sgds-change`, `sgds-focus`, `sgds-blur` |
