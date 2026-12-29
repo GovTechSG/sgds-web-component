@@ -77,7 +77,7 @@ describe("Tile a11y", () => {
 
   it("sgds-tile media on top should be accessible", async () => {
     const el = await fixture(html`
-      <sgds-tile variant="checkbox" mediaPosition="top" value="support">
+      <sgds-tile variant="checkbox" orientation="vertical" value="support">
         <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
         <span slot="title">Support</span>
         Round the clock help

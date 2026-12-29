@@ -80,44 +80,44 @@ describe("<sgds-tile-group>", () => {
     });
   });
 
-  describe("size and orientation", () => {
-    const group = async (attrs: { size?: string; orientation?: string } = {}) => {
+  describe("size and stacked", () => {
+    const group = async (attrs: { size?: string; stacked?: boolean } = {}) => {
       const el = await fixture<SgdsTileGroup>(html`
-        <sgds-tile-group variant="checkbox" size=${ifDefined(attrs.size)} orientation=${ifDefined(attrs.orientation)}>
-          <sgds-tile variant="checkbox" value="a"></sgds-tile>
-          <sgds-tile variant="checkbox" value="b"></sgds-tile>
+        <sgds-tile-group variant="checkbox" size=${ifDefined(attrs.size)} ?stacked=${attrs.stacked}>
+          <sgds-tile variant="checkbox" value="a"><span slot="title">A</span></sgds-tile>
+          <sgds-tile variant="checkbox" value="b"><span slot="title">B</span></sgds-tile>
         </sgds-tile-group>
       `);
       await settle(el);
       return el;
     };
 
-    it("applies the layout to the tiles once when variant, size and orientation change together", async () => {
+    it("applies the layout to the tiles once when variant, size and stacked change together", async () => {
       const el = await group();
       const applyLayout = sinon.spy(el as unknown as { _applyLayout: () => void }, "_applyLayout");
       el.variant = "radio";
       el.size = "md";
-      el.orientation = "horizontal";
+      el.stacked = true;
       await el.updateComplete;
       expect(applyLayout.callCount).to.equal(1);
       tilesOf(el).forEach(t => {
-        expect([t.variant, t.size, t.mediaPosition]).to.deep.equal(["radio", "md", "top"]);
+        expect([t.variant, t.size, t.orientation]).to.deep.equal(["radio", "md", "horizontal"]);
       });
     });
 
-    it("defaults to size lg and orientation vertical, with the tile media at the start", async () => {
+    it("defaults to size lg and not stacked, with the media of every tile above the text", async () => {
       const el = await group();
       expect(el.size).to.equal("lg");
-      expect(el.orientation).to.equal("vertical");
+      expect(el.stacked).to.be.false;
       tilesOf(el).forEach(t => {
         expect(t.size).to.equal("lg");
-        expect(t.mediaPosition).to.equal("start");
+        expect(t.orientation).to.equal("vertical");
       });
     });
 
-    it("horizontal puts the media of every tile on top", async () => {
-      const el = await group({ orientation: "horizontal" });
-      tilesOf(el).forEach(t => expect(t.mediaPosition).to.equal("top"));
+    it("stacked puts the media of every tile beside the text", async () => {
+      const el = await group({ stacked: true });
+      tilesOf(el).forEach(t => expect(t.orientation).to.equal("horizontal"));
     });
 
     it("the checkbox or radio inside every tile follows the size of the group", async () => {
@@ -178,60 +178,89 @@ describe("<sgds-tile-group>", () => {
       tilesOf(el).forEach(t => expect(t.size).to.equal("md"));
     });
 
-    it("follows changes of size and orientation", async () => {
+    it("follows changes of size and stacked", async () => {
       const el = await group();
       el.size = "md";
-      el.orientation = "horizontal";
+      el.stacked = true;
       await settle(el);
       tilesOf(el).forEach(t => {
         expect(t.size).to.equal("md");
-        expect(t.mediaPosition).to.equal("top");
+        expect(t.orientation).to.equal("horizontal");
       });
-      el.orientation = "vertical";
+      el.stacked = false;
       await settle(el);
-      tilesOf(el).forEach(t => expect(t.mediaPosition).to.equal("start"));
+      tilesOf(el).forEach(t => expect(t.orientation).to.equal("vertical"));
     });
 
-    it("the user can't change size or mediaPosition on a tile in the group", async () => {
-      const el = await group({ size: "md", orientation: "horizontal" });
+    it("the user can't change size or orientation on a tile in the group", async () => {
+      const el = await group({ size: "md", stacked: true });
       const tile = tilesOf(el)[0];
       tile.size = "lg";
-      tile.mediaPosition = "start";
+      tile.orientation = "vertical";
       await tile.updateComplete;
       expect(tile.size).to.equal("md");
-      expect(tile.mediaPosition).to.equal("top");
+      expect(tile.orientation).to.equal("horizontal");
       tile.setAttribute("size", "lg");
-      tile.setAttribute("mediaPosition", "start");
+      tile.setAttribute("orientation", "vertical");
       await tile.updateComplete;
       expect(tile.size).to.equal("md");
-      expect(tile.mediaPosition).to.equal("top");
+      expect(tile.orientation).to.equal("horizontal");
     });
 
     it("applies to a tile added later", async () => {
-      const el = await group({ size: "md", orientation: "horizontal" });
+      const el = await group({ size: "md", stacked: true });
       const tile = document.createElement("sgds-tile") as SgdsTile;
       tile.variant = "checkbox";
       tile.value = "c";
       el.appendChild(tile);
       await settle(el);
       expect(tile.size).to.equal("md");
-      expect(tile.mediaPosition).to.equal("top");
+      expect(tile.orientation).to.equal("horizontal");
     });
 
-    it("horizontal also sets the tile layout from CSS, so a tile in the group has it before it is hydrated", async () => {
-      const read = async (orientation: string) => {
-        const el = await group({ orientation });
+    it("stacked also sets the horizontal tile layout from CSS, so a tile in the group has it before it is hydrated", async () => {
+      const read = async (stacked: boolean) => {
+        const el = await group({ stacked });
         return getComputedStyle(tilesOf(el)[0]).getPropertyValue("--tile-group-wrap").trim();
       };
-      expect(await read("horizontal")).to.equal("wrap");
-      expect(await read("vertical")).to.equal("");
+      expect(await read(true)).to.equal("nowrap");
+      expect(await read(false)).to.equal("");
     });
 
-    it("horizontal lays the tiles out in a row", async () => {
-      const el = await group({ orientation: "horizontal" });
-      const [a, b] = tilesOf(el).map(t => t.getBoundingClientRect());
+    it("lays a tile out as horizontal from the stacked group's CSS alone, as the server renders it before hydration", async () => {
+      const el = await fixture<SgdsTileGroup>(html`
+        <sgds-tile-group variant="checkbox" stacked>
+          <sgds-tile variant="checkbox" value="a">
+            <div slot="media" style="width: 40px; height: 40px"></div>
+            <span slot="title">T</span>
+            Description
+          </sgds-tile>
+        </sgds-tile-group>
+      `);
+      await settle(el);
+      // the server renders the default vertical tile, so undo what the group applied after hydration
+      const tile = tilesOf(el)[0];
+      tile.groupLayout = undefined;
+      tile.orientation = "vertical";
+      await tile.updateComplete;
+
+      const root = tile.shadowRoot!;
+      expect(tile.getAttribute("orientation")).to.equal("vertical");
+      const media = tile.querySelector("[slot=media]")!.getBoundingClientRect();
+      const info = root.querySelector(".tile-info")!.getBoundingClientRect();
+      expect(media.right).to.be.at.most(info.left);
+    });
+
+    it("lays the tiles out in a row, and in a column when stacked", async () => {
+      const row = await group();
+      const [a, b] = tilesOf(row).map(t => t.getBoundingClientRect());
       expect(a.top).to.equal(b.top);
       expect(b.left).to.be.greaterThan(a.left);
+
+      const column = await group({ stacked: true });
+      const [c, d] = tilesOf(column).map(t => t.getBoundingClientRect());
+      expect(c.left).to.equal(d.left);
+      expect(d.top).to.be.greaterThan(c.top);
     });
   });
 
@@ -266,19 +295,24 @@ describe("<sgds-tile-group>", () => {
       });
     });
 
-    it("a tile outside a group keeps its own variant, size and mediaPosition, and a tile taken out of a group is free again", async () => {
+    it("a tile outside a group keeps its own variant, size and orientation, and a tile taken out of a group is free again", async () => {
       const solo = await fixture<SgdsTile>(
-        html`<sgds-tile variant="switch" size="md" mediaPosition="top" checked></sgds-tile>`
+        html`<sgds-tile variant="switch" size="md" orientation="vertical" checked></sgds-tile>`
       );
-      expect([solo.variant, solo.size, solo.mediaPosition, solo.checked]).to.deep.equal(["switch", "md", "top", true]);
+      expect([solo.variant, solo.size, solo.orientation, solo.checked]).to.deep.equal([
+        "switch",
+        "md",
+        "vertical",
+        true
+      ]);
       solo.size = "lg";
-      solo.mediaPosition = "start";
+      solo.orientation = "horizontal";
       solo.variant = "radio";
       await solo.updateComplete;
-      expect([solo.variant, solo.size, solo.mediaPosition]).to.deep.equal(["radio", "lg", "start"]);
+      expect([solo.variant, solo.size, solo.orientation]).to.deep.equal(["radio", "lg", "horizontal"]);
 
       const el = await fixture<SgdsTileGroup>(html`
-        <sgds-tile-group variant="checkbox" size="md" orientation="horizontal">
+        <sgds-tile-group variant="checkbox" size="md" stacked>
           <sgds-tile value="a"></sgds-tile>
         </sgds-tile-group>
       `);
@@ -287,10 +321,10 @@ describe("<sgds-tile-group>", () => {
       tile.remove();
       document.body.appendChild(tile);
       tile.size = "lg";
-      tile.mediaPosition = "start";
+      tile.orientation = "vertical";
       tile.variant = "button";
       await tile.updateComplete;
-      expect([tile.variant, tile.size, tile.mediaPosition]).to.deep.equal(["button", "lg", "start"]);
+      expect([tile.variant, tile.size, tile.orientation]).to.deep.equal(["button", "lg", "vertical"]);
       tile.remove();
     });
 

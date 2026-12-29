@@ -7,7 +7,7 @@ A tile is a card that pairs media, a title and a description. Pick the tile for 
 - **Choose several options** → a [tile group](#choose-several) with `variant="checkbox"`.
 - **Turn settings on or off** → a [tile group](#switch-tiles) with `variant="switch"`, or a single `sgds-tile` with `variant="switch"`.
 
-For selection, always use `sgds-tile-group`. It sets the `variant`, `size` and `mediaPosition` of every tile, so a group never mixes variants, and it adds the label, hint text, validation and error message. A `variant`, `size` or `mediaPosition` set on a tile inside a group is overridden.
+For selection, always use `sgds-tile-group`. It sets the `variant`, `size` and `orientation` of every tile, so a group never mixes variants, and it adds the label, hint text, validation and error message. A `variant`, `size` or `orientation` set on a tile inside a group is overridden.
 
 ## Action tile
 
@@ -19,12 +19,12 @@ An action tile (`variant="button"`, the default) is a native `<button>`. It is f
   <Story of={TileStories.ActionTile} />
 </Canvas>
 
-### Media position
+### Orientation
 
-A standalone tile has full control of `mediaPosition`. With `mediaPosition="start"` (default) the media sits on the left of the information. With `top`, the media sits above the information, and a checkbox, radio or switch stays on the right of the media.
+A standalone tile has full control of `orientation`, as a card does. With `orientation="vertical"` (default) the media sits above the information, and a checkbox, radio or switch stays on the right of the media. With `horizontal`, the media sits beside the information.
 
-<Canvas of={TileStories.ActionTileMediaPosition}>
-  <Story of={TileStories.ActionTileMediaPosition} />
+<Canvas of={TileStories.ActionTileOrientation}>
+  <Story of={TileStories.ActionTileOrientation} />
 </Canvas>
 
 ### Size
@@ -65,10 +65,10 @@ A `sgds-tile-group` with `variant="switch"` lists several settings. It tracks th
 
 ## Layout
 
-`orientation` sets the layout of the group: `vertical` (default) stacks the tiles with the media of each at its start, and `horizontal` puts the tiles in a row with the media of each on top. The group sets the `mediaPosition` of its tiles from it, so a `mediaPosition` set on a tile in a group is overridden.
+By default the tiles are in a row, with the media of each above its information. Set `stacked` to put the tiles in a column, with the media of each beside its information. The group sets the `orientation` of its tiles from it, so an `orientation` set on a tile in a group is overridden.
 
-<Canvas of={TileStories.GroupOrientation}>
-  <Story of={TileStories.GroupOrientation} />
+<Canvas of={TileStories.GroupStacked}>
+  <Story of={TileStories.GroupStacked} />
 </Canvas>
 
 ## Group size
