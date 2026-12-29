@@ -38,7 +38,7 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   /** The behaviour of the tile. In a `sgds-tile-group` the group sets it and it can't be changed on the tile. `button` is an action tile that acts as a button, shows no checkbox, radio or switch and does not take part in forms. `checkbox`, `radio` and `switch` are selection tiles that render that control on the right. Only `checkbox` and `radio` take part in forms; `switch` does not submit a value or validate. */
   @property({ type: String, reflect: true }) variant: "button" | "checkbox" | "radio" | "switch" = "button";
 
-  /** The orientation of the tile. Available options: `vertical`, `horizontal`. `vertical` places the media above the info; `horizontal` places the media beside the info. Set by `sgds-tile-group` from its `stacked` when the tile is in a group, and can't be changed there. */
+  /** The orientation of the tile. `vertical` places the media above the info; `horizontal` places the media beside the info. Set by `sgds-tile-group` from its `stacked` when the tile is in a group, and can't be changed there. */
   @property({ type: String, reflect: true }) orientation: "vertical" | "horizontal" = "vertical";
 
   /** The size of the tile. `lg` (default) has more padding, space between the elements, larger text and a larger checkbox or radio than `md`. Set by `sgds-tile-group` when the tile is in a group, and can't be changed there. */
