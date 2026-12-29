@@ -18,7 +18,7 @@ const innerTile = (tile: SgdsTile) => tile.shadowRoot?.querySelector(".tile") as
 describe("<sgds-tile-group>", () => {
   afterEach(() => sinon.restore());
 
-  const radioGroup = async (attrs = html``) => {
+  const radioGroup = async () => {
     const el = await fixture<SgdsTileGroup>(html`
       <sgds-tile-group variant="radio" label="Plan" name="plan">
         <sgds-tile variant="radio" value="a"><span slot="title">A</span></sgds-tile>
