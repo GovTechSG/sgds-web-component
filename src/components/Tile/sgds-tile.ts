@@ -38,8 +38,8 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   /** The behaviour of the tile. In a `sgds-tile-group` the group sets it and it can't be changed on the tile. `button` is an action tile that acts as a button, shows no checkbox, radio or switch and does not take part in forms. `checkbox`, `radio` and `switch` are selection tiles that render that control on the right. Only `checkbox` and `radio` take part in forms; `switch` does not submit a value or validate. */
   @property({ type: String, reflect: true }) variant: "button" | "checkbox" | "radio" | "switch" = "button";
 
-  /** The layout of the tile. `start` places the media on the left of the info; `top` places the media above the info. Set by `sgds-tile-group` from its `orientation` when the tile is in a group, and can't be changed there. */
-  @property({ type: String, reflect: true }) mediaPosition: "start" | "top" = "start";
+  /** The orientation of the tile. Available options: `vertical`, `horizontal`. `vertical` places the media above the info; `horizontal` places the media beside the info. Set by `sgds-tile-group` from its `stacked` when the tile is in a group, and can't be changed there. */
+  @property({ type: String, reflect: true }) orientation: "vertical" | "horizontal" = "vertical";
 
   /** The size of the tile. `lg` (default) has more padding, space between the elements, larger text and a larger checkbox or radio than `md`. Set by `sgds-tile-group` when the tile is in a group, and can't be changed there. */
   @property({ type: String, reflect: true }) size: "lg" | "md" = "lg";
@@ -79,11 +79,11 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
   /** @internal Set by sgds-tile-group. The group owns validation and the invalid state, so the tile must not validate or change `invalid` itself. */
   @property({ type: Boolean, attribute: false }) groupControlled = false;
 
-  /** @internal Set by sgds-tile-group. While set, it decides `variant`, `size` and `mediaPosition`, and the user can't change them on the tile. */
+  /** @internal Set by sgds-tile-group. While set, it decides `variant`, `size` and `orientation`, and the user can't change them on the tile. */
   @property({ attribute: false }) groupLayout?: {
     variant: "button" | "checkbox" | "radio" | "switch";
     size: "lg" | "md";
-    mediaPosition: "start" | "top";
+    orientation: "vertical" | "horizontal";
   };
 
   /** @internal The focusable, interactive element of the tile, a native button */
@@ -136,11 +136,11 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
     // the group owns the layout of its tiles. Reassigning here, before the update, also reverts a change made by the user
     if (
       this.groupLayout &&
-      (changed.has("variant") || changed.has("size") || changed.has("mediaPosition") || changed.has("groupLayout"))
+      (changed.has("variant") || changed.has("size") || changed.has("orientation") || changed.has("groupLayout"))
     ) {
       this.variant = this.groupLayout.variant;
       this.size = this.groupLayout.size;
-      this.mediaPosition = this.groupLayout.mediaPosition;
+      this.orientation = this.groupLayout.orientation;
     }
   }
 
@@ -307,8 +307,6 @@ export class SgdsTile extends SgdsFormValidatorMixin(FormControlElement) {
         type="button"
         class=${classMap({
           tile: true,
-          "media-top": this.mediaPosition === "top",
-          "media-start": this.mediaPosition !== "top",
           "is-invalid": displayFeedbackStyle && this.invalid
         })}
         role=${ifDefined(this._isSelectionVariant ? this.variant : undefined)}

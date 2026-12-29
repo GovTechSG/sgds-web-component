@@ -16,9 +16,9 @@ export type { ISgdsTileGroupChangeEventDetail };
 /**
  * @summary TileGroup groups `sgds-tile` so they function as a single form control, with a label, hint text, validation and an error message.
  * The `variant` of the group is applied to every tile, so the variants are never mixed. A `radio` group is single select, a `checkbox` group is multi select.
- * A `switch` group is multi select but is not a form control, and a `button` group holds action tiles. `size` and `orientation` are applied to every tile too.
+ * A `switch` group is multi select but is not a form control, and a `button` group holds action tiles. `size` and `stacked` are applied to every tile too.
  *
- * @slot default - Pass in `sgds-tile`. The group sets the `variant`, `size` and `mediaPosition` of each tile. Every tile needs a `value`, except in a `button` group.
+ * @slot default - Pass in `sgds-tile`. The group sets the `variant`, `size` and `orientation` of each tile. Every tile needs a `value`, except in a `button` group.
  * @slot invalidIcon - The slot for invalid icon
  *
  * @event sgds-change - Emitted when the user changes the value of the tile group, by selecting or deselecting a tile.
@@ -55,8 +55,8 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   /** The size of the tiles in the group. It is applied to every tile and can't be changed on a tile. */
   @property({ type: String, reflect: true }) size: "lg" | "md" = "lg";
 
-  /** The layout of the group. `vertical` stacks the tiles and places the media of each tile at its start. `horizontal` places the tiles in a row and the media of each tile on top. It is applied to every tile and can't be changed on a tile. */
-  @property({ type: String, reflect: true }) orientation: "vertical" | "horizontal" = "vertical";
+  /** When true, the tiles are stacked in a column and the media of each tile is beside its info. By default the tiles are in a row and the media of each tile is above its info. It is applied to every tile and can't be changed on a tile. */
+  @property({ type: Boolean, reflect: true }) stacked = false;
 
   /** @internal */
   @defaultValue()
@@ -142,16 +142,16 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
     super.willUpdate(changedProperties);
     if (
       this.hasUpdated &&
-      (changedProperties.has("variant") || changedProperties.has("size") || changedProperties.has("orientation"))
+      (changedProperties.has("variant") || changedProperties.has("size") || changedProperties.has("stacked"))
     ) {
       this._applyLayout();
     }
   }
 
-  /** Sets the `variant`, `size` and `mediaPosition` of the tiles from the group. The tile ignores changes to them by the user. */
+  /** Sets the `variant`, `size` and `orientation` of the tiles from the group. The tile ignores changes to them by the user. */
   private _applyLayout() {
-    const mediaPosition = this.orientation === "horizontal" ? "top" : "start";
-    this._tiles.forEach(tile => (tile.groupLayout = { variant: this.variant, size: this.size, mediaPosition }));
+    const orientation = this.stacked ? "horizontal" : "vertical";
+    this._tiles.forEach(tile => (tile.groupLayout = { variant: this.variant, size: this.size, orientation }));
   }
 
   @watch("variant", { waitUntilFirstUpdate: true })
