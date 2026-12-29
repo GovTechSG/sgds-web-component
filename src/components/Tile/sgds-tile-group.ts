@@ -16,9 +16,9 @@ export type { ISgdsTileGroupChangeEventDetail };
 /**
  * @summary TileGroup groups `sgds-tile` so they function as a single form control, with a label, hint text, validation and an error message.
  * The `variant` of the group is applied to every tile, so the variants are never mixed. A `radio` group is single select, a `checkbox` group is multi select.
- * A `switch` group is multi select but is not a form control, and a `button` group holds action tiles. `size` and `orientation` are applied to every tile too.
+ * A `switch` group is multi select but is not a form control, and a `button` group holds action tiles. `size` and `stacked` are applied to every tile too.
  *
- * @slot default - Pass in `sgds-tile`. The group sets the `variant`, `size` and `mediaPosition` of each tile. Every tile needs a `value`, except in a `button` group.
+ * @slot default - Pass in `sgds-tile`. The group sets the `variant`, `size` and `orientation` of each tile. Every tile needs a `value`, except in a `button` group.
  * @slot invalidIcon - The slot for invalid icon
  *
  * @event sgds-change - Emitted when the user changes the value of the tile group, by selecting or deselecting a tile.
@@ -35,7 +35,7 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   };
 
   /** The value of the tile group. A radio tile group holds the value of the selected tile. A checkbox tile group consolidates the values of its checked tiles into a single string with semi-colon delimiter. */
-  @property({ reflect: true }) value = "";
+  @property({ type: String, reflect: true }) value = "";
 
   /** Feedback text for error state when validated */
   @property({ type: String, reflect: true }) invalidFeedback = "";
@@ -50,13 +50,13 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   @property({ type: Boolean, reflect: true }) noValidate = false;
 
   /** The variant of every tile in the group, so the tiles of a group are never mixed. It can't be changed on a tile. `radio` is single select. `checkbox` is multi select. `switch` is multi select too, but like `sgds-switch` it is not a form control: the group submits nothing and has no validation. `button` groups action tiles, which are native buttons that emit `click`, and the group has no value. */
-  @property({ type: String, reflect: true }) variant: "button" | "checkbox" | "radio" | "switch" = "checkbox";
+  @property({ type: String, reflect: true }) variant: "button" | "checkbox" | "radio" | "switch" = "button";
 
   /** The size of the tiles in the group. It is applied to every tile and can't be changed on a tile. */
   @property({ type: String, reflect: true }) size: "lg" | "md" = "lg";
 
-  /** The layout of the group. `vertical` stacks the tiles and places the media of each tile at its start. `horizontal` places the tiles in a row and the media of each tile on top. It is applied to every tile and can't be changed on a tile. */
-  @property({ type: String, reflect: true }) orientation: "vertical" | "horizontal" = "vertical";
+  /** When true, the tiles are stacked in a column and the media of each tile is beside its info. By default the tiles are in a row and the media of each tile is above its info. It is applied to every tile and can't be changed on a tile. */
+  @property({ type: Boolean, reflect: true }) stacked = false;
 
   /** @internal */
   @defaultValue()
@@ -71,7 +71,7 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
   private _hasInitialisedValue = false;
 
   @queryAssignedElements()
-  private _slottedElements!: Array<Element>;
+  private _slottedElements: Array<Element>;
 
   /** The slotted tiles, other slotted elements are ignored. */
   private get _tiles(): SgdsTile[] {
@@ -137,13 +137,21 @@ export class SgdsTileGroup extends SgdsFormValidatorMixin(FormControlElement) {
     this._updateInvalid();
   }
 
-  /** Sets the `variant`, `size` and `mediaPosition` of the tiles from the group. The tile ignores changes to them by the user. */
-  @watch("variant", { waitUntilFirstUpdate: true })
-  @watch("size", { waitUntilFirstUpdate: true })
-  @watch("orientation", { waitUntilFirstUpdate: true })
-  _applyLayout() {
-    const mediaPosition = this.orientation === "horizontal" ? "top" : "start";
-    this._tiles.forEach(tile => (tile.groupLayout = { variant: this.variant, size: this.size, mediaPosition }));
+  /** Applies the layout once per update, however many of these change together. The first one is applied on slotchange. */
+  willUpdate(changedProperties: PropertyValueMap<this>) {
+    super.willUpdate(changedProperties);
+    if (
+      this.hasUpdated &&
+      (changedProperties.has("variant") || changedProperties.has("size") || changedProperties.has("stacked"))
+    ) {
+      this._applyLayout();
+    }
+  }
+
+  /** Sets the `variant`, `size` and `orientation` of the tiles from the group. The tile ignores changes to them by the user. */
+  private _applyLayout() {
+    const orientation = this.stacked ? "horizontal" : "vertical";
+    this._tiles.forEach(tile => (tile.groupLayout = { variant: this.variant, size: this.size, orientation }));
   }
 
   @watch("variant", { waitUntilFirstUpdate: true })

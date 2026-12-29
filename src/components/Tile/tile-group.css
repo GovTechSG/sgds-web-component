@@ -27,21 +27,23 @@ fieldset {
   --checkbox-check-size: var(--sgds-dimension-12, 12px);
 }
 
-:host([orientation="horizontal"]) ::slotted(sgds-tile) {
-  /* the same layout as sgds-tile mediaPosition="top". Set from CSS so the tiles have it before they are hydrated on the server */
-  --tile-group-wrap: wrap;
-  --tile-group-align: flex-start;
-  --tile-group-row-gap: var(--sgds-gap-sm);
-  --tile-group-media-grow: 1;
-  --tile-group-media-margin: 0px;
-  --tile-group-control-order: 1;
-  --tile-group-control-margin: auto;
-  --tile-group-info-order: 2;
-  --tile-group-info-basis: 100%;
+:host([stacked]) ::slotted(sgds-tile) {
+  /* the same layout as sgds-tile orientation="horizontal". The server renders a tile as vertical, so this is set from CSS
+     for the tiles to have it before they are hydrated */
+  --tile-group-wrap: nowrap;
+  --tile-group-align: center;
+  --tile-group-row-gap: 0px;
+  --tile-group-media-grow: 0;
+  --tile-group-media-margin: var(--sgds-gap-sm);
+  --tile-group-control-order: 0;
+  --tile-group-control-margin: var(--sgds-gap-sm);
+  --tile-group-info-order: 0;
+  --tile-group-info-basis: auto;
 }
 
-:host([orientation="horizontal"][size="md"]) ::slotted(sgds-tile) {
-  --tile-group-row-gap: var(--sgds-gap-xs);
+:host([stacked][size="md"]) ::slotted(sgds-tile) {
+  --tile-group-media-margin: var(--sgds-gap-xs);
+  --tile-group-control-margin: var(--sgds-gap-xs);
 }
 
 .label-hint-container {
@@ -52,16 +54,16 @@ fieldset {
 
 .tile-container {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: var(--sgds-gap-sm);
 }
 
-:host([orientation="horizontal"]) .tile-container {
-  flex-direction: row;
+:host([stacked]) .tile-container {
+  flex-direction: column;
 }
 
 /* in a row the tiles share the width equally */
-:host([orientation="horizontal"]) ::slotted(sgds-tile) {
+:host(:not([stacked])) ::slotted(sgds-tile) {
   flex: 1 1 0;
   min-width: 0;
 }

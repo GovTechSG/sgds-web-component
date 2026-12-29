@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 
-/** The default story is a tile group. The group sets the `variant`, `size` and `mediaPosition` of its tiles. */
+/** The default story is a tile group. The group sets the `variant`, `size` and `orientation` of its tiles. */
 export const Template = ({
   variant,
   label,
@@ -9,7 +9,7 @@ export const Template = ({
   name,
   value,
   size,
-  orientation,
+  stacked,
   disabled,
   required,
   noValidate,
@@ -24,7 +24,7 @@ export const Template = ({
       name=${ifDefined(name)}
       value=${ifDefined(value)}
       size=${ifDefined(size)}
-      orientation=${ifDefined(orientation)}
+      ?stacked=${stacked}
       invalidFeedback=${ifDefined(invalidFeedback)}
       ?disabled=${disabled}
       ?required=${required}
@@ -56,7 +56,7 @@ export const args = {
   hintText: "Select all that apply",
   name: "addons",
   size: "lg",
-  orientation: "vertical",
+  stacked: false,
   disabled: false,
   required: false,
   noValidate: false,

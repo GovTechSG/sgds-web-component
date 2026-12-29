@@ -50,48 +50,48 @@
   });
 </script>
 
-<h3>Media position: start</h3>
+<h3>Orientation: horizontal</h3>
 <div style="display: grid; gap: 16px; max-width: 480px">
-  <sgds-tile>
+  <sgds-tile orientation="horizontal">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Title</span>
     Description text
   </sgds-tile>
-  <sgds-tile variant="checkbox">
+  <sgds-tile orientation="horizontal" variant="checkbox">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Checkbox</span>
     Description text
   </sgds-tile>
-  <sgds-tile variant="radio">
+  <sgds-tile orientation="horizontal" variant="radio">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Radio</span>
     Description text
   </sgds-tile>
-  <sgds-tile variant="switch">
+  <sgds-tile orientation="horizontal" variant="switch">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Switch</span>
     Description text
   </sgds-tile>
 </div>
 
-<h3>Media position: top</h3>
+<h3>Orientation: vertical (default)</h3>
 <div style="display: grid; gap: 16px; max-width: 320px">
-  <sgds-tile mediaPosition="top">
+  <sgds-tile orientation="vertical">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Title</span>
     Description text
   </sgds-tile>
-  <sgds-tile mediaPosition="top" variant="checkbox">
+  <sgds-tile orientation="vertical" variant="checkbox">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Checkbox</span>
     Description text
   </sgds-tile>
-  <sgds-tile mediaPosition="top" variant="radio">
+  <sgds-tile orientation="vertical" variant="radio">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Radio</span>
     Description text
   </sgds-tile>
-  <sgds-tile mediaPosition="top" variant="switch">
+  <sgds-tile orientation="vertical" variant="switch">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Switch</span>
     Description text
@@ -327,12 +327,13 @@
   </sgds-tile>
 </div>
 
-<h3>Tile group: size and orientation</h3>
+<h3>Tile group: size and stacked</h3>
 <sgds-tile-group
   variant="checkbox"
-  label="Vertical, size lg"
-  hintText="The default"
-  name="vertical-demo"
+  label="Stacked, size lg"
+  hintText="The tiles in a column"
+  stacked
+  name="stacked-demo"
   style="max-width: 480px"
 >
   <sgds-tile value="a">
@@ -349,11 +350,10 @@
 <br />
 <sgds-tile-group
   variant="radio"
-  label="Horizontal, size md"
-  hintText="The md size"
-  orientation="horizontal"
+  label="Not stacked, size md"
+  hintText="The default layout, with the md size"
   size="md"
-  name="horizontal-demo"
+  name="not-stacked-demo"
 >
   <sgds-tile value="a" size="lg">
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
@@ -369,6 +369,25 @@
     <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
     <span slot="title">Premium</span>
     For organisations
+  </sgds-tile>
+</sgds-tile-group>
+
+<h3>Tile group: tiles of different heights</h3>
+<sgds-tile-group
+  variant="radio"
+  label="Same height"
+  hintText="The boxes match, the content stays at the top"
+  name="height-demo"
+>
+  <sgds-tile value="a">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Basic</span>
+    For individuals
+  </sgds-tile>
+  <sgds-tile value="b">
+    <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
+    <span slot="title">Premium</span>
+    For organisations that need round the clock support, daily backups and a dedicated account manager
   </sgds-tile>
 </sgds-tile-group>
 

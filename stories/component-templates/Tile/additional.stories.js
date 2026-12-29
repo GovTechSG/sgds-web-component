@@ -27,20 +27,18 @@ export const ActionTile = {
   tags: []
 };
 
-const ActionTileMediaPositionTemplate = () => html`
+const ActionTileOrientationTemplate = () => html`
   <div style="display: grid; gap: 16px; max-width: 480px">
-    <sgds-tile
-      >${media}<span slot="title">Media at start (default)</span>Media on the left of the information</sgds-tile
-    >
-    <sgds-tile mediaPosition="top">
-      ${media}<span slot="title">Media at top</span>Media above the information
+    <sgds-tile>${media}<span slot="title">Vertical (default)</span>Media above the information</sgds-tile>
+    <sgds-tile orientation="horizontal">
+      ${media}<span slot="title">Horizontal</span>Media beside the information
     </sgds-tile>
   </div>
 `;
 
-export const ActionTileMediaPosition = {
-  render: ActionTileMediaPositionTemplate.bind({}),
-  name: "Action tile: media position",
+export const ActionTileOrientation = {
+  render: ActionTileOrientationTemplate.bind({}),
+  name: "Action tile: orientation",
   args: {},
   parameters: {},
   tags: []
@@ -226,13 +224,13 @@ export const GroupNoValidate = {
   tags: []
 };
 
-const GroupOrientationTemplate = () => html`
+const GroupStackedTemplate = () => html`
   <div style="display: grid; gap: 24px">
-    <sgds-tile-group variant="checkbox" label="Vertical" hintText="The default" name="vertical">
+    <sgds-tile-group variant="checkbox" label="Stacked" hintText="The tiles in a column" stacked name="stacked">
       <sgds-tile value="a">${media}<span slot="title">Support</span>Round the clock help</sgds-tile>
       <sgds-tile value="b">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
     </sgds-tile-group>
-    <sgds-tile-group variant="radio" label="Horizontal" orientation="horizontal" name="horizontal">
+    <sgds-tile-group variant="radio" label="Not stacked" hintText="The default" name="not-stacked">
       <sgds-tile value="a">${media}<span slot="title">Basic</span>For individuals</sgds-tile>
       <sgds-tile value="b">${media}<span slot="title">Standard</span>For small teams</sgds-tile>
       <sgds-tile value="c">${media}<span slot="title">Premium</span>For organisations</sgds-tile>
@@ -240,9 +238,9 @@ const GroupOrientationTemplate = () => html`
   </div>
 `;
 
-export const GroupOrientation = {
-  render: GroupOrientationTemplate.bind({}),
-  name: "Tile group: orientation",
+export const GroupStacked = {
+  render: GroupStackedTemplate.bind({}),
+  name: "Tile group: stacked",
   args: {},
   parameters: {},
   tags: []

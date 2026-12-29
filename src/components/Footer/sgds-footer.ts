@@ -32,37 +32,37 @@ export class SgdsFooter extends SgdsElement {
   copyrightLiner = "Government of Singapore";
 
   /** href link for contacts
-   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   * @deprecated since v3.35.0 - use the `mandatory` slot instead.
    */
   @property({ type: String })
   contactHref = "#";
 
   /** href link for feedback
-   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   * @deprecated since v3.35.0 - use the `mandatory` slot instead.
    */
   @property({ type: String })
   feedbackHref = "#";
 
   /** href link for faq (optional)
-   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   * @deprecated since v3.35.0 - use the `mandatory` slot instead.
    */
   @property({ type: String })
   faqHref = "";
 
   /** href link for sitemap (optional)
-   * @deprecated since v3.34.0 — use the `mandatory` slot instead.
+   * @deprecated since v3.35.0 — use the `mandatory` slot instead.
    */
   @property({ type: String })
   sitemapHref = "";
 
   /** href link for privacy statement
-   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   * @deprecated since v3.35.0 - use the `mandatory` slot instead.
    */
   @property({ type: String })
   privacyHref = "#";
 
   /** href link for terms of use
-   * @deprecated since v3.34.0 - use the `mandatory` slot instead.
+   * @deprecated since v3.35.0 - use the `mandatory` slot instead.
    */
   @property({ type: String })
   termsOfUseHref = "#";

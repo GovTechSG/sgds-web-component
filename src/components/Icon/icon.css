@@ -1,39 +1,52 @@
-/* One size variable drives both the host box and the svg, so a size is declared once. */
 :host {
-  --icon-box-size: var(--link-icon-size, var(--sgds-icon-size-lg));
   color: inherit;
   display: inline-flex;
   vertical-align: bottom;
-  /* The svg loads after the first render and is not rendered on the server. Reserving its box keeps the layout from shifting when it arrives. */
-  width: var(--icon-box-size);
-  height: var(--icon-box-size);
 }
 
 :host(.icon-right) {
   margin-left: 0.25rem;
 }
 
-:host([size="xs"]) {
-  --icon-box-size: var(--sgds-icon-size-xs);
-}
-:host([size="sm"]) {
-  --icon-box-size: var(--sgds-icon-size-sm);
-}
-:host([size="md"]) {
-  --icon-box-size: var(--sgds-icon-size-md);
-}
-:host([size="xl"]) {
-  --icon-box-size: var(--sgds-icon-size-xl);
-}
-:host([size="2-xl"]) {
-  --icon-box-size: var(--sgds-icon-size-2-xl);
-}
-:host([size="3-xl"]) {
-  --icon-box-size: var(--sgds-icon-size-3-xl);
+:host([size="xs"]) svg,
+:host([size="xs"]) .icon-placeholder {
+  width: var(--sgds-icon-size-xs);
+  height: var(--sgds-icon-size-xs);
 }
 
-svg {
+:host([size="sm"]) svg,
+:host([size="sm"]) .icon-placeholder {
+  width: var(--sgds-icon-size-sm);
+  height: var(--sgds-icon-size-sm);
+}
+
+:host([size="md"]) svg,
+:host([size="md"]) .icon-placeholder {
+  width: var(--sgds-icon-size-md);
+  height: var(--sgds-icon-size-md);
+}
+
+:host([size="xl"]) svg,
+:host([size="xl"]) .icon-placeholder {
+  width: var(--sgds-icon-size-xl);
+  height: var(--sgds-icon-size-xl);
+}
+
+:host([size="2-xl"]) svg,
+:host([size="2-xl"]) .icon-placeholder {
+  width: var(--sgds-icon-size-2-xl);
+  height: var(--sgds-icon-size-2-xl);
+}
+
+:host([size="3-xl"]) svg,
+:host([size="3-xl"]) .icon-placeholder {
+  width: var(--sgds-icon-size-3-xl);
+  height: var(--sgds-icon-size-3-xl);
+}
+
+svg,
+.icon-placeholder {
   display: inline-block;
-  width: var(--icon-box-size);
-  height: var(--icon-box-size);
+  width: var(--link-icon-size, var(--sgds-icon-size-lg));
+  height: var(--link-icon-size, var(--sgds-icon-size-lg));
 }

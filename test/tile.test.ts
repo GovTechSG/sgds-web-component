@@ -6,11 +6,11 @@ import { SgdsTile } from "../src/components";
 import "../src/index";
 
 describe("<sgds-tile>", () => {
-  it("is defined and defaults to variant button, media-position start", async () => {
+  it("is defined and defaults to variant button, orientation vertical", async () => {
     const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
     expect(el).to.be.instanceOf(SgdsTile);
     expect(el.variant).to.equal("button");
-    expect(el.mediaPosition).to.equal("start");
+    expect(el.orientation).to.equal("vertical");
     expect(el.shadowRoot?.querySelector(".tile-control")).to.be.null;
   });
 
@@ -21,9 +21,9 @@ describe("<sgds-tile>", () => {
     });
   });
 
-  it("start layout is a single row of media, info, control", async () => {
+  it("horizontal layout is a single row of media, info, control", async () => {
     const el = await fixture<SgdsTile>(html`
-      <sgds-tile variant="switch" style="display: block; width: 400px">
+      <sgds-tile variant="switch" orientation="horizontal" style="display: block; width: 400px">
         <div slot="media" style="width: 40px; height: 40px"></div>
         <span slot="title">T</span>
         Description
@@ -31,7 +31,7 @@ describe("<sgds-tile>", () => {
     `);
     const root = el.shadowRoot!;
     const tile = root.querySelector(".tile")!;
-    expect(tile.classList.contains("media-start")).to.be.true;
+    expect(el.getAttribute("orientation")).to.equal("horizontal");
     expect(getComputedStyle(tile).flexWrap).to.equal("nowrap");
     const media = el.querySelector("[slot=media]")!.getBoundingClientRect();
     const info = root.querySelector(".tile-info")!.getBoundingClientRect();
@@ -40,9 +40,9 @@ describe("<sgds-tile>", () => {
     expect(info.right).to.be.at.most(control.left);
   });
 
-  it("top layout puts the media and control in one row above the info", async () => {
+  it("vertical layout puts the media and control in one row above the info", async () => {
     const el = await fixture<SgdsTile>(html`
-      <sgds-tile variant="checkbox" mediaPosition="top" style="display: block; width: 400px">
+      <sgds-tile variant="checkbox" orientation="vertical" style="display: block; width: 400px">
         <div slot="media" style="width: 40px; height: 40px"></div>
         <span slot="title">T</span>
         Description
@@ -227,7 +227,7 @@ describe("<sgds-tile>", () => {
     const measure = async (size?: string) => {
       const wrap = await fixture<HTMLElement>(html`<div>
         ${themeLinks.map(href => html`<link rel="stylesheet" href=${href} />`)}
-        <sgds-tile variant="checkbox" size=${ifDefined(size)}
+        <sgds-tile variant="checkbox" orientation="horizontal" size=${ifDefined(size)}
           ><div slot="media" style="width: 10px; height: 10px"></div>
           <span slot="title">T</span>Description</sgds-tile
         >
@@ -329,10 +329,10 @@ describe("<sgds-tile>", () => {
       });
     });
 
-    it("top layout puts the control at the end of the row and the info under it when there is no media", async () => {
+    it("vertical layout puts the control at the end of the row and the info under it when there is no media", async () => {
       const wrap = await fixture<HTMLElement>(html`<div>
         ${themeLinks.map(href => html`<link rel="stylesheet" href=${href} />`)}
-        <sgds-tile variant="checkbox" mediaPosition="top" style="display: block; width: 400px"
+        <sgds-tile variant="checkbox" orientation="vertical" style="display: block; width: 400px"
           ><span slot="title">T</span>Description</sgds-tile
         >
       </div>`);
