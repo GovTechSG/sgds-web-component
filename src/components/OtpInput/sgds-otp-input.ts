@@ -233,6 +233,17 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
     }
   }
 
+  private _handleBoxMouseDown(event: MouseEvent, index: number) {
+    if (this.disabled || event.target !== event.currentTarget) return;
+    event.preventDefault();
+    this._focusDigit(index);
+  }
+
+  private _handleBoxClick(event: MouseEvent, index: number) {
+    if (this.disabled || event.target !== event.currentTarget) return;
+    this._focusDigit(index);
+  }
+
   private _renderDigitInput(index: number) {
     return html`<div
       class="form-control-group ${classMap({
@@ -240,6 +251,8 @@ export class SgdsOtpInput extends SgdsFormValidatorMixin(FormControlElement) imp
         "is-invalid": this.invalid,
         "otp-box": true
       })}"
+      @mousedown=${(e: MouseEvent) => this._handleBoxMouseDown(e, index)}
+      @click=${(e: MouseEvent) => this._handleBoxClick(e, index)}
     >
       <input
         class="form-control"

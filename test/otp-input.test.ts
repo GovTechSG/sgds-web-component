@@ -1,4 +1,5 @@
 import { html } from "lit";
+import { sendMouse } from "@web/test-runner-commands";
 import { assert, expect, fixture, fixtureCleanup, waitUntil } from "@open-wc/testing";
 import { SgdsOtpInput } from "../src/components/OtpInput/sgds-otp-input";
 import "../src/components/OtpInput";
@@ -396,5 +397,84 @@ describe("OTP events", () => {
     }
     await el?.updateComplete;
     expect(completed).to.be.false;
+  });
+
+  it("clicking the digit box wrapper focuses and selects its input", async () => {
+    const el = await fixture<SgdsOtpInput>(html`<sgds-otp-input length="4" value="1234"></sgds-otp-input>`);
+    const boxes = el.shadowRoot?.querySelectorAll<HTMLElement>(".otp-box");
+    const inputs = el.shadowRoot?.querySelectorAll<HTMLInputElement>("input:not(.otp-validation-input)");
+    boxes?.[2]?.click();
+    await el.updateComplete;
+    expect(el.shadowRoot?.activeElement === inputs?.[2]).to.be.true;
+    expect(inputs?.[2]?.selectionStart).to.equal(0);
+    expect(inputs?.[2]?.selectionEnd).to.equal(1);
+  });
+
+  it("clicking near the top or horizontal padding edges of a digit box focuses its input", async () => {
+    const el = await fixture<SgdsOtpInput>(
+      html`<sgds-otp-input
+        length="4"
+        style="--sgds-form-control-size-lg: 48px; --sgds-form-padding-x-lg: 16px;"
+      ></sgds-otp-input>`
+    );
+    const boxes = el.shadowRoot?.querySelectorAll<HTMLElement>(".otp-box");
+    const inputs = el.shadowRoot?.querySelectorAll<HTMLInputElement>("input:not(.otp-validation-input)");
+    const box1 = boxes?.[1];
+    const box2 = boxes?.[2];
+    expect(box1).to.exist;
+    expect(box2).to.exist;
+
+    const rect1 = box1?.getBoundingClientRect();
+    if (rect1) {
+      await sendMouse({
+        type: "click",
+        position: [Math.round(rect1.left + rect1.width / 2), Math.round(rect1.top + 3)]
+      });
+    }
+    expect(el.shadowRoot?.activeElement === inputs?.[1]).to.be.true;
+
+    const rect2 = box2?.getBoundingClientRect();
+    if (rect2) {
+      await sendMouse({
+        type: "click",
+        position: [Math.round(rect2.left + 3), Math.round(rect2.top + rect2.height / 2)]
+      });
+    }
+    expect(el.shadowRoot?.activeElement === inputs?.[2]).to.be.true;
+  });
+
+  it("clicking another digit box padding does not emit a spurious sgds-blur", async () => {
+    const el = await fixture<SgdsOtpInput>(
+      html`<sgds-otp-input
+        length="4"
+        required
+        hasFeedback
+        style="--sgds-form-control-size-lg: 48px; --sgds-form-padding-x-lg: 16px;"
+      ></sgds-otp-input>`
+    );
+    let blurs = 0;
+    el.addEventListener("sgds-blur", () => blurs++);
+    const boxes = el.shadowRoot?.querySelectorAll<HTMLElement>(".otp-box");
+    const inputs = el.shadowRoot?.querySelectorAll<HTMLInputElement>("input:not(.otp-validation-input)");
+
+    inputs?.[0]?.focus();
+    expect(el.shadowRoot?.activeElement === inputs?.[0]).to.be.true;
+
+    const rect = boxes?.[2]?.getBoundingClientRect();
+    if (rect) {
+      await sendMouse({ type: "click", position: [Math.round(rect.left + rect.width / 2), Math.round(rect.top + 3)] });
+    }
+    await el.updateComplete;
+    expect(el.shadowRoot?.activeElement === inputs?.[2]).to.be.true;
+    expect(blurs).to.equal(0);
+    expect(el.invalid).to.be.false;
+  });
+
+  it("clicking a disabled digit box wrapper does not focus its input", async () => {
+    const el = await fixture<SgdsOtpInput>(html`<sgds-otp-input length="4" disabled></sgds-otp-input>`);
+    const boxes = el.shadowRoot?.querySelectorAll<HTMLElement>(".otp-box");
+    boxes?.[1]?.click();
+    await el.updateComplete;
+    expect(el.shadowRoot?.activeElement).to.be.null;
   });
 });
