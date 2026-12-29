@@ -29,13 +29,13 @@ describe("<sgds-tile>", () => {
         Description
       </sgds-tile>
     `);
-    const root = el.shadowRoot!;
-    const tile = root.querySelector(".tile")!;
+    const root = el.shadowRoot as ShadowRoot;
+    const tile = root.querySelector(".tile");
     expect(el.getAttribute("orientation")).to.equal("horizontal");
     expect(getComputedStyle(tile).flexWrap).to.equal("nowrap");
-    const media = el.querySelector("[slot=media]")!.getBoundingClientRect();
-    const info = root.querySelector(".tile-info")!.getBoundingClientRect();
-    const control = root.querySelector(".tile-control")!.getBoundingClientRect();
+    const media = el.querySelector("[slot=media]")?.getBoundingClientRect();
+    const info = root.querySelector(".tile-info")?.getBoundingClientRect();
+    const control = root.querySelector(".tile-control")?.getBoundingClientRect();
     expect(media.right).to.be.at.most(info.left);
     expect(info.right).to.be.at.most(control.left);
   });
@@ -48,29 +48,29 @@ describe("<sgds-tile>", () => {
         Description
       </sgds-tile>
     `);
-    const root = el.shadowRoot!;
-    const tile = root.querySelector(".tile")!;
+    const root = el.shadowRoot as ShadowRoot;
+    const tile = root.querySelector(".tile");
     expect(getComputedStyle(tile).flexWrap).to.equal("wrap");
-    const media = el.querySelector("[slot=media]")!.getBoundingClientRect();
-    const info = root.querySelector(".tile-info")!.getBoundingClientRect();
-    const control = root.querySelector(".tile-control")!.getBoundingClientRect();
+    const media = el.querySelector("[slot=media]")?.getBoundingClientRect();
+    const info = root.querySelector(".tile-info")?.getBoundingClientRect();
+    const control = root.querySelector(".tile-control")?.getBoundingClientRect();
     expect(control.top).to.equal(media.top);
     expect(control.left).to.be.greaterThan(media.right);
     expect(info.top).to.be.at.least(media.bottom);
     // the control is at the end of the row
-    expect(Math.abs(root.querySelector(".tile")!.getBoundingClientRect().right - control.right)).to.be.lessThan(20);
+    expect(Math.abs(root.querySelector(".tile")?.getBoundingClientRect().right - control.right)).to.be.lessThan(20);
   });
 
   it("forwards checked and disabled to the control", async () => {
     const el = await fixture<SgdsTile>(html`<sgds-tile variant="switch" checked disabled></sgds-tile>`);
-    const control = el.shadowRoot!.querySelector("sgds-switch")!;
+    const control = el.shadowRoot?.querySelector("sgds-switch");
     expect(control.checked).to.be.true;
     expect(control.disabled).to.be.true;
   });
 
   it("toggles checked when the tile is clicked", async () => {
     const el = await fixture<SgdsTile>(html`<sgds-tile variant="switch"></sgds-tile>`);
-    (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
+    (el.shadowRoot?.querySelector(".tile") as HTMLElement).click();
     await el.updateComplete;
     expect(el.checked).to.be.true;
   });
@@ -80,7 +80,7 @@ describe("<sgds-tile>", () => {
       const form = await fixture<HTMLFormElement>(
         html`<form><sgds-tile name="t" variant="checkbox"></sgds-tile></form>`
       );
-      const tile = form.querySelector("sgds-tile")!;
+      const tile = form.querySelector("sgds-tile");
       expect(new FormData(form).has("t")).to.be.false;
       tile.checked = true;
       await tile.updateComplete;
@@ -110,13 +110,13 @@ describe("<sgds-tile>", () => {
       const form = await fixture<HTMLFormElement>(
         html`<form><sgds-tile name="t" variant="switch" required hasFeedback checked></sgds-tile></form>`
       );
-      const tile = form.querySelector("sgds-tile")!;
+      const tile = form.querySelector("sgds-tile");
       expect(new FormData(form).has("t")).to.be.false;
       tile.checked = false;
       await tile.updateComplete;
       expect(tile.checkValidity()).to.be.true;
       expect(form.reportValidity()).to.be.true;
-      const inner = tile.shadowRoot!.querySelector(".tile")!;
+      const inner = tile.shadowRoot?.querySelector(".tile");
       expect(inner.hasAttribute("aria-required")).to.be.false;
       expect(inner.hasAttribute("aria-invalid")).to.be.false;
       (inner as HTMLElement).click();
@@ -128,9 +128,9 @@ describe("<sgds-tile>", () => {
     it("switch sgds-change detail has only checked, a checkbox also has its value", async () => {
       const sw = await fixture<SgdsTile>(html`<sgds-tile variant="switch" value="x"></sgds-tile>`);
       const cb = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox" value="x"></sgds-tile>`);
-      setTimeout(() => (sw.shadowRoot!.querySelector(".tile") as HTMLElement).click());
+      setTimeout(() => (sw.shadowRoot?.querySelector(".tile") as HTMLElement).click());
       expect((await oneEvent(sw, "sgds-change")).detail).to.deep.equal({ checked: true });
-      setTimeout(() => (cb.shadowRoot!.querySelector(".tile") as HTMLElement).click());
+      setTimeout(() => (cb.shadowRoot?.querySelector(".tile") as HTMLElement).click());
       expect((await oneEvent(cb, "sgds-change")).detail).to.deep.equal({ checked: true, value: "x" });
     });
 
@@ -145,12 +145,12 @@ describe("<sgds-tile>", () => {
           <sgds-tile variant="checkbox" required hasFeedback></sgds-tile>
         </form>`
       );
-      const tile = form.querySelector("sgds-tile")!;
+      const tile = form.querySelector("sgds-tile");
       expect(form.reportValidity()).to.be.false;
       await tile.updateComplete;
       expect(tile.invalid).to.be.true;
-      expect(tile.shadowRoot!.querySelector(".invalid-feedback")).to.be.null;
-      expect(tile.shadowRoot!.querySelector(".tile")!.classList.contains("is-invalid")).to.be.true;
+      expect(tile.shadowRoot?.querySelector(".invalid-feedback")).to.be.null;
+      expect(tile.shadowRoot?.querySelector(".tile")?.classList.contains("is-invalid")).to.be.true;
     });
 
     it("clears invalid when the user checks the control", async () => {
@@ -158,7 +158,7 @@ describe("<sgds-tile>", () => {
       el.reportValidity();
       await el.updateComplete;
       expect(el.invalid).to.be.true;
-      (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile") as HTMLElement).click();
       await el.updateComplete;
       expect(el.invalid).to.be.false;
     });
@@ -172,7 +172,7 @@ describe("<sgds-tile>", () => {
       const form = await fixture<HTMLFormElement>(
         html`<form><sgds-tile name="t" variant="checkbox" checked></sgds-tile></form>`
       );
-      const tile = form.querySelector("sgds-tile")!;
+      const tile = form.querySelector("sgds-tile");
       tile.checked = false;
       await tile.updateComplete;
       form.reset();
@@ -184,9 +184,9 @@ describe("<sgds-tile>", () => {
   describe("SSR", () => {
     it("shows the title when there is one, and hides the title wrapper when there is none", async () => {
       const withTitle = await fixture<SgdsTile>(html`<sgds-tile><span slot="title">T</span></sgds-tile>`);
-      expect(withTitle.shadowRoot!.querySelector(".tile-title")!.hasAttribute("hidden")).to.be.false;
+      expect(withTitle.shadowRoot?.querySelector(".tile-title")?.hasAttribute("hidden")).to.be.false;
       const without = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
-      expect(without.shadowRoot!.querySelector(".tile-title")!.hasAttribute("hidden")).to.be.true;
+      expect(without.shadowRoot?.querySelector(".tile-title")?.hasAttribute("hidden")).to.be.true;
     });
 
     it("the title shows again when it is added later", async () => {
@@ -195,19 +195,19 @@ describe("<sgds-tile>", () => {
       span.slot = "title";
       span.textContent = "T";
       el.appendChild(span);
-      await waitUntil(() => !el.shadowRoot!.querySelector(".tile-title")!.hasAttribute("hidden"));
+      await waitUntil(() => !el.shadowRoot?.querySelector(".tile-title")?.hasAttribute("hidden"));
     });
 
     it("the hidden input has no present disabled, required or checked attribute when the tile has none of them, as the server would render", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"></sgds-tile>`);
-      const input = el.shadowRoot!.querySelector("input")!;
+      const input = el.shadowRoot?.querySelector("input");
       ["disabled", "required", "checked"].forEach(name => expect(input.hasAttribute(name), name).to.be.false);
     });
 
     it("the hidden input follows the properties, also after the user interacted with the tile", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox" required></sgds-tile>`);
-      const input = el.shadowRoot!.querySelector("input")!;
-      (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
+      const input = el.shadowRoot?.querySelector("input");
+      (el.shadowRoot?.querySelector(".tile") as HTMLElement).click();
       await el.updateComplete;
       expect(input.checked).to.be.true;
       el.checked = false;
@@ -241,8 +241,8 @@ describe("<sgds-tile>", () => {
       });
       const tile = wrap.querySelector("sgds-tile") as SgdsTile;
       await tile.updateComplete;
-      const root = tile.shadowRoot!;
-      const cs = (sel: string) => getComputedStyle(root.querySelector(sel)!);
+      const root = tile.shadowRoot as ShadowRoot;
+      const cs = (sel: string) => getComputedStyle(root.querySelector(sel) as Element);
       const token = (name: string) => {
         const probe = document.createElement("div");
         probe.style.padding = `var(${name})`;
@@ -306,10 +306,10 @@ describe("<sgds-tile>", () => {
       it(`${name} title and description use the ${name} font size and line height`, async () => {
         const { tile } = await measure(size);
         const wrap = tile.parentElement as HTMLElement;
-        const title = getComputedStyle(tile.querySelector("[slot=title]")!);
-        const desc = getComputedStyle(tile.shadowRoot!.querySelector(".tile-info > slot:not([name])")!);
-        const expectedTitle = await typeToken(wrap, titleFont!, titleLine!);
-        const expectedDesc = await typeToken(wrap, descFont!, descLine!);
+        const title = getComputedStyle(tile.querySelector("[slot=title]") as Element);
+        const desc = getComputedStyle(tile.shadowRoot?.querySelector(".tile-info > slot:not([name])") as Element);
+        const expectedTitle = await typeToken(wrap, titleFont as string, titleLine as string);
+        const expectedDesc = await typeToken(wrap, descFont as string, descLine as string);
         expect(title.fontSize).to.equal(expectedTitle.fontSize);
         expect(title.lineHeight).to.equal(expectedTitle.lineHeight);
         expect(desc.fontSize).to.equal(expectedDesc.fontSize);
@@ -320,7 +320,7 @@ describe("<sgds-tile>", () => {
     ["checkbox", "radio"].forEach(variant => {
       it(`the inner ${variant} follows the size of the tile`, async () => {
         const el = await fixture<SgdsTile>(html`<sgds-tile variant=${variant}></sgds-tile>`);
-        const control = () => el.shadowRoot!.querySelector(`sgds-${variant}`) as HTMLElement & { size: string };
+        const control = () => el.shadowRoot?.querySelector(`sgds-${variant}`) as HTMLElement & { size: string };
         expect(control().size).to.equal("lg");
         el.size = "md";
         await el.updateComplete;
@@ -339,10 +339,10 @@ describe("<sgds-tile>", () => {
       await waitUntil(() => getComputedStyle(wrap).getPropertyValue("--sgds-padding-md").trim() !== "");
       const tile = wrap.querySelector("sgds-tile") as SgdsTile;
       await tile.updateComplete;
-      const root = tile.shadowRoot!;
-      const outer = root.querySelector(".tile")!.getBoundingClientRect();
-      const control = root.querySelector(".tile-control")!.getBoundingClientRect();
-      const info = root.querySelector(".tile-info")!.getBoundingClientRect();
+      const root = tile.shadowRoot as ShadowRoot;
+      const outer = root.querySelector(".tile")?.getBoundingClientRect();
+      const control = root.querySelector(".tile-control")?.getBoundingClientRect();
+      const info = root.querySelector(".tile-info")?.getBoundingClientRect();
       expect(info.top).to.be.at.least(control.bottom);
       expect(Math.abs(outer.right - control.right)).to.be.lessThan(20);
     });
@@ -360,13 +360,13 @@ describe("<sgds-tile>", () => {
     ["checkbox", "radio", "switch"].forEach(variant => {
       it(`${variant} tile is a focusable ${variant} with aria-checked, and the inner control is inert`, async () => {
         const el = await fixture<SgdsTile>(html`<sgds-tile variant=${variant}><span slot="title">T</span></sgds-tile>`);
-        const tile = el.shadowRoot!.querySelector(".tile")!;
+        const tile = el.shadowRoot?.querySelector(".tile");
         // a native button, so it is a tab stop without a tabindex
         expect(tile.localName).to.equal("button");
         expect(tile.getAttribute("role")).to.equal(variant);
         expect((tile as HTMLElement).tabIndex).to.equal(0);
         expect(tile.getAttribute("aria-checked")).to.equal("false");
-        const control = el.shadowRoot!.querySelector(`sgds-${variant}`)!;
+        const control = el.shadowRoot?.querySelector(`sgds-${variant}`);
         expect(control.hasAttribute("inert")).to.be.true;
         expect(control.getAttribute("aria-hidden")).to.equal("true");
         el.checked = true;
@@ -377,7 +377,7 @@ describe("<sgds-tile>", () => {
 
     it("variant button is a native button without a role or aria-checked", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
-      const tile = el.shadowRoot!.querySelector(".tile") as HTMLButtonElement;
+      const tile = el.shadowRoot?.querySelector(".tile") as HTMLButtonElement;
       expect(tile.localName).to.equal("button");
       expect(tile.type).to.equal("button");
       expect(tile.hasAttribute("role")).to.be.false;
@@ -387,7 +387,7 @@ describe("<sgds-tile>", () => {
 
     it("ariaLabel sets the aria-label of the button, and there is none by default", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
-      const tile = el.shadowRoot!.querySelector(".tile") as HTMLButtonElement;
+      const tile = el.shadowRoot?.querySelector(".tile") as HTMLButtonElement;
       expect(tile.hasAttribute("aria-label")).to.be.false;
       el.ariaLabel = "Apply for a grant";
       await el.updateComplete;
@@ -396,14 +396,14 @@ describe("<sgds-tile>", () => {
 
     it("a disabled tile is a disabled native button, so it is not focusable", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox" disabled></sgds-tile>`);
-      const tile = el.shadowRoot!.querySelector(".tile") as HTMLButtonElement;
+      const tile = el.shadowRoot?.querySelector(".tile") as HTMLButtonElement;
       expect(tile.disabled).to.be.true;
     });
 
     it("focus() focuses the tile", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"></sgds-tile>`);
       el.focus();
-      expect(el.shadowRoot!.activeElement).to.equal(el.shadowRoot!.querySelector(".tile"));
+      expect(el.shadowRoot?.activeElement).to.equal(el.shadowRoot?.querySelector(".tile"));
     });
 
     ["checkbox", "radio", "switch"].forEach(variant => {
@@ -441,7 +441,7 @@ describe("<sgds-tile>", () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="switch"></sgds-tile>`);
       let count = 0;
       el.addEventListener("sgds-change", () => count++);
-      (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile") as HTMLElement).click();
       await el.updateComplete;
       expect(count).to.equal(1);
     });
@@ -452,7 +452,7 @@ describe("<sgds-tile>", () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="switch" disabled></sgds-tile>`);
       const cs = getComputedStyle(el);
       expect(cs.cursor).to.equal("not-allowed");
-      expect(getComputedStyle(el.shadowRoot!.querySelector(".tile")!).pointerEvents).to.equal("none");
+      expect(getComputedStyle(el.shadowRoot?.querySelector(".tile")).pointerEvents).to.equal("none");
     });
   });
 
@@ -462,7 +462,7 @@ describe("<sgds-tile>", () => {
         const el = await fixture<SgdsTile>(
           html`<sgds-tile variant=${variant}><span slot="title">T</span>D</sgds-tile>`
         );
-        (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
+        (el.shadowRoot?.querySelector(".tile-info") as HTMLElement).click();
         await el.updateComplete;
         expect(el.checked).to.be.true;
       });
@@ -470,7 +470,7 @@ describe("<sgds-tile>", () => {
 
     it("toggles a checkbox tile back off on a second click", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"></sgds-tile>`);
-      const info = el.shadowRoot!.querySelector(".tile-info") as HTMLElement;
+      const info = el.shadowRoot?.querySelector(".tile-info") as HTMLElement;
       info.click();
       await el.updateComplete;
       info.click();
@@ -480,14 +480,14 @@ describe("<sgds-tile>", () => {
 
     it("does not toggle when disabled", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox" disabled></sgds-tile>`);
-      (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile-info") as HTMLElement).click();
       await el.updateComplete;
       expect(el.checked).to.be.false;
     });
 
     it("variant button is never checked by a click", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
-      (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile-info") as HTMLElement).click();
       await el.updateComplete;
       expect(el.checked).to.be.false;
     });
@@ -498,7 +498,7 @@ describe("<sgds-tile>", () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile><span slot="title">T</span>D</sgds-tile>`);
       let count = 0;
       el.addEventListener("click", () => count++);
-      (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile-info") as HTMLElement).click();
       expect(count).to.equal(1);
     });
 
@@ -517,7 +517,7 @@ describe("<sgds-tile>", () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
       let count = 0;
       el.addEventListener("sgds-change", () => count++);
-      (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile") as HTMLElement).click();
       expect(count).to.equal(0);
     });
 
@@ -526,7 +526,7 @@ describe("<sgds-tile>", () => {
       let clicks = 0;
       el.addEventListener("click", () => clicks++);
       el.click();
-      (el.shadowRoot!.querySelector(".tile") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile") as HTMLElement).click();
       expect(clicks).to.equal(0);
     });
 
@@ -556,7 +556,7 @@ describe("<sgds-tile>", () => {
         </div>`
       );
       const el = wrap.querySelector("sgds-tile") as SgdsTile;
-      (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile-info") as HTMLElement).click();
       await el.updateComplete;
       expect(el.checked).to.be.true;
     });
@@ -568,7 +568,7 @@ describe("<sgds-tile>", () => {
       const el = wrap.querySelector("sgds-tile") as SgdsTile;
       let count = 0;
       el.addEventListener("click", () => count++);
-      (el.shadowRoot!.querySelector(".tile-info") as HTMLElement).click();
+      (el.shadowRoot?.querySelector(".tile-info") as HTMLElement).click();
       expect(count).to.equal(1);
     });
   });
@@ -641,7 +641,7 @@ describe("<sgds-tile>", () => {
   describe("title", () => {
     it("wraps the title slot in a span, as a button may only hold phrasing content", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile><span slot="title">Title</span></sgds-tile>`);
-      const title = el.shadowRoot!.querySelector(".tile-title") as HTMLElement;
+      const title = el.shadowRoot?.querySelector(".tile-title") as HTMLElement;
       expect(title.localName).to.equal("span");
       expect(title.hidden).to.be.false;
       expect(title.querySelector("slot[name='title']")).to.exist;
@@ -649,12 +649,12 @@ describe("<sgds-tile>", () => {
 
     it("hides the title wrapper when there is no title", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile>Description only</sgds-tile>`);
-      expect((el.shadowRoot!.querySelector(".tile-title") as HTMLElement).hidden).to.be.true;
+      expect((el.shadowRoot?.querySelector(".tile-title") as HTMLElement).hidden).to.be.true;
     });
 
     it("renders no block elements inside the button", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile variant="checkbox"><span slot="title">T</span>D</sgds-tile>`);
-      const blocks = el.shadowRoot!.querySelectorAll(
+      const blocks = el.shadowRoot?.querySelectorAll(
         ".tile div, .tile h1, .tile h2, .tile h3, .tile h4, .tile h5, .tile h6, .tile p"
       );
       expect(blocks.length).to.equal(0);
@@ -677,7 +677,8 @@ describe("<sgds-tile>", () => {
         --sgds-border-color-emphasis: rgb(7, 7, 7);
       }
     </style>`;
-    const borderColor = (el: SgdsTile) => getComputedStyle(el.shadowRoot!.querySelector(".tile")!).borderTopColor;
+    const borderColor = (el: SgdsTile) =>
+      getComputedStyle(el.shadowRoot?.querySelector(".tile") as Element).borderTopColor;
 
     ["checkbox", "radio", "switch"].forEach(variant => {
       it(`a checked ${variant} tile has the primary border colour`, async () => {
@@ -718,7 +719,7 @@ describe("<sgds-tile>", () => {
         </div>`
       );
       const el = wrap.querySelector("sgds-tile") as SgdsTile;
-      const tile = el.shadowRoot!.querySelector(".tile") as HTMLElement;
+      const tile = el.shadowRoot?.querySelector(".tile") as HTMLElement;
       const before = tile.getBoundingClientRect().height;
       const cs = () => getComputedStyle(tile);
       expect(cs().borderTopWidth).to.equal("1px");
@@ -752,7 +753,7 @@ describe("<sgds-tile>", () => {
   describe("aria-pressed on a selected action tile", () => {
     it("is set to true only when a button tile is checked", async () => {
       const el = await fixture<SgdsTile>(html`<sgds-tile></sgds-tile>`);
-      const tile = el.shadowRoot!.querySelector(".tile")!;
+      const tile = el.shadowRoot?.querySelector(".tile");
       expect(tile.hasAttribute("aria-pressed")).to.be.false;
       el.checked = true;
       await el.updateComplete;
@@ -765,7 +766,7 @@ describe("<sgds-tile>", () => {
     ["checkbox", "radio", "switch"].forEach(variant => {
       it(`${variant} tile uses aria-checked, never aria-pressed`, async () => {
         const el = await fixture<SgdsTile>(html`<sgds-tile variant=${variant} checked></sgds-tile>`);
-        const tile = el.shadowRoot!.querySelector(".tile")!;
+        const tile = el.shadowRoot?.querySelector(".tile");
         expect(tile.hasAttribute("aria-pressed")).to.be.false;
         expect(tile.getAttribute("aria-checked")).to.equal("true");
       });

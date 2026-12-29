@@ -8,19 +8,19 @@ import "./sgds-web-component";
 describe("<sgds-checkbox>", () => {
   it("the native input has no present disabled or required attribute by default, as the server renders it, and follows the props", async () => {
     const el = await fixture<SgdsCheckbox>(html`<sgds-checkbox>label</sgds-checkbox>`);
-    const input = el.shadowRoot!.querySelector("input")!;
-    expect(input.hasAttribute("disabled")).to.be.false;
-    expect(input.hasAttribute("required")).to.be.false;
+    const input = el.shadowRoot?.querySelector("input");
+    expect(input?.hasAttribute("disabled")).to.be.false;
+    expect(input?.hasAttribute("required")).to.be.false;
     el.disabled = true;
     el.required = true;
     await el.updateComplete;
-    expect(input.disabled).to.be.true;
-    expect(input.required).to.be.true;
+    expect(input?.disabled).to.be.true;
+    expect(input?.required).to.be.true;
     el.disabled = false;
     el.required = false;
     await el.updateComplete;
-    expect(input.disabled).to.be.false;
-    expect(input.required).to.be.false;
+    expect(input?.disabled).to.be.false;
+    expect(input?.required).to.be.false;
   });
 
   it("can be semantically compare with shadowDom trees (default)", async () => {
@@ -821,7 +821,7 @@ describe("sgds-checkbox-group", () => {
     expect(group.checkValidity()).to.be.false;
     expect(form.checkValidity()).to.be.false;
 
-    group!.value = "he;him";
+    group.value = "he;him";
     await elementUpdated(group);
     expect(group.checkValidity()).to.be.true;
     expect(form.checkValidity()).to.be.true;
@@ -841,7 +841,7 @@ describe("sgds-checkbox-group", () => {
 
     const group = form.querySelector<SgdsCheckboxGroup>("sgds-checkbox-group") as SgdsCheckboxGroup;
     const checkboxes = form.querySelectorAll("sgds-checkbox") as NodeListOf<SgdsCheckbox>;
-    group!.value = "he;him";
+    group.value = "he;him";
     await elementUpdated(group);
 
     expect(checkboxes[0].checked).to.be.true;
@@ -851,7 +851,7 @@ describe("sgds-checkbox-group", () => {
     const reset = form.querySelector("sgds-button[type='reset']") as SgdsButton;
     reset.click();
 
-    await waitUntil(() => group!.value === "he");
+    await waitUntil(() => group.value === "he");
     expect(checkboxes[0].checked).to.be.true;
     expect(checkboxes[1].checked).to.be.false;
     expect(checkboxes[2].checked).to.be.false;
@@ -1092,19 +1092,19 @@ describe("FormData is correct when sgds-change fires for checkbox-group", () => 
         </sgds-checkbox-group>
       </form>
     `);
-    const group = form.querySelector<SgdsCheckboxGroup>("sgds-checkbox-group")!;
-    await group.updateComplete;
+    const group = form.querySelector<SgdsCheckboxGroup>("sgds-checkbox-group");
+    await group?.updateComplete;
 
     let formDataValue: string | null = null;
-    group.addEventListener("sgds-change", () => {
+    group?.addEventListener("sgds-change", () => {
       const formData = new FormData(form);
       formDataValue = formData.get("colors") as string;
     });
 
     // Simulate user clicking "red" checkbox
-    const redCheckbox = group.querySelector<SgdsCheckbox>('sgds-checkbox[value="red"]')!;
-    redCheckbox.click();
-    await group.updateComplete;
+    const redCheckbox = group?.querySelector<SgdsCheckbox>('sgds-checkbox[value="red"]');
+    redCheckbox?.click();
+    await group?.updateComplete;
 
     expect(formDataValue).to.equal("red");
   });
@@ -1123,21 +1123,21 @@ describe("reset does not emit sgds-change for checkbox-group", () => {
         <sgds-button type="reset">Reset</sgds-button>
       </form>
     `);
-    const group = form.querySelector<SgdsCheckboxGroup>("sgds-checkbox-group")!;
-    await group.updateComplete;
+    const group = form.querySelector<SgdsCheckboxGroup>("sgds-checkbox-group");
+    await group?.updateComplete;
 
     // Check "b" to change the value from default
-    const bCheckbox = group.querySelector<SgdsCheckbox>('sgds-checkbox[value="b"]')!;
-    bCheckbox.click();
-    await group.updateComplete;
+    const bCheckbox = group?.querySelector<SgdsCheckbox>('sgds-checkbox[value="b"]');
+    bCheckbox?.click();
+    await group?.updateComplete;
 
     const changeHandler = Sinon.spy();
-    group.addEventListener("sgds-change", changeHandler);
+    group?.addEventListener("sgds-change", changeHandler);
 
     // Reset the form
     setTimeout(() => form.querySelector<SgdsButton>("sgds-button")?.click());
-    await waitUntil(() => group.value === "a");
-    await group.updateComplete;
+    await waitUntil(() => group?.value === "a");
+    await group?.updateComplete;
 
     expect(changeHandler).to.not.have.been.called;
   });
@@ -1152,8 +1152,8 @@ describe("F10: checkbox FormData should respect checked state like native checkb
         <sgds-checkbox name="agree" checked>I agree</sgds-checkbox>
       </form>
     `);
-    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox")!;
-    await checkbox.updateComplete;
+    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox");
+    await checkbox?.updateComplete;
 
     const formData = new FormData(form);
     expect(formData.get("agree")).to.equal("on");
@@ -1165,8 +1165,8 @@ describe("F10: checkbox FormData should respect checked state like native checkb
         <sgds-checkbox name="consent" value="yes">I consent</sgds-checkbox>
       </form>
     `);
-    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox")!;
-    await checkbox.updateComplete;
+    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox");
+    await checkbox?.updateComplete;
 
     const formData = new FormData(form);
     expect(formData.has("consent")).to.be.false;
@@ -1178,8 +1178,8 @@ describe("F10: checkbox FormData should respect checked state like native checkb
         <sgds-checkbox name="consent" value="yes" checked>I consent</sgds-checkbox>
       </form>
     `);
-    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox")!;
-    await checkbox.updateComplete;
+    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox");
+    await checkbox?.updateComplete;
 
     const formData = new FormData(form);
     expect(formData.get("consent")).to.equal("yes");
@@ -1191,17 +1191,17 @@ describe("F10: checkbox FormData should respect checked state like native checkb
         <sgds-checkbox name="marketing" value="yes" checked>Send me emails</sgds-checkbox>
       </form>
     `);
-    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox")!;
-    await checkbox.updateComplete;
+    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox");
+    await checkbox?.updateComplete;
 
     // Verify it starts in FormData
     expect(new FormData(form).get("marketing")).to.equal("yes");
 
     // User unticks the checkbox
-    checkbox.click();
-    await checkbox.updateComplete;
+    checkbox?.click();
+    await checkbox?.updateComplete;
 
-    expect(checkbox.checked).to.be.false;
+    expect(checkbox?.checked).to.be.false;
     const formData = new FormData(form);
     expect(formData.has("marketing")).to.be.false;
   });
@@ -1212,17 +1212,17 @@ describe("F10: checkbox FormData should respect checked state like native checkb
         <sgds-checkbox name="consent" value="yes">I consent</sgds-checkbox>
       </form>
     `);
-    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox")!;
-    await checkbox.updateComplete;
+    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox");
+    await checkbox?.updateComplete;
 
     // Verify it starts absent from FormData
     expect(new FormData(form).has("consent")).to.be.false;
 
     // User ticks the checkbox
-    checkbox.click();
-    await checkbox.updateComplete;
+    checkbox?.click();
+    await checkbox?.updateComplete;
 
-    expect(checkbox.checked).to.be.true;
+    expect(checkbox?.checked).to.be.true;
     const formData = new FormData(form);
     expect(formData.get("consent")).to.equal("yes");
   });
@@ -1233,13 +1233,13 @@ describe("F10: checkbox FormData should respect checked state like native checkb
         <sgds-checkbox name="agree" value="yes">I agree</sgds-checkbox>
       </form>
     `);
-    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox")!;
-    await checkbox.updateComplete;
+    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox");
+    await checkbox?.updateComplete;
 
     expect(new FormData(form).has("agree")).to.be.false;
 
-    checkbox.checked = true;
-    await checkbox.updateComplete;
+    if (checkbox) checkbox.checked = true;
+    await checkbox?.updateComplete;
 
     const formData = new FormData(form);
     expect(formData.get("agree")).to.equal("yes");
@@ -1251,13 +1251,13 @@ describe("F10: checkbox FormData should respect checked state like native checkb
         <sgds-checkbox name="agree" value="yes" checked>I agree</sgds-checkbox>
       </form>
     `);
-    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox")!;
-    await checkbox.updateComplete;
+    const checkbox = form.querySelector<SgdsCheckbox>("sgds-checkbox");
+    await checkbox?.updateComplete;
 
     expect(new FormData(form).get("agree")).to.equal("yes");
 
-    checkbox.checked = false;
-    await checkbox.updateComplete;
+    if (checkbox) checkbox.checked = false;
+    await checkbox?.updateComplete;
 
     const formData = new FormData(form);
     expect(formData.has("agree")).to.be.false;
@@ -1272,8 +1272,8 @@ describe("ariaLabel forwarding", () => {
     el.ariaLabel = "Select all rows";
     await elementUpdated(el);
 
-    const input = el.shadowRoot!.querySelector("input")!;
-    expect(input.getAttribute("aria-label")).to.equal("Select all rows");
+    const input = el.shadowRoot?.querySelector("input");
+    expect(input?.getAttribute("aria-label")).to.equal("Select all rows");
   });
 
   it("does not render a label when only ariaLabel is set (no slot content)", async () => {
@@ -1281,7 +1281,7 @@ describe("ariaLabel forwarding", () => {
     el.ariaLabel = "Select row";
     await elementUpdated(el);
 
-    const label = el.shadowRoot!.querySelector("label");
+    const label = el.shadowRoot?.querySelector("label");
     expect(label).to.be.null;
   });
 
@@ -1289,7 +1289,7 @@ describe("ariaLabel forwarding", () => {
     const el = await fixture<SgdsCheckbox>(html`<sgds-checkbox>Label</sgds-checkbox>`);
     await elementUpdated(el);
 
-    const input = el.shadowRoot!.querySelector("input")!;
-    expect(input.hasAttribute("aria-label")).to.be.false;
+    const input = el.shadowRoot?.querySelector("input");
+    expect(input?.hasAttribute("aria-label")).to.be.false;
   });
 });
