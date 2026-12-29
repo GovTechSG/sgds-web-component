@@ -48,8 +48,6 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 - **The group owns the tile layout.** `variant`, `size` and `orientation` on the group are applied to every tile, and `variant`, `size` and `mediaPosition` on a tile in a group are overridden. Set them on the group, not on its tiles. A standalone `<sgds-tile>` keeps full control of `variant`, `size`, `mediaPosition`, `checked` and its other props.
 - **Size**: `lg` (default) or `md`. `md` is more compact: less padding and spacing, and smaller text. The checkbox or radio inside the tile follows the size.
 
-- **Server side rendering**: import `Checkbox`, `Radio` and `Switch` as well as `Tile`, because on a server-rendered page the controls inside the tile are not upgraded otherwise and do not show as checked. Nothing extra is needed for the layout. The group's `size` and `orientation` apply to its tiles from CSS before hydration (including the size of the checkbox or radio inside), a tile assumes it has a title until it checks after hydration, and the media takes no space when empty. Only the checkbox, radio or switch is added at hydration, because the group sets the tiles' `variant` with JavaScript. To avoid it appearing late, write the same `variant` on each tile in server markup. This is optional and is the only attribute worth repeating, because the server cannot run the group's JavaScript. On a standalone tile, set `variant`, `size`, `mediaPosition` and `checked` as attributes.
-
 ## Edge Cases
 
 - **Radio tiles outside a group** do not exclude each other. Wrap them in `<sgds-tile-group>`.
