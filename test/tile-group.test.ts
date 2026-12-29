@@ -13,12 +13,12 @@ const settle = async (el: SgdsTileGroup) => {
   await el.updateComplete;
 };
 
-const innerTile = (tile: SgdsTile) => tile.shadowRoot!.querySelector(".tile") as HTMLElement;
+const innerTile = (tile: SgdsTile) => tile.shadowRoot?.querySelector(".tile") as HTMLElement;
 
 describe("<sgds-tile-group>", () => {
   afterEach(() => sinon.restore());
 
-  const radioGroup = async (attrs = html``) => {
+  const radioGroup = async () => {
     const el = await fixture<SgdsTileGroup>(html`
       <sgds-tile-group variant="radio" label="Plan" name="plan">
         <sgds-tile variant="radio" value="a"><span slot="title">A</span></sgds-tile>
@@ -44,31 +44,31 @@ describe("<sgds-tile-group>", () => {
         ></sgds-tile-group>`
       );
       await settle(el);
-      const container = el.shadowRoot!.querySelector(".label-hint-container")!;
-      expect(container.querySelector(".form-label")!.textContent!.trim()).to.equal("Plan");
-      expect(container.querySelector(".form-text")!.textContent!.trim()).to.equal("Pick one");
-      const slot = el.shadowRoot!.querySelector("slot.tile-container")!;
+      const container = el.shadowRoot?.querySelector(".label-hint-container");
+      expect(container.querySelector(".form-label")?.textContent?.trim()).to.equal("Plan");
+      expect(container.querySelector(".form-text")?.textContent?.trim()).to.equal("Pick one");
+      const slot = el.shadowRoot?.querySelector("slot.tile-container");
       expect(container.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING).to.be.ok;
 
       const bare = await fixture<SgdsTileGroup>(
         html`<sgds-tile-group variant="radio"><sgds-tile variant="radio" value="a"></sgds-tile></sgds-tile-group>`
       );
       await settle(bare);
-      expect(bare.shadowRoot!.querySelector(".label-hint-container")).to.be.null;
+      expect(bare.shadowRoot?.querySelector(".label-hint-container")).to.be.null;
     });
 
     it("renders the label as a label element that names the group", async () => {
       const el = await radioGroup();
-      const label = el.shadowRoot!.querySelector("label.form-label")!;
-      expect(label.textContent!.trim()).to.equal("Plan");
-      expect(el.shadowRoot!.querySelector("fieldset")!.getAttribute("aria-labelledby")).to.equal(label.id);
+      const label = el.shadowRoot?.querySelector("label.form-label");
+      expect(label.textContent?.trim()).to.equal("Plan");
+      expect(el.shadowRoot?.querySelector("fieldset")?.getAttribute("aria-labelledby")).to.equal(label.id);
     });
 
     it("is a radiogroup labelled by its label for radio tiles, and a plain group for checkbox tiles", async () => {
       const radio = await radioGroup();
-      const fieldset = radio.shadowRoot!.querySelector("fieldset")!;
+      const fieldset = radio.shadowRoot?.querySelector("fieldset");
       expect(fieldset.getAttribute("role")).to.equal("radiogroup");
-      expect(fieldset.getAttribute("aria-labelledby")).to.equal(radio.shadowRoot!.querySelector(".form-label")!.id);
+      expect(fieldset.getAttribute("aria-labelledby")).to.equal(radio.shadowRoot?.querySelector(".form-label")?.id);
 
       const checkbox = await fixture<SgdsTileGroup>(
         html`<sgds-tile-group variant="checkbox" label="L"
@@ -76,7 +76,7 @@ describe("<sgds-tile-group>", () => {
         ></sgds-tile-group>`
       );
       await settle(checkbox);
-      expect(checkbox.shadowRoot!.querySelector("fieldset")!.hasAttribute("role")).to.be.false;
+      expect(checkbox.shadowRoot?.querySelector("fieldset")?.hasAttribute("role")).to.be.false;
     });
   });
 
@@ -131,13 +131,13 @@ describe("<sgds-tile-group>", () => {
         await settle(el);
         for (const tile of tilesOf(el)) {
           await tile.updateComplete;
-          expect(tile.shadowRoot!.querySelector(`sgds-${variant}`)!.getAttribute("size")).to.equal("md");
+          expect(tile.shadowRoot?.querySelector(`sgds-${variant}`)?.getAttribute("size")).to.equal("md");
         }
         el.size = "lg";
         await settle(el);
         for (const tile of tilesOf(el)) {
           await tile.updateComplete;
-          expect(tile.shadowRoot!.querySelector(`sgds-${variant}`)!.getAttribute("size")).to.equal("lg");
+          expect(tile.shadowRoot?.querySelector(`sgds-${variant}`)?.getAttribute("size")).to.equal("lg");
         }
       }
     });
@@ -244,10 +244,10 @@ describe("<sgds-tile-group>", () => {
       tile.orientation = "vertical";
       await tile.updateComplete;
 
-      const root = tile.shadowRoot!;
+      const root = tile.shadowRoot as ShadowRoot;
       expect(tile.getAttribute("orientation")).to.equal("vertical");
-      const media = tile.querySelector("[slot=media]")!.getBoundingClientRect();
-      const info = root.querySelector(".tile-info")!.getBoundingClientRect();
+      const media = tile.querySelector("[slot=media]")?.getBoundingClientRect();
+      const info = root.querySelector(".tile-info")?.getBoundingClientRect();
       expect(media.right).to.be.at.most(info.left);
     });
 
@@ -358,7 +358,7 @@ describe("<sgds-tile-group>", () => {
           </sgds-tile-group>
         </form>
       `);
-      const el = form.querySelector("sgds-tile-group")!;
+      const el = form.querySelector("sgds-tile-group");
       await settle(el);
       expect(form.reportValidity()).to.be.true;
       expect(el.invalid).to.be.false;
@@ -381,7 +381,7 @@ describe("<sgds-tile-group>", () => {
           </sgds-tile-group>
         </form>
       `);
-      const el = form.querySelector("sgds-tile-group")!;
+      const el = form.querySelector("sgds-tile-group");
       await settle(el);
       expect(form.reportValidity()).to.be.true;
       expect(el.value).to.equal("");
@@ -618,7 +618,7 @@ describe("<sgds-tile-group>", () => {
       await sendKeys({ press: "ArrowDown" });
       await settle(el);
       expect(el.value).to.equal("b");
-      expect(el.shadowRoot!.querySelector("slot")).to.exist;
+      expect(el.shadowRoot?.querySelector("slot")).to.exist;
       await sendKeys({ press: "ArrowRight" });
       await sendKeys({ press: "ArrowRight" });
       await settle(el);
@@ -713,13 +713,13 @@ describe("<sgds-tile-group>", () => {
       expect(form.reportValidity()).to.be.false;
       await settle(el);
       expect(el.invalid).to.be.true;
-      const feedback = el.shadowRoot!.querySelector(".invalid-feedback")!;
-      expect(feedback.textContent!.trim()).to.equal("Pick a plan");
-      const slot = el.shadowRoot!.querySelector("slot.tile-container")!;
-      const container = el.shadowRoot!.querySelector(".invalid-feedback-container")!;
+      const feedback = el.shadowRoot?.querySelector(".invalid-feedback");
+      expect(feedback.textContent?.trim()).to.equal("Pick a plan");
+      const slot = el.shadowRoot?.querySelector("slot.tile-container");
+      const container = el.shadowRoot?.querySelector(".invalid-feedback-container");
       expect(slot.compareDocumentPosition(container) & Node.DOCUMENT_POSITION_FOLLOWING).to.be.ok;
       tilesOf(el).forEach(t => expect(t.invalid).to.be.true);
-      expect(el.shadowRoot!.querySelector("fieldset")!.getAttribute("aria-invalid")).to.equal("true");
+      expect(el.shadowRoot?.querySelector("fieldset")?.getAttribute("aria-invalid")).to.equal("true");
     });
 
     it("falls back to the browser's message when there is no invalidFeedback", async () => {
@@ -734,7 +734,7 @@ describe("<sgds-tile-group>", () => {
       await settle(el);
       form.reportValidity();
       await settle(el);
-      expect(el.shadowRoot!.querySelector(".invalid-feedback")!.textContent!.trim()).to.not.be.empty;
+      expect(el.shadowRoot?.querySelector(".invalid-feedback")?.textContent?.trim()).to.not.be.empty;
     });
 
     it("shows no error message without hasFeedback", async () => {
@@ -748,7 +748,7 @@ describe("<sgds-tile-group>", () => {
       form.reportValidity();
       await settle(el);
       expect(el.invalid).to.be.true;
-      expect(el.shadowRoot!.querySelector(".invalid-feedback")).to.be.null;
+      expect(el.shadowRoot?.querySelector(".invalid-feedback")).to.be.null;
     });
 
     it("selecting a tile clears the invalid state of the group and its tiles", async () => {
@@ -767,7 +767,7 @@ describe("<sgds-tile-group>", () => {
       await settle(el);
       expect(el.invalid).to.be.false;
       expect(tilesOf(el)[0].invalid).to.be.false;
-      expect(el.shadowRoot!.querySelector(".invalid-feedback")).to.be.null;
+      expect(el.shadowRoot?.querySelector(".invalid-feedback")).to.be.null;
     });
 
     it("becomes invalid when focus leaves the group with nothing selected, but not while moving between tiles", async () => {
@@ -801,11 +801,11 @@ describe("<sgds-tile-group>", () => {
       el.setInvalid(true);
       await settle(el);
       expect(el.invalid).to.be.true;
-      expect(el.shadowRoot!.querySelector(".invalid-feedback")!.textContent!.trim()).to.equal("Custom error");
+      expect(el.shadowRoot?.querySelector(".invalid-feedback")?.textContent?.trim()).to.equal("Custom error");
       tilesOf(el).forEach(t => expect(t.invalid).to.be.true);
       el.setInvalid(false);
       await settle(el);
-      expect(el.shadowRoot!.querySelector(".invalid-feedback")).to.be.null;
+      expect(el.shadowRoot?.querySelector(".invalid-feedback")).to.be.null;
       tilesOf(el).forEach(t => expect(t.invalid).to.be.false);
       expect(events).to.deep.equal(["invalid", "valid"]);
     });
@@ -826,7 +826,7 @@ describe("<sgds-tile-group>", () => {
       };
       el.addEventListener("sgds-change", rule);
       const click = async (i: number) => {
-        (tilesOf(el)[i].shadowRoot!.querySelector(".tile") as HTMLElement).click();
+        (tilesOf(el)[i].shadowRoot?.querySelector(".tile") as HTMLElement).click();
         await settle(el);
       };
       const allInvalid = (expected: boolean) =>

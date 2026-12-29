@@ -107,6 +107,20 @@ const FormDataTemplate = args => {
                 </sgds-radio-group>
               </div>
               <div>
+                <sgds-tile-group
+                  variant="radio"
+                  label="Choose a plan"
+                  hintText="Select one plan"
+                  name="plan"
+                  required
+                  hasFeedback
+                >
+                  <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+                  <sgds-tile value="standard"><span slot="title">Standard</span>For small teams</sgds-tile>
+                  <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+                </sgds-tile-group>
+              </div>
+              <div>
                 <sgds-textarea
                   name="comments"
                   minlength="3"
@@ -280,6 +294,13 @@ const FormDataPrefillTemplate = args => {
                   </sgds-radio-group>
                 </div>
                 <div>
+                  <sgds-tile-group variant="radio" label="Choose a plan" name="plan">
+                    <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+                    <sgds-tile value="standard"><span slot="title">Standard</span>For small teams</sgds-tile>
+                    <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+                  </sgds-tile-group>
+                </div>
+                <div>
                   <sgds-textarea name="comments" resize="auto" label="Comments"></sgds-textarea>
                 </div>
                 <div>
@@ -322,6 +343,7 @@ const FormDataPrefillTemplate = args => {
           dependentCount: 5,
           food: "vegetarian",
           gender: "female",
+          plan: "standard",
           comments: "Hello world",
           otp: "123456"
         };
@@ -334,6 +356,7 @@ const FormDataPrefillTemplate = args => {
           dependentCount: "sgds-quantity-toggle",
           food: "sgds-checkbox-group",
           gender: "sgds-radio-group",
+          plan: "sgds-tile-group",
           comments: "sgds-textarea",
           otp: "sgds-otp-input"
         };
