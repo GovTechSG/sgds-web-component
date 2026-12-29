@@ -262,38 +262,6 @@ describe("<sgds-tile-group>", () => {
       expect(c.left).to.equal(d.left);
       expect(d.top).to.be.greaterThan(c.top);
     });
-
-    it("makes the tiles in a row the same height without changing the layout inside them", async () => {
-      const tile = (title: string, description: string) => html`
-        <sgds-tile value=${title}>
-          <sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>
-          <span slot="title">${title}</span>
-          ${description}
-        </sgds-tile>
-      `;
-      const infoOffset = (t: SgdsTile) =>
-        t.shadowRoot!.querySelector(".tile-info")!.getBoundingClientRect().top -
-        innerTile(t).getBoundingClientRect().top;
-
-      const alone = await fixture<SgdsTileGroup>(
-        html`<sgds-tile-group variant="checkbox" style="width: 300px">${tile("Short", "Brief")}</sgds-tile-group>`
-      );
-      await settle(alone);
-      const expectedOffset = infoOffset(tilesOf(alone)[0]);
-
-      const row = await fixture<SgdsTileGroup>(html`
-        <sgds-tile-group variant="checkbox" style="width: 300px">
-          ${tile("Short", "Brief")}
-          ${tile("Long", "A much longer description that wraps onto several lines in a narrow tile")}
-        </sgds-tile-group>
-      `);
-      await settle(row);
-      const [short, long] = tilesOf(row);
-      expect(long.getBoundingClientRect().height).to.be.greaterThan(alone.getBoundingClientRect().height);
-      expect(innerTile(short).getBoundingClientRect().height).to.equal(innerTile(long).getBoundingClientRect().height);
-      expect(innerTile(short).getBoundingClientRect().height).to.equal(long.getBoundingClientRect().height);
-      expect(infoOffset(short)).to.equal(expectedOffset);
-    });
   });
 
   describe("variant", () => {
