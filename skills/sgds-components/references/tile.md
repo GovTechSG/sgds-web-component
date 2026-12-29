@@ -10,7 +10,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 - **Action tile** — when a whole card is a single clickable choice that runs an action (for example "Apply for a grant" or "Start a new application").
 - **Selection tile** — when the options need more than a one-line label, such as an icon or image, a title and a description (for example choosing a plan or a set of add-ons).
-- `<sgds-tile-group variant="radio">` for choosing exactly one tile, and `<sgds-tile-group>` with checkbox tiles for choosing several.
+- `<sgds-tile-group variant="radio">` for choosing exactly one tile, and `<sgds-tile-group variant="checkbox">` for choosing several.
 
 ### When NOT to use
 
@@ -38,7 +38,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 ## Advanced Considerations
 
 - **Every tile in a group needs a `value`.** The group tracks its tiles by value. With no group `value`, the group takes its initial value from the tiles marked `checked`.
-- **The group owns the variant, so variants are never mixed.** Set `variant` on the group (default `checkbox`), not on its tiles. A `variant` set on a tile in a group is overridden. A tile taken out of a group is standalone again and can be set freely.
+- **The group owns the variant, so variants are never mixed.** Set `variant` on the group (default `button`, as on a tile), not on its tiles. A `variant` set on a tile in a group is overridden. A tile taken out of a group is standalone again and can be set freely.
 - **`required` belongs on the group.** `required` on a tile inside a group is unset with an error.
 - **`hasFeedback` is a boolean** on both `<sgds-tile>` and `<sgds-tile-group>`. On a group it overrides `hasFeedback` on its tiles.
 - **The group's `sgds-change` replaces each tile's.** The tile's own `sgds-change` is stopped at the group, so a listener on the group gets one event with `{ value }`.
@@ -97,6 +97,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 <!-- Single select group with validation -->
 <sgds-tile-group
+  variant="radio"
   label="Choose a plan"
   hintText="Select one plan"
   name="plan"
@@ -159,7 +160,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 
 | Attribute | Type | Default | Purpose |
 |---|---|---|---|
-| `variant` | `"button" \| "checkbox" \| "radio" \| "switch"` | `"checkbox"` | Variant of every tile in the group. Tiles can't override it. Only `checkbox` and `radio` make the group a form control. |
+| `variant` | `"button" \| "checkbox" \| "radio" \| "switch"` | `"button"` | Variant of every tile in the group. Tiles can't override it. Only `checkbox` and `radio` make the group a form control. |
 | `label` | string | `""` | Group label, rendered above the tiles |
 | `size` | `"lg" \| "md"` | `"lg"` | Size of every tile in the group. Tiles can't override it. |
 | `stacked` | `boolean` | `false` | Puts the tiles in a column, with the media of each beside its text. By default the tiles are in a row, with the media above the text. Tiles can't override it. |
