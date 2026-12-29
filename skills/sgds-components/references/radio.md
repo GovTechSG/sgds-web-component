@@ -120,6 +120,7 @@ No CSS styling modifications — custom properties and CSS parts are not exposed
 | `checked` | boolean | `false` | Pre-checks this radio on render |
 | `disabled` | boolean | `false` | Disables this radio option |
 | `invalid` | boolean | `false` | Marks this radio as invalid |
+| `hasDefaultSlot` | boolean | `false` | SSR hint: set to `true` when the radio has default slot content so the label renders correctly during server-side rendering. On the client this is managed automatically. |
 
 ## Slots
 

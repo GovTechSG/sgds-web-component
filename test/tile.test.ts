@@ -263,14 +263,18 @@ describe("<sgds-tile>", () => {
     it("lg uses padding-md, gap-sm between media and content, gap-2-xs between title and description", async () => {
       const { tile, cs, token } = await measure();
       expect(cs(".tile").paddingTop).to.equal(token("--sgds-padding-md"));
-      expect(getComputedStyle(tile.querySelector("[slot=media]") as Element).marginInlineEnd).to.equal(token("--sgds-gap-sm"));
+      expect(getComputedStyle(tile.querySelector("[slot=media]") as Element).marginInlineEnd).to.equal(
+        token("--sgds-gap-sm")
+      );
       expect(cs(".tile-info").rowGap).to.equal(token("--sgds-gap-2-xs"));
     });
 
     it("md uses padding-sm, gap-xs between media and content, no gap between title and description", async () => {
       const { tile, cs, token } = await measure("md");
       expect(cs(".tile").paddingTop).to.equal(token("--sgds-padding-sm"));
-      expect(getComputedStyle(tile.querySelector("[slot=media]") as Element).marginInlineEnd).to.equal(token("--sgds-gap-xs"));
+      expect(getComputedStyle(tile.querySelector("[slot=media]") as Element).marginInlineEnd).to.equal(
+        token("--sgds-gap-xs")
+      );
       expect(cs(".tile-info").rowGap).to.equal(token("--sgds-gap-none"));
     });
 
