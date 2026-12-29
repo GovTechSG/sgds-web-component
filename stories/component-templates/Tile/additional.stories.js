@@ -3,7 +3,7 @@ import { html } from "lit";
 const media = html`<sgds-icon slot="media" name="placeholder" size="xl"></sgds-icon>`;
 
 const ActionTileTemplate = () => html`
-  <div style="display: grid; gap: 16px; max-width: 480px">
+  <div class="sgds:grid sgds:gap-layout-md sgds:max-w-120">
     <sgds-tile
       @click=${e => {
         // the tile never changes `checked` by itself on an action tile, the consumer decides
@@ -28,7 +28,7 @@ export const ActionTile = {
 };
 
 const ActionTileOrientationTemplate = () => html`
-  <div style="display: grid; gap: 16px; max-width: 480px">
+  <div class="sgds:grid sgds:gap-layout-md sgds:max-w-120">
     <sgds-tile>${media}<span slot="title">Vertical (default)</span>Media above the information</sgds-tile>
     <sgds-tile orientation="horizontal">
       ${media}<span slot="title">Horizontal</span>Media beside the information
@@ -45,7 +45,7 @@ export const ActionTileOrientation = {
 };
 
 const ActionTileSizeTemplate = () => html`
-  <div style="display: grid; gap: 16px; max-width: 480px">
+  <div class="sgds:grid sgds:gap-layout-md sgds:max-w-120">
     <sgds-tile>${media}<span slot="title">Size lg (default)</span>More padding and larger text</sgds-tile>
     <sgds-tile size="md">${media}<span slot="title">Size md</span>Less padding and smaller text</sgds-tile>
   </div>
@@ -64,7 +64,7 @@ const SwitchGroupTemplate = () => html`
     variant="switch"
     label="Notifications"
     hintText="Turn on the ones you want"
-    style="max-width: 480px"
+    class="sgds:max-w-120"
     @sgds-change=${e => console.log("on:", e.detail.value)}
   >
     <sgds-tile value="email" checked>${media}<span slot="title">Email</span>Updates in your inbox</sgds-tile>
@@ -88,7 +88,7 @@ const RadioGroupTemplate = () => html`
     hintText="Select one plan"
     name="plan"
     value="standard"
-    style="max-width: 480px"
+    class="sgds:max-w-120"
   >
     <sgds-tile value="basic">${media}<span slot="title">Basic</span>For individuals</sgds-tile>
     <sgds-tile value="standard">${media}<span slot="title">Standard</span>For small teams</sgds-tile>
@@ -111,7 +111,7 @@ const CheckboxGroupTemplate = () => html`
     hintText="Select all that apply"
     name="addons"
     value="support;backup"
-    style="max-width: 480px"
+    class="sgds:max-w-120"
   >
     <sgds-tile value="support">${media}<span slot="title">Support</span>Round the clock help</sgds-tile>
     <sgds-tile value="backup">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
@@ -129,7 +129,7 @@ export const CheckboxGroup = {
 
 const GroupValidationTemplate = () => html`
   <form
-    style="display: grid; gap: 16px; max-width: 480px"
+    class="sgds:grid sgds:gap-layout-md sgds:max-w-120"
     @submit=${e => {
       e.preventDefault();
       alert(JSON.stringify(Object.fromEntries(new FormData(e.target))));
@@ -157,7 +157,7 @@ const GroupValidationTemplate = () => html`
       <sgds-tile value="support">${media}<span slot="title">Support</span>Round the clock help</sgds-tile>
       <sgds-tile value="backup">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
     </sgds-tile-group>
-    <div style="display: flex; gap: 8px">
+    <div class="sgds:flex sgds:gap-layout-sm">
       <sgds-button type="submit">Submit</sgds-button>
       <sgds-button type="reset" variant="outline">Reset</sgds-button>
     </div>
@@ -173,7 +173,7 @@ export const GroupValidation = {
 };
 
 const GroupNoValidateTemplate = () => html`
-  <form id="tile-group-novalidate-story-form" style="display: grid; gap: 16px; max-width: 480px">
+  <form id="tile-group-novalidate-story-form" class="sgds:grid sgds:gap-layout-md sgds:max-w-120">
     <sgds-tile-group
       variant="checkbox"
       id="tile-group-novalidate-story"
@@ -187,7 +187,7 @@ const GroupNoValidateTemplate = () => html`
       <sgds-tile value="backup">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
       <sgds-tile value="analytics">${media}<span slot="title">Analytics</span>Usage reports</sgds-tile>
     </sgds-tile-group>
-    <div style="display: flex; gap: 8px">
+    <div class="sgds:flex sgds:gap-layout-sm">
       <sgds-button type="submit">Submit</sgds-button>
       <sgds-button type="reset" variant="outline">Reset</sgds-button>
     </div>
@@ -225,7 +225,7 @@ export const GroupNoValidate = {
 };
 
 const GroupStackedTemplate = () => html`
-  <div style="display: grid; gap: 24px">
+  <div class="sgds:grid sgds:gap-layout-xl">
     <sgds-tile-group variant="checkbox" label="Stacked" hintText="The tiles in a column" stacked name="stacked">
       <sgds-tile value="a">${media}<span slot="title">Support</span>Round the clock help</sgds-tile>
       <sgds-tile value="b">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
@@ -247,7 +247,7 @@ export const GroupStacked = {
 };
 
 const GroupSizeTemplate = () => html`
-  <div style="display: grid; gap: 24px; max-width: 480px">
+  <div class="sgds:grid sgds:gap-layout-xl sgds:max-w-120">
     <sgds-tile-group variant="checkbox" label="Size lg" hintText="The default" name="size-lg">
       <sgds-tile value="a">${media}<span slot="title">Support</span>Round the clock help</sgds-tile>
       <sgds-tile value="b">${media}<span slot="title">Backup</span>Daily backups</sgds-tile>
@@ -268,7 +268,7 @@ export const GroupSize = {
 };
 
 const GroupDisabledTemplate = () => html`
-  <sgds-tile-group variant="radio" label="Choose a plan" disabled value="basic" style="max-width: 480px">
+  <sgds-tile-group variant="radio" label="Choose a plan" disabled value="basic" class="sgds:max-w-120">
     <sgds-tile value="basic">${media}<span slot="title">Basic</span>For individuals</sgds-tile>
     <sgds-tile value="premium">${media}<span slot="title">Premium</span>For organisations</sgds-tile>
   </sgds-tile-group>
