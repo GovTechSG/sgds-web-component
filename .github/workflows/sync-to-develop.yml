@@ -12,8 +12,8 @@ permissions:
 jobs:
   sync-to-develop:
     runs-on: ubuntu-latest
-    # Skip PRs from develop itself to avoid circular merges
-    if: github.head_ref != 'develop'
+    # Only run for internal PRs (not forks), skip PRs from develop to avoid circular merges
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref != 'develop'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,11 +29,13 @@ jobs:
 
       - name: Merge PR branch into develop
         id: merge
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           git checkout develop
           git pull origin develop
 
-          if git merge origin/${{ github.head_ref }} --no-edit; then
+          if git merge "origin/$HEAD_REF" --no-edit; then
             git push origin develop
             echo "result=success" >> "$GITHUB_OUTPUT"
           else
@@ -46,6 +48,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
+            const headRef = context.payload.pull_request.head.ref;
             const body = [
               '⚠️ **Auto-sync to `develop` failed due to merge conflicts.**',
               '',
@@ -53,12 +56,12 @@ jobs:
               '```bash',
               'git checkout develop',
               'git pull origin develop',
-              `git merge origin/${{ github.head_ref }}`,
+              `git merge origin/${headRef}`,
               '# resolve conflicts, then:',
               'git push origin develop',
               '```',
               '',
-              'Or merge via the GitHub UI by creating a PR from `${{ github.head_ref }}` → `develop`.'
+              `Or merge via the GitHub UI by creating a PR from \`${headRef}\` → \`develop\`.`
             ].join('\n');
 
             await github.rest.issues.createComment({

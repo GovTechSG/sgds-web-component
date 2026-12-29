@@ -11,27 +11,31 @@ jobs:
       pull-requests: write
     steps:
       - name: Label PR based on conventional commit title
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          LABEL=""
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.pull_request.title;
+            const labels = [];
 
-          if echo "$PR_TITLE" | grep -qiE '^(feat|fix|refactor|docs|chore)(\(.+\))?!:'; then
-            LABEL="breaking-change"
-          elif echo "$PR_TITLE" | grep -qiE '^feat(\(.+\))?:'; then
-            LABEL="feature"
-          elif echo "$PR_TITLE" | grep -qiE '^fix(\(.+\))?:'; then
-            LABEL="fix"
-          elif echo "$PR_TITLE" | grep -qiE '^refactor(\(.+\))?:'; then
-            LABEL="refactor"
-          fi
+            if (/^(feat|fix|refactor|docs|chore)(\(.+\))?!:/i.test(title)) {
+              labels.push('breaking-change');
+            } else if (/^feat(\(.+\))?:/i.test(title)) {
+              labels.push('feature');
+            } else if (/^fix(\(.+\))?:/i.test(title)) {
+              labels.push('fix');
+            } else if (/^refactor(\(.+\))?:/i.test(title)) {
+              labels.push('refactor');
+            }
 
-          if echo "$PR_TITLE" | grep -qiE 'deprecat'; then
-            LABEL="${LABEL:+$LABEL,}deprecation"
-          fi
+            if (/deprecat/i.test(title)) {
+              labels.push('deprecation');
+            }
 
-          if [ -n "$LABEL" ]; then
-            gh pr edit "$PR_NUMBER" --add-label "$LABEL" --repo "${{ github.repository }}"
-          fi
+            if (labels.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                labels
+              });
+            }
