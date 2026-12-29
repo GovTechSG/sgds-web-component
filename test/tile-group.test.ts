@@ -297,7 +297,7 @@ describe("<sgds-tile-group>", () => {
   });
 
   describe("variant", () => {
-    it("defaults to checkbox and applies the variant to every tile, whatever the tile sets", async () => {
+    it("defaults to button, as a tile does, and applies the variant to every tile, whatever the tile sets", async () => {
       const el = await fixture<SgdsTileGroup>(html`
         <sgds-tile-group>
           <sgds-tile variant="radio" value="a"></sgds-tile>
@@ -306,8 +306,8 @@ describe("<sgds-tile-group>", () => {
         </sgds-tile-group>
       `);
       await settle(el);
-      expect(el.variant).to.equal("checkbox");
-      tilesOf(el).forEach(t => expect(t.variant).to.equal("checkbox"));
+      expect(el.variant).to.equal("button");
+      tilesOf(el).forEach(t => expect(t.variant).to.equal("button"));
     });
 
     ["button", "checkbox", "radio", "switch"].forEach(variant => {
@@ -694,7 +694,7 @@ describe("<sgds-tile-group>", () => {
     ["radio", "checkbox"].forEach(variant => {
       it(`a required ${variant} group is invalid until a tile is selected`, async () => {
         const el = await fixture<SgdsTileGroup>(html`
-          <sgds-tile-group required>
+          <sgds-tile-group variant=${variant} required>
             <sgds-tile variant=${variant} value="a"></sgds-tile>
             <sgds-tile variant=${variant} value="b"></sgds-tile>
           </sgds-tile-group>
