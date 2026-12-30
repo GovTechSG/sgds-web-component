@@ -1,5 +1,8 @@
 name: PR Labeler
 
+# Uses pull_request_target for write access to label fork PRs.
+# SECURITY: This workflow MUST NOT checkout PR code or run untrusted scripts.
+# It only reads PR title from context.payload (safe).
 on:
   pull_request_target:
     types: [opened, edited]
@@ -8,6 +11,7 @@ jobs:
   label:
     runs-on: ubuntu-22.04
     permissions:
+      contents: none
       pull-requests: write
     steps:
       - name: Label PR based on conventional commit title

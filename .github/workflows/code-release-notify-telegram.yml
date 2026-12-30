@@ -18,13 +18,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_TOPIC_ID: ${{ secrets.TELEGRAM_TOPIC_ID_CODE }}
+          GITHUB_REPO: ${{ github.repository }}
         run: |
           # Get releases from the last 7 days via GitHub API
           SINCE=$(date -u -d "7 days ago" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-7d +%Y-%m-%dT%H:%M:%SZ)
 
           RESPONSE=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/releases?per_page=10")
+            "https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=10")
 
           # Parse releases newer than $SINCE and format message
           MESSAGE=$(echo "$RESPONSE" | jq -r --arg since "$SINCE" '
