@@ -508,6 +508,55 @@ describe("select >> when submitting a form", () => {
     const secondOption = el.querySelector<SgdsSelectOption>("sgds-select-option[value='2']");
     expect(secondOption?.active).to.be.true;
   });
+  it("should show the label of an empty-value option on first load", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select placeholder="Choose an option">
+      <sgds-select-option value="">None</sgds-select-option>
+      <sgds-select-option value="1">Option 1</sgds-select-option>
+    </sgds-select>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    const emptyOption = el.querySelector<SgdsSelectOption>("sgds-select-option[value='']");
+
+    await waitUntil(() => input.value === "None" && emptyOption?.active === true);
+    expect(el.value).to.equal("");
+  });
+  it("should show the label of an empty-value menuList item on first load", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select
+      placeholder="Choose an option"
+      .menuList=${[
+        { label: "None", value: "" },
+        { label: "Option 1", value: "1" }
+      ]}
+    ></sgds-select>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+
+    await waitUntil(() => input.value === "None");
+    expect(el.value).to.equal("");
+  });
+  it("should sync an empty-value option added after first load", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select placeholder="Choose an option"></sgds-select>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    expect(input.value).to.equal("");
+    expect(input.placeholder).to.equal("Choose an option");
+
+    const option = document.createElement("sgds-select-option") as SgdsSelectOption;
+    option.setAttribute("value", "");
+    option.textContent = "None";
+    el.append(option);
+
+    await waitUntil(() => input.value === "None" && option.active);
+  });
+  it("should clear the previous label when a non-empty value has no matching option", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select value="1">
+      <sgds-select-option value="1">Option 1</sgds-select-option>
+      <sgds-select-option value="2">Option 2</sgds-select-option>
+    </sgds-select>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    await waitUntil(() => input.value === "Option 1");
+
+    el.value = "missing";
+    await waitUntil(() => input.value === "");
+    expect(el.querySelector("sgds-select-option[active]")).to.be.null;
+  });
   it("should clear the display value when the value is cleared programmatically", async () => {
     const el = await fixture<SgdsSelect>(html`<sgds-select value="1">
       <sgds-select-option value="1">Option 1</sgds-select-option>
