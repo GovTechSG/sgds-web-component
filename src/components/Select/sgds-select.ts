@@ -36,7 +36,9 @@ export class SgdsSelect extends SelectElement {
 
   connectedCallback(): void {
     super.connectedCallback();
-    this.addEventListener("sgds-hide", async () => {
+    this.addEventListener("sgds-hide", async (e: CustomEvent) => {
+      // When the menu closes because the user clicked elsewhere, leave focus on what they clicked
+      if (e.detail?.isOutside) return;
       const sgdsInput = await this._input;
       sgdsInput.focus({ preventScroll: true });
     });
