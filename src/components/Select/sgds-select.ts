@@ -80,24 +80,18 @@ export class SgdsSelect extends SelectElement {
     this.menuList = await this._getMenuListFromOptions(assignedElements);
     // If value was set before options slotted (e.g. React sets value prop
     // before children mount), sync the display now that options are available.
-    if (this.value) {
-      this._updateDisplayValue();
-      this._setActiveToOption();
-    }
+    this._updateDisplayValue();
     this.input = await this._input;
     this._mixinValidate(this.input);
   }
   private _updateDisplayValue() {
-    if (this.value && this.menuList.length > 0) {
-      const initialSelectedItem = this.menuList.filter(({ value }) => value === this.value);
-      if (initialSelectedItem.length === 0) return;
-      this.displayValue = initialSelectedItem[0].label;
-
-      this._setActiveToOption();
-    }
+    if (this.menuList.length === 0) return;
+    const match = this.menuList.find(({ value, label }) => (value ?? label) === this.value);
+    this.displayValue = match?.label ?? "";
+    this._setActiveToOption();
   }
   private _setActiveToOption() {
-    const activeIndex = this.menuList.findIndex(item => item.value?.toString() === this.value);
+    const activeIndex = this.menuList.findIndex(({ value, label }) => (value ?? label) === this.value);
     this.options.forEach((option, index) => {
       option.active = index === activeIndex;
     });
@@ -109,7 +103,8 @@ export class SgdsSelect extends SelectElement {
     // _handleSlotChange will sync the display once options are available.
     if (this.menuList.length === 0) return;
 
-    this._setActiveToOption();
+    // Sync the display before awaiting the input, so that validation below runs against the new value
+    this._updateDisplayValue();
 
     // when value change, always emit a change event
     this.emit("sgds-change");
@@ -121,7 +116,6 @@ export class SgdsSelect extends SelectElement {
     this._mixinSetFormValue();
     this._mixinValidate(sgdsInput);
 
-    this._updateDisplayValue();
     if (!this._isTouched && this.value === "") return;
     if (this._mixinShouldSkipSgdsValidation()) return;
 
