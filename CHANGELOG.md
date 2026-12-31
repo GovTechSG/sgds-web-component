@@ -1,3 +1,18 @@
+## v3.35.0 (2026-12-31)
+
+### Feat
+
+- **Footer**: new mandatory slot for the footer bottom-bar links, deprecates *Href props [skip-cd][run-chromatic] (#1003)
+
+### Fix
+
+- **OtpInput**: focus digit input when clicking box padding or edges (#1014) [skip-cd]
+- **AccordionItem**: give the header button the id its region refers to (#1009) [skip-cd]
+- **Select**: keep focus on the control clicked when the menu closes (#1008) [skip-cd]
+- **SgdsElement**: global registration fallback for when DSD is present [skip-cd] (#1012)
+- **ci**: patch shell injection vulnerabilities in PR workflows
+- **Tooltip**: ignore a stale bubble ref after computePosition resolves[skip-cd] (#1005)
+
 ## v3.34.0 (2026-12-16)
 
 ### Feat
