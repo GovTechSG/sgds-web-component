@@ -84,12 +84,12 @@ export class SgdsSelect extends SelectElement {
   }
   private _updateDisplayValue() {
     if (this.menuList.length === 0) return;
-    const match = this.menuList.find(({ value }) => value === this.value);
+    const match = this.menuList.find(({ value, label }) => (value ?? label) === this.value);
     this.displayValue = match?.label ?? "";
     this._setActiveToOption();
   }
   private _setActiveToOption() {
-    const activeIndex = this.menuList.findIndex(item => item.value?.toString() === this.value);
+    const activeIndex = this.menuList.findIndex(({ value, label }) => (value ?? label) === this.value);
     this.options.forEach((option, index) => {
       option.active = index === activeIndex;
     });

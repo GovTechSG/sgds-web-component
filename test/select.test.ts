@@ -532,6 +532,49 @@ describe("select >> when submitting a form", () => {
     await waitUntil(() => input.value === "None");
     expect(el.value).to.equal("");
   });
+  it("should keep a value-less option's label and active state after the first click", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select placeholder="Select an option">
+      <sgds-select-option>Option 1</sgds-select-option>
+      <sgds-select-option>Option 2</sgds-select-option>
+    </sgds-select>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    const options = el.querySelectorAll<SgdsSelectOption>("sgds-select-option");
+    await waitUntil(() => el.menuList.length === 2);
+
+    input.click();
+    await waitUntil(() => el.menuIsOpen);
+    options[0].click();
+    await el.updateComplete;
+    await aTimeout(0);
+
+    expect(el.value).to.equal("Option 1");
+    expect(input.value).to.equal("Option 1");
+    expect(options[0].active).to.be.true;
+    expect(options[1].active).to.be.false;
+  });
+  it("should distinguish a missing value from an explicitly empty value", async () => {
+    const el = await fixture<SgdsSelect>(html`<sgds-select>
+      <sgds-select-option>Option 1</sgds-select-option>
+      <sgds-select-option value="">None</sgds-select-option>
+    </sgds-select>`);
+    const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
+    const options = el.querySelectorAll<SgdsSelectOption>("sgds-select-option");
+    await waitUntil(() => input.value === "None" && options[1].active);
+
+    el.value = "Option 1";
+    await waitUntil(() => input.value === "Option 1" && options[0].active);
+
+    input.click();
+    await waitUntil(() => el.menuIsOpen);
+    options[1].click();
+    await el.updateComplete;
+    await aTimeout(0);
+
+    expect(el.value).to.equal("");
+    expect(input.value).to.equal("None");
+    expect(options[0].active).to.be.false;
+    expect(options[1].active).to.be.true;
+  });
   it("should sync an empty-value option added after first load", async () => {
     const el = await fixture<SgdsSelect>(html`<sgds-select placeholder="Choose an option"></sgds-select>`);
     const input = el.shadowRoot?.querySelector("input") as HTMLInputElement;
