@@ -201,6 +201,19 @@ const Template = ({ size }) => html`
                 <sgds-checkbox value="service-2">Service 2</sgds-checkbox>
                 <sgds-checkbox value="service-3">Service 3</sgds-checkbox>
               </sgds-checkbox-group>
+              <sgds-tile-group
+                variant="radio"
+                label="Choose a plan"
+                hintText="Select one plan"
+                name="plan"
+                required
+                hasFeedback
+                size=${size}
+              >
+                <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+                <sgds-tile value="standard"><span slot="title">Standard</span>For small teams</sgds-tile>
+                <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+              </sgds-tile-group>
               <sgds-combo-box
                 placeholder="Select interests..."
                 label="Interests"

@@ -137,6 +137,21 @@ const DisableValidationByInputTemplate = args => {
                 </sgds-checkbox-group>
               </div>
               <div>
+                <sgds-tile-group
+                  noValidate
+                  variant="radio"
+                  label="Choose a plan"
+                  hintText="Must select 'Premium'"
+                  name="tile-plan"
+                  hasFeedback
+                  id="custom-validation__tile-group-novalidate"
+                >
+                  <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+                  <sgds-tile value="standard"><span slot="title">Standard</span>For small teams</sgds-tile>
+                  <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+                </sgds-tile-group>
+              </div>
+              <div>
                 <sgds-otp-input
                   noValidate
                   label="Verification code"
@@ -190,7 +205,7 @@ const DisableValidationByInputTemplate = args => {
         }
 
         const components = formOne.querySelectorAll(
-          "sgds-input, sgds-textarea, sgds-combo-box, sgds-select, sgds-file-upload, sgds-datepicker, sgds-quantity-toggle, sgds-otp-input"
+          "sgds-input, sgds-textarea, sgds-combo-box, sgds-select, sgds-file-upload, sgds-datepicker, sgds-quantity-toggle, sgds-otp-input, sgds-tile-group"
         );
         let hasInvalid = false;
         components.forEach(c => {
@@ -305,6 +320,16 @@ const DisableValidationByInputTemplate = args => {
         if (!e.target.value) {
           e.target.setInvalid(true);
           e.target.invalidFeedback = "Please select at least one interest";
+        } else {
+          e.target.setInvalid(false);
+        }
+      });
+
+      const tileGroupOne = document.getElementById("custom-validation__tile-group-novalidate");
+      tileGroupOne.addEventListener("sgds-change", e => {
+        if (e.target.value !== "premium") {
+          e.target.setInvalid(true);
+          e.target.invalidFeedback = "You must select the 'Premium' plan";
         } else {
           e.target.setInvalid(false);
         }
@@ -452,6 +477,20 @@ const DisableValidationByFormTemplate = args => {
                 </sgds-checkbox-group>
               </div>
               <div>
+                <sgds-tile-group
+                  variant="radio"
+                  label="Choose a plan"
+                  hintText="Must select 'Premium'"
+                  name="tile-plan"
+                  hasFeedback
+                  id="custom-validation__tile-group-two-novalidate"
+                >
+                  <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+                  <sgds-tile value="standard"><span slot="title">Standard</span>For small teams</sgds-tile>
+                  <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+                </sgds-tile-group>
+              </div>
+              <div>
                 <sgds-otp-input
                   label="Verification code"
                   hintText="Must be 123456"
@@ -503,7 +542,7 @@ const DisableValidationByFormTemplate = args => {
         }
 
         const components = formTwo.querySelectorAll(
-          "sgds-input, sgds-textarea, sgds-combo-box, sgds-select, sgds-file-upload, sgds-datepicker, sgds-quantity-toggle, sgds-otp-input"
+          "sgds-input, sgds-textarea, sgds-combo-box, sgds-select, sgds-file-upload, sgds-datepicker, sgds-quantity-toggle, sgds-otp-input, sgds-tile-group"
         );
         let hasInvalid = false;
         components.forEach(c => {
@@ -619,6 +658,16 @@ const DisableValidationByFormTemplate = args => {
         if (!e.target.value) {
           e.target.setInvalid(true);
           e.target.invalidFeedback = "Please select at least one interest";
+        } else {
+          e.target.setInvalid(false);
+        }
+      });
+
+      const tileGroupTwo = document.getElementById("custom-validation__tile-group-two-novalidate");
+      tileGroupTwo.addEventListener("sgds-change", e => {
+        if (e.target.value !== "premium") {
+          e.target.setInvalid(true);
+          e.target.invalidFeedback = "You must select the 'Premium' plan";
         } else {
           e.target.setInvalid(false);
         }

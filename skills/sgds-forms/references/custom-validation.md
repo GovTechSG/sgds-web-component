@@ -4,7 +4,7 @@ For 3rd-party validation libraries (e.g. Zod) or fully custom logic, disable SGD
 
 ## Option 1 — Disable per component with `noValidate`
 
-Currently supported on **`<sgds-input>`**, **`<sgds-textarea>`**, **`<sgds-combo-box>`**, **`<sgds-datepicker>`**, **`<sgds-file-upload>`**, **`<sgds-select>`**, **`<sgds-quantity-toggle>`**, **`<sgds-radio-group>`**, **`<sgds-checkbox>`**, and **`<sgds-checkbox-group>`**.
+Currently supported on **`<sgds-input>`**, **`<sgds-textarea>`**, **`<sgds-combo-box>`**, **`<sgds-datepicker>`**, **`<sgds-file-upload>`**, **`<sgds-select>`**, **`<sgds-quantity-toggle>`**, **`<sgds-radio-group>`**, **`<sgds-checkbox>`**, **`<sgds-checkbox-group>`**, and **`<sgds-tile-group>`**.
 
 ```html
 <sgds-input
@@ -80,6 +80,7 @@ Pair `setInvalid(true)` with setting the `invalidFeedback` property on the eleme
 | `<sgds-checkbox>` / `<sgds-checkbox-group>` | ✅ Implemented |
 | `<sgds-quantity-toggle>`                    | ✅ Implemented |
 | `<sgds-radio-group>`                        | ✅ Implemented |
+| `<sgds-tile-group>`                         | ✅ Implemented |
 | `<sgds-file-upload>`                        | ✅ Implemented |
 | `<sgds-select>`                             | ✅ Implemented |
 | `<sgds-combo-box>`                          | ✅ Implemented |

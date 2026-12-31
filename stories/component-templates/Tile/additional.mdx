@@ -1,0 +1,106 @@
+## Choosing a tile
+
+A tile is a card that pairs media, a title and a description. Pick the tile for the job, and use one kind of tile at a time. The variants are not meant to be mixed.
+
+- **Run an action or navigate** → an [action tile](#action-tile), one tile or several, each reacting to `click`.
+- **Choose one of several options** → a [tile group](#choose-one) with `variant="radio"`.
+- **Choose several options** → a [tile group](#choose-several) with `variant="checkbox"`.
+- **Turn settings on or off** → a [tile group](#switch-tiles) with `variant="switch"`, or a single `sgds-tile` with `variant="switch"`.
+
+For selection, always use `sgds-tile-group`. It sets the `variant`, `size` and `orientation` of every tile, so a group never mixes variants, and it adds the label, hint text, validation and error message. A `variant`, `size` or `orientation` set on a tile inside a group is overridden.
+
+## Action tile
+
+An action tile (`variant="button"`, the default) is a native `<button>`. It is focusable and emits a `click` event when clicked, or activated with Enter or Space, so listen to `click` to run your action. `tile.click()` clicks it from code. It shows no checkbox, radio or switch, and does not take part in forms.
+
+`checked` on an action tile only draws the selected style and is announced as a pressed button. The tile never changes it by itself, so set it yourself, for example from `click`. A disabled tile is not focusable and emits no `click`.
+
+<Canvas of={TileStories.ActionTile}>
+  <Story of={TileStories.ActionTile} />
+</Canvas>
+
+### Orientation
+
+A standalone tile has full control of `orientation`, as a card does. With `orientation="vertical"` (default) the media sits above the information, and a checkbox, radio or switch stays on the right of the media. With `horizontal`, the media sits beside the information.
+
+<Canvas of={TileStories.ActionTileOrientation}>
+  <Story of={TileStories.ActionTileOrientation} />
+</Canvas>
+
+### Size
+
+A standalone tile has full control of `size`. It is `lg` (default) or `md`. `md` is more compact: less padding and spacing, and smaller text. The checkbox or radio inside the tile follows the size.
+
+<Canvas of={TileStories.ActionTileSize}>
+  <Story of={TileStories.ActionTileSize} />
+</Canvas>
+
+## Choose one
+
+A `sgds-tile-group` with `variant="radio"` is single select. It is a single form control, as `sgds-radio-group` is, with a `label` and `hintText` above the tiles, validation, and an error message below them. Its `value` is the value of the selected tile, and the arrow keys move the selection between the tiles. Only the selected tile, or the first tile when none is selected, is a tab stop, as with native radios and `sgds-radio-group`. Tab and Shift+Tab enter and leave the group, and the arrow keys move between the tiles.
+
+Every tile needs a `value`. When the group has no `value`, it takes its initial value from the tiles that are `checked`. A tile cannot be `required` in a group. Set `required` on the group instead.
+
+<Canvas of={TileStories.RadioGroup}>
+  <Story of={TileStories.RadioGroup} />
+</Canvas>
+
+## Choose several
+
+A `sgds-tile-group` with `variant="checkbox"` is multi select, as `sgds-checkbox-group` is. Its `value` joins the values of the checked tiles with a semi-colon, for example `support;backup`.
+
+<Canvas of={TileStories.CheckboxGroup}>
+  <Story of={TileStories.CheckboxGroup} />
+</Canvas>
+
+## Switch tiles
+
+A switch tile toggles a setting on or off. Like `sgds-switch`, it is not a form control: it submits nothing, has no validation, and ignores `required`, `noValidate`, `hasFeedback` and `value`. Read its state from `checked`, or from the `sgds-change` event. For a single tile, use `sgds-tile` with `variant="switch"`, and the event detail is `{ checked }`.
+
+A `sgds-tile-group` with `variant="switch"` lists several settings. It tracks the values of the tiles that are on, joined with a semi-colon, and emits `sgds-change` with `{ value }`, but it submits nothing and has no validation.
+
+<Canvas of={TileStories.SwitchGroup}>
+  <Story of={TileStories.SwitchGroup} />
+</Canvas>
+
+## Layout
+
+By default the tiles are in a row, with the media of each above its information. Set `stacked` to put the tiles in a column, with the media of each beside its information. The group sets the `orientation` of its tiles from it, so an `orientation` set on a tile in a group is overridden.
+
+<Canvas of={TileStories.GroupStacked}>
+  <Story of={TileStories.GroupStacked} />
+</Canvas>
+
+## Group size
+
+`size` on the group is `lg` (default) or `md`. It sets the size of every tile and the spacing between them, so a `size` set on a tile in a group is overridden.
+
+<Canvas of={TileStories.GroupSize}>
+  <Story of={TileStories.GroupSize} />
+</Canvas>
+
+## Validation
+
+`required` on a radio or checkbox group means a radio group needs a selected tile and a checkbox group needs at least one checked tile. The group is validated when focus leaves it, when the form is submitted and when the user changes the selection.
+
+Add `hasFeedback` to show the invalid style on the tiles and the error message below them. The message is `invalidFeedback`, or the browser's message when it is not set. The group submits its `value` under its own `name`, and its tiles submit nothing. It emits `sgds-change` with `{ value }` when the user changes the selection, and the `sgds-change` of each tile is stopped at the group.
+
+<Canvas of={TileStories.GroupValidation}>
+  <Story of={TileStories.GroupValidation} />
+</Canvas>
+
+### Custom validation with `noValidate`
+
+Set `noValidate` on the group to turn off its built-in validation, then apply your own rule. Listen to `sgds-change` and on form submit, call `setInvalid(true/false)` and set `invalidFeedback`. Add `hasFeedback` so the invalid style and the message show. The example allows exactly 2 add-ons, a rule `required` cannot express.
+
+<Canvas of={TileStories.GroupNoValidate}>
+  <Story of={TileStories.GroupNoValidate} />
+</Canvas>
+
+## Disabled group
+
+`disabled` on the group disables all its tiles. Enabling the group again enables only the tiles that the group disabled.
+
+<Canvas of={TileStories.GroupDisabled}>
+  <Story of={TileStories.GroupDisabled} />
+</Canvas>

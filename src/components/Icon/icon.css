@@ -8,36 +8,44 @@
   margin-left: 0.25rem;
 }
 
-:host([size="xs"]) svg {
+:host([size="xs"]) svg,
+:host([size="xs"]) .icon-placeholder {
   width: var(--sgds-icon-size-xs);
   height: var(--sgds-icon-size-xs);
 }
-:host([size="sm"]) svg {
+
+:host([size="sm"]) svg,
+:host([size="sm"]) .icon-placeholder {
   width: var(--sgds-icon-size-sm);
   height: var(--sgds-icon-size-sm);
 }
 
-:host([size="md"]) svg {
+:host([size="md"]) svg,
+:host([size="md"]) .icon-placeholder {
   width: var(--sgds-icon-size-md);
   height: var(--sgds-icon-size-md);
 }
 
-:host([size="xl"]) svg {
+:host([size="xl"]) svg,
+:host([size="xl"]) .icon-placeholder {
   width: var(--sgds-icon-size-xl);
   height: var(--sgds-icon-size-xl);
 }
 
-:host([size="2-xl"]) svg {
+:host([size="2-xl"]) svg,
+:host([size="2-xl"]) .icon-placeholder {
   width: var(--sgds-icon-size-2-xl);
   height: var(--sgds-icon-size-2-xl);
 }
 
-:host([size="3-xl"]) svg {
+:host([size="3-xl"]) svg,
+:host([size="3-xl"]) .icon-placeholder {
   width: var(--sgds-icon-size-3-xl);
   height: var(--sgds-icon-size-3-xl);
 }
 
-svg {
+svg,
+.icon-placeholder {
   display: inline-block;
   width: var(--link-icon-size, var(--sgds-icon-size-lg));
   height: var(--link-icon-size, var(--sgds-icon-size-lg));

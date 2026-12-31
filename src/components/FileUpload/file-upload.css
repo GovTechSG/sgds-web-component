@@ -164,7 +164,7 @@ sgds-icon.invalid {
 }
 
 :host([invalid]:not([disabled])) .drag-drop-zone {
-  border: var(--sgds-form-border-width-default) solid var(--sgds-form-danger-border-color-default);
+  border: var(--sgds-form-border-width-emphasis) solid var(--sgds-form-danger-border-color-default);
 }
 
 :host([invalid]:not([disabled])) .drag-drop-zone:focus-visible,

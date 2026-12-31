@@ -107,6 +107,21 @@ const ConstraintValidationTemplate = args => {
                 </sgds-radio-group>
               </div>
               <div>
+                <sgds-tile-group
+                  variant="radio"
+                  label="Choose a plan"
+                  hintText="Select one plan"
+                  name="plan"
+                  required
+                  hasFeedback
+                  invalidFeedback="Please select a plan"
+                >
+                  <sgds-tile value="basic"><span slot="title">Basic</span>For individuals</sgds-tile>
+                  <sgds-tile value="standard"><span slot="title">Standard</span>For small teams</sgds-tile>
+                  <sgds-tile value="premium"><span slot="title">Premium</span>For organisations</sgds-tile>
+                </sgds-tile-group>
+              </div>
+              <div>
                 <sgds-textarea
                   name="comments"
                   minlength="3"

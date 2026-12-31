@@ -1,5 +1,5 @@
 import { expect, fixture, waitUntil } from "@open-wc/testing";
-import { html } from "lit";
+import { html, nothing } from "lit";
 import Sinon from "sinon";
 import { SgdsIcon } from "../src/components";
 import "./sgds-web-component";
@@ -10,6 +10,60 @@ describe("<sgds-icon>", () => {
     expect(el.getAttribute("size")).to.equal("lg");
     expect(el.getAttribute("name")).to.be.null;
     expect(el.shadowRoot).not.to.be.null;
+  });
+
+  it("reserves the size of the icon before the svg is rendered, so the layout does not shift when it loads", async () => {
+    const el = await fixture<SgdsIcon>(
+      html`<sgds-icon name="placeholder" size="xl" style="--sgds-icon-size-xl: 32px"></sgds-icon>`
+    );
+    // measured before the svg has been loaded
+    expect(el.shadowRoot?.querySelector("svg")).to.be.null;
+    expect(el.shadowRoot?.querySelector(".icon-placeholder")).to.exist;
+    const box = el.getBoundingClientRect();
+    expect([box.width, box.height]).to.deep.equal([32, 32]);
+  });
+
+  it("keeps the size in the shadow DOM, so the host has no width, height or custom property for it", async () => {
+    const el = await fixture<SgdsIcon>(html`<sgds-icon name="placeholder" size="xl"></sgds-icon>`);
+    expect(getComputedStyle(el).display).to.equal("inline-flex");
+
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync((SgdsIcon.styles as { cssText: string }[]).map(s => s.cssText).join("\n"));
+    const hostRules = [...sheet.cssRules].filter(
+      (r): r is CSSStyleRule =>
+        r instanceof CSSStyleRule && r.selectorText.split(",").some(sel => /^:host(\([^)]*\))?$/.test(sel.trim()))
+    );
+    expect(hostRules.length).to.be.greaterThan(0);
+    hostRules.forEach(rule => {
+      expect(rule.style.width, rule.selectorText).to.equal("");
+      expect(rule.style.height, rule.selectorText).to.equal("");
+      // a custom property on the host could be overridden from outside, which would make the size customisable
+      const declared = Array.from({ length: rule.style.length }, (_, i) => rule.style[i]);
+      expect(
+        declared.filter(name => name.startsWith("--")),
+        rule.selectorText
+      ).to.be.empty;
+    });
+  });
+
+  it("replaces the placeholder with the svg once it is loaded", async () => {
+    const el = await fixture<SgdsIcon>(html`<sgds-icon name="calendar"></sgds-icon>`);
+    await waitUntil(() => el.shadowRoot?.querySelector("svg"));
+    expect(el.shadowRoot?.querySelector(".icon-placeholder")).to.be.null;
+  });
+
+  it("decides the placeholder in the first render, which is what the server renders", () => {
+    // render() on an element that is not connected is the same call the server and the first client render make
+    const known = document.createElement("sgds-icon") as SgdsIcon;
+    known.name = "calendar";
+    expect(known.render() === nothing, "a registered icon renders a placeholder").to.be.false;
+
+    const unknown = document.createElement("sgds-icon") as SgdsIcon;
+    unknown.name = "invalid-icon";
+    expect(unknown.render() === nothing, "an unknown icon renders nothing").to.be.true;
+
+    const unnamed = document.createElement("sgds-icon") as SgdsIcon;
+    expect(unnamed.render() === nothing, "an unnamed icon renders nothing").to.be.true;
   });
 
   it("should not render icon when name is not passed", async () => {
